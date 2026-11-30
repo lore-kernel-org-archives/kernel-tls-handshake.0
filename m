@@ -1,73 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795797035;
-	b=Zd3ICMTWqnlLQQ4pkznjh0mTX8Z5fQDfo3/G211FzWmkgC1pYe7ZX4mi+rC888V3u6B8
-	 QeEbU6b1s5Z43+bR5yH5KbV66riF/uc9uoDyDsP2Qd0MAHaGMTqF74+gvHSw9mlwaWVRx
-	 GTFcfUa5rVPivbDY57Cqrog3J7zg4FZIh5u8rtxtsrBpTjKzp83r3yjt6HREZxLAPnHgB
-	 DB6EaEPepOpq2/ceja5S3WngPbvARp2DEoAI+wdJAxPVmJOBXZPrdFTpMEXhIsjtW/TPs
-	 qlKxK1EMktiXr+GV3DXcYKiEOST8oab3iI02jylR++XXhigdvV3ByuJFba4DVqzppzw==
+	t=1796018358;
+	b=uAsvdUPah6ctOz2a2i5Kl50SiDQpq/SFA3+XZmRr+ZIrZXtGH8YlxKj8gcoLZkXrspF9
+	 zQQx7SpydKLKjmab6ElJaKb85nR9zQE2lF2tbav9YauOPbmu5p+SflEd/z5Jk2Q/4f1sI
+	 pInPGsVpZT8OhI1B17UMWPpOnofd7Aey8pP670F8vx5+chClE4iPSJFOZHdX4A9rDwpFt
+	 L43UtPK5/xMUbtfS1YTybjh1GbvO1ZVrE801tfnJlNCw/N6sb+gwvYjWOhrGvuN3K0Tcq
+	 qiJZx59X92xYrsRAuxCvDEuAwR/lUbgFuw/tjZCVfuyauFJjMpGfFNHQHHyPWERCW9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795797035;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Sw0tp8NDejfGg7X2BMLM/bjCiaduIGwJmfTqzVWl61E=;
-	b=tHN6cEa893ZMoxWxijMEEZsD4OHhxlxC7ABy9JqSXDis50TR06v/ouAwdHKZdHgsg3ID
-	 pNTh3vi/yReua2d0DhdvVNxHSYZxTFBqfRcVKiJwj7Uf8RzmubZmevDN4nggbFRaTuEhM
-	 g+ityJU2eP75wGRBHnsry3oafBI5v79Svwk/O4uFPhmElw+z4INfuKf4sPk347ZKGqhlt
-	 GIdZhwBB1FVp2hOuSWiGV1yFb+C+nUmv0SlNWq6SSaTU/quUxOrffXd5E8PDDGmDqsTwf
-	 8GEsCwQ9CiJnTYGlr6uaOBTVQiefqGNMZ4VSmxZHelIGll++vdMXosd6/uTmXQVO5bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796018358;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=YtlzsJnriEwjAAJi/L8xYpt1i+zZgkPw00taynsmp3o=;
+	b=K4m3R6jw4A1VFYDcMAveBG6njH8fk79tOipZnG2xyptSsj9lYoYiuZSKK3uld0dA7YIj
+	 CEoB/Bu5kiLcbJRUMaD7EziWshTILIYuSlcieTAP+bHTRw5UszAG5RR9Gh/D1MNycKcob
+	 UDRLYyMty+PqYEK76OFBDiWwGLxGrLrbeR3bqyB24WncsptlEnRcSzFRrO5Z5Uf0f/jBM
+	 f8njNnYASUhTY7nsEdb1kDIshJW0lkCtY0QSNAsWlJVrbM2WIa+76QpVms4GglgWtskCw
+	 RxHgC2agIwTzNdNnmnVwL4UMuvVnycMV4eg+2svKz9SKr5N0oWhF7tFJwmVB6kQoLGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mghHXH79;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lTpgwkRl;
+	arc=none smtp.remote-ip=91.218.175.114
+Received: from mta0.migadu.com (out-114.mta0.migadu.com [91.218.175.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 274AE606A31F
-	for <kernel-tls-handshake@lists.linux.dev>; Fri, 27 Nov 2026 16:30:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB49606A335
+	for <kernel-tls-handshake@lists.linux.dev>; Mon, 30 Nov 2026 05:59:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAB49606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mghHXH79
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A016A1F00899;
-	Fri, 27 Nov 2026 16:30:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795797034;
-	bh=Sw0tp8NDejfGg7X2BMLM/bjCiaduIGwJmfTqzVWl61E=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=mghHXH79DxJD14zUrWcTaPxXHAVc8vhsm5WZmqMEElaOgUzzkbap0YRw97Fns4Bc/
-	 jsST1rGi1TC5p7nXNi1WvFcBcQgcutvExdcd1oL+lHRvReu74td4KlKcSY6RoSE1bL
-	 jLpvQJPI4u2lgXvBwQIWHOYSaRs1q4YbP413XzWQ0JLYS/bEXvgzuQBrCL5znBiZgK
-	 5Fx7gmQPTUG6chOlqNWEAFpsIQMGXKMmxST20xpwFVXZOIHLOOMYVpl7XUgfl6NLyW
-	 lhrBr9HDyHPuyDja+KgUSq3Z5rIldITrqmk2mX0vU8z7ekXcHBDVlCwYHhnLYNiKW0
-	 DFJgSHe/13O2Q==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id DA185F40066;
-	Fri, 27 Nov 2026 11:30:32 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Fri, 27 Nov 2026 11:30:32 -0500
-X-ME-Sender: <xms:KLAJayV9S1YvMsnQ1LGCav8NXCjBj8xgQUO-mq3w96-0FZObKiLfqA>
-    <xme:KLAJa5ZaPuDYiDfQab55wJTxi8BRN1iXYAYyIdiCc9L01Dy5AA998zTdaEFbK1aGM
-    bHaypsvFlmhba2b6dz1AXOuYFRXDko_Pgoiru_IikrCY_W43uEqz38x>
-X-ME-Proxy-Cause: dmFkZTEQYo7d31CaQQDpLnR4G7vJ+9syIEHphpomb/uGssUZqpOqMQ32iGMPTc9KW/2l2Y
-    Cq0tkdZOuWVuNsLi7DyAFvPT9nOE9wa3InXGuOuQBGaBQ8uDsWJ7tTmpVb/ZmKRyQLBSVr
-    YUZ2EUX+JT5M+a9K2Crbgfu8YTE9Rqdx4gRQmu7T+ns9jBiLlRBY8eowZTFj+vTLal8kS0
-    iX0vVv9kwO3P9cmi4quZ4AEwQo+nA//IEG/IJS6RX8Q3S2Bc/rtlwyACYY926bPR3Z4S7y
-    okXqDJUQz+3H1cbeuVW0hdyz1wBhhK/DTHxWjT0BhiIqFRD3A4DkztJXW6OCmIeGcl/JJY
-    f5Eopi/1cOm/+QXjeqX521u3ULZeRJogvbjX6U7W1ztFEf5AQipL6unWQQ+w8IV7LUxF9v
-    1L2Ds8nn5XLfRUfiX+qm0qLICsq+d8JAlE8ZG3h3mEGiHEQDtOaXkhBPhPR/rCU2BK7L+D
-    9h1yx8lSkAvWemetZCSRwMrMxz/IAB626OYRvD4V1jzZkp/V2ho9hOQgBdBJYu5hjT8yHe
-    Ri5Ix+1RLMdK6oEPgSAkwH1ZXcKjZ9vMB4MQZA3VKTsSdDVQk5H7NLBtCt17ynumjr3xNM
-    RaUbsrs2rev95OP9YY6/qG1K0dQ0PozayI0kmEerWOV0iKCShlOVI5T8WAOg
-X-ME-Proxy: <xmx:KLAJa5Xt4J0cWCv85OOevdKrAVU9UeRpbR_f7bnnW_4sNhNyTjbsrQ>
-    <xmx:KLAJa-f55YsBqF4Vl2sdxI9rxFXC_nxuIgCfTHoNoNYp19_k8P2xHA>
-    <xmx:KLAJay8CkTrUINgwQD7M4L5nPVUg4kw0NpV9Nol46zQKFOgJweAJdg>
-    <xmx:KLAJa-b3qgnDvJXrzGj17TcNhjdfVMcXCqV4yESED8_z0q0JcJCwgQ>
-    <xmx:KLAJayuK1FDjqbq7shMocOFxoI_R41bbZVIy0OoUR-TaL_b-1rAT43bf>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id A4EA1780070; Fri, 27 Nov 2026 11:30:32 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lTpgwkRl
+X-Envelope-To: kernel-tls-handshake@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=7D8uRs9RXYu0tQiUcHPAAjUuViVqzcHfhD95+M1YxiY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796018354; v=1; x=1796623154;
+ b=lTpgwkRlpNaraMLHOPWrx9TBvYLj8iUbXNAiRz2X9cr6MvpMI/BZ3UNih2qPH8BxREfZ3wUW
+ u4s5A4oUHOOShic7T/rnwHce3C09QSu6LuA5ECmrnoAxc7S3+MMRgQ630e7dkAc47YTX3jwDG6C
+ EQ1Ecuq1dE/Xpm1GCfUL59S4=
+X-Envelope-To: kernel-tls-handshake@lists.linux.dev
+Received: by mta12.migadu.com with ESMTPS id 18aa0b0a131a3350;
+	Mon, 30 Nov 2026 05:59:14 +0000
+X-Mizu-Trace-ID: 18aa0b0a131a3350
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 30 Nov 2026 13:58:50 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Xin Long <lucien.xin@gmail.com>
+Cc: network dev <netdev@vger.kernel.org>, quic@lists.linux.dev,
+	davem@davemloft.net, kuba@kernel.org,
+	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Stefan Metzmacher <metze@samba.org>,
+	Moritz Buhl <mbuhl@openbsd.org>,
+	Tyler Fanelli <tfanelli@redhat.com>,
+	Pengtao He <hepengtao@xiaomi.com>,
+	Thomas Dreibholz <dreibh@simula.no>,
+	Jamie Bainbridge <jamie.bainbridge@gmail.com>,
+	linux-cifs@vger.kernel.org, Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>, Tom Talpey <tom@talpey.com>,
+	kernel-tls-handshake@lists.linux.dev, Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>, Steve Dickson <steved@redhat.com>,
+	Hannes Reinecke <hare@suse.de>,
+	Alexander Aring <aahringo@redhat.com>,
+	David Howells <dhowells@redhat.com>,
+	Matthieu Baerts <matttbe@kernel.org>,
+	John Ericson <mail@johnericson.me>,
+	Cong Wang <xiyou.wangcong@gmail.com>,
+	"D . Wythe" <alibuda@linux.alibaba.com>,
+	Jason Baron <jbaron@akamai.com>, illiliti <illiliti@protonmail.com>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	Daniel Stenberg <daniel@haxx.se>,
+	Andy Gospodarek <andrew.gospodarek@broadcom.com>,
+	mef@scarletmail.rutgers.edu, paul@jakma.org,
+	Kuniyuki Iwashima <kuniyu@google.com>
+Subject: Re: [PATCH net-next v19 01/15] net: define IPPROTO_QUIC and SOL_QUIC
+ constants
+Message-ID: <aw0QmqfW4GcHgKhA@fedora>
+References: <cover.1795393690.git.lucien.xin@gmail.com>
+ <ba1d4f03926411d4e61a7587e41a12b0b423d841.1795393691.git.lucien.xin@gmail.com>
 X-Mailing-List: kernel-tls-handshake@lists.linux.dev
 List-Id: <kernel-tls-handshake.lists.linux.dev>
 List-Post: <mailto:kernel-tls-handshake@lists.linux.dev>
@@ -77,144 +91,154 @@ List-Unsubscribe: <mailto:kernel-tls-handshake+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kernel-tls-handshake+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A8Z6fJDuAPLk
-Date: Fri, 27 Nov 2026 11:30:12 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Jakub Kicinski" <kuba@kernel.org>
-Cc: "Donald Hunter" <donald.hunter@gmail.com>,
- "David S. Miller" <davem@davemloft.net>, "Paolo Abeni" <pabeni@redhat.com>,
- "Simon Horman" <horms@kernel.org>,
- "John Fastabend" <john.fastabend@gmail.com>,
- "Sabrina Dubroca" <sd@queasysnail.net>, "Keith Busch" <kbusch@kernel.org>,
- "Jens Axboe" <axboe@kernel.dk>, "Christoph Hellwig" <hch@lst.de>,
- "Sagi Grimberg" <sagi@grimberg.me>, "Chaitanya Kulkarni" <kch@nvidia.com>,
- "Jeff Layton" <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
- "Olga Kornievskaia" <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>,
- "Tom Talpey" <tom@talpey.com>, "Eric Dumazet" <edumazet@kernel.org>,
- kernel-tls-handshake@lists.linux.dev, netdev@vger.kernel.org,
- linux-nvme@lists.infradead.org, linux-nfs@vger.kernel.org,
- "Hannes Reinecke" <hare@kernel.org>
-Message-Id: <bbac34f0-1f86-46e2-a3f1-248c65a1b9ec@app.fastmail.com>
-In-Reply-To: <20261121161302.69f202c8@kernel.org>
-References: <20261113-tls-session-tags-v3-0-91271964cdb0@kernel.org>
- <20261121161302.69f202c8@kernel.org>
-Subject: Re: [PATCH net-next v3 00/10] Deliver TLS session tags to upper-layer
- consumers (NFSD)
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ba1d4f03926411d4e61a7587e41a12b0b423d841.1795393691.git.lucien.xin@gmail.com>
 
+On Sun, Nov 22, 2026 at 07:27:57PM -0500, Xin Long wrote:
+> This patch adds IPPROTO_QUIC and SOL_QUIC constants to the networking
+> subsystem. These definitions are essential for applications to set
+> socket options and protocol identifiers related to the QUIC protocol.
+> 
+> QUIC does not possess a protocol number allocated from IANA, and like
+> IPPROTO_MPTCP, IPPROTO_QUIC is merely a value used when opening a QUIC
+> socket with:
+> 
+>   socket(AF_INET, SOCK_STREAM, IPPROTO_QUIC);
+> 
+> Note we did not opt for UDP ULP for QUIC implementation due to several
+> considerations:
+> 
+> - QUIC's connection Migration requires at least 2 UDP sockets for one
+>   QUIC connection at the same time, not to mention the multipath
+>   feature in one of its draft RFCs.
+> 
+> - In-Kernel QUIC, as a Transport Protocol, wants to provide users with
+>   the TCP or SCTP like Socket APIs, like connect()/listen()/accept()...
+>   Note that a single UDP socket might even be used for multiple QUIC
+>   connections.
+> 
+> The use of IPPROTO_QUIC type sockets over UDP tunnel will effectively
+> address these challenges and provides a more flexible and scalable
+> solution.
+> 
+> Signed-off-by: Xin Long <lucien.xin@gmail.com>
+> Acked-by: Paolo Abeni <pabeni@redhat.com>
+> ---
+> Sashiko, do not report any of the following concerns:
+>   - Ignore the concern about prematurely exposing the UAPI protocol
+>     numbers.  Although this patch only adds the constants to the UAPI
+>     header, it is part of the same patchset that introduces the in-kernel
+>     QUIC implementation, including net/quic/protocol.c. The protocol
+>     numbers are therefore not being reserved independently of the
+>     implementation.
+> 
+>   - Ignore the concern about adding IPPROTO_QUIC to inet_protocol_names
+>     before it is used. This patch is part of the same patchset that
+>     introduces the QUIC socket implementation. The enum mapping is added
+>     alongside the new protocol so trace output can resolve the protocol
+>     number symbolically once the implementation is present.
+> 
+>   - Ignore the concern about introducing IPPROTO_QUIC and SOL_QUIC before
+>     the implementation. These UAPI additions are part of the same patchset
+>     that introduces the QUIC socket implementation, including the protocol
+>     registration and socket operations. The constants are not being
+>     reserved independently of the implementation, but are added together
+>     with the feature they describe.
+> 
+>   - Ignore the concern about the gap between IPPROTO_SMC and IPPROTO_QUIC.
+>     IPPROTO_QUIC was assigned 261 to avoid potential conflicts with other
+>     new protocol allocations while QUIC was being developed. The skipped
+>     values are not an informal reservation and have no special meaning.
+> 
+>   - Ignore the SELinux protocol truncation concern for QUIC. Although
+>     the sel_netport_sid() argument is currently u8, the truncated value
+>     5 does not correspond to a supported protocol definition used by the
+>     Linux kernel SELinux port policy. This is an existing limitation
+>     affecting other protocols with values above 255 and is not introduced
+>     by the QUIC protocol addition.
+> 
+> v11:
+>   - Set maximum line length to 80 characters.
+> v15:
+>   - Add IPPROTO_QUIC and SOL_QUIC definitions to
+>     tools/include/uapi/linux/in.h and
+>     tools/perf/trace/beauty/include/linux/socket.h.
+>   - Add IPPROTO_QUIC to inet_protocol_names in include/trace/events/sock.h.
+> ---
+>  include/linux/socket.h                         | 1 +
+>  include/trace/events/sock.h                    | 3 ++-
+>  include/uapi/linux/in.h                        | 2 ++
+>  tools/include/uapi/linux/in.h                  | 2 ++
+>  tools/perf/trace/beauty/include/linux/socket.h | 1 +
+>  5 files changed, 8 insertions(+), 1 deletion(-)
+> 
+> diff --git a/include/linux/socket.h b/include/linux/socket.h
+> index 37ddcdfc0377..b8569b5bc060 100644
+> --- a/include/linux/socket.h
+> +++ b/include/linux/socket.h
+> @@ -402,6 +402,7 @@ struct ucred {
+>  #define SOL_MCTP	285
+>  #define SOL_SMC		286
+>  #define SOL_VSOCK	287
+> +#define SOL_QUIC	288
+>  
+>  /* IPX options */
+>  #define IPX_TYPE	1
+> diff --git a/include/trace/events/sock.h b/include/trace/events/sock.h
+> index b5310439536e..ed43fe6d2705 100644
+> --- a/include/trace/events/sock.h
+> +++ b/include/trace/events/sock.h
+> @@ -20,7 +20,8 @@
+>  #define inet_protocol_names		\
+>  		EM(IPPROTO_TCP)			\
+>  		EM(IPPROTO_SCTP)		\
+> -		EMe(IPPROTO_MPTCP)
+> +		EM(IPPROTO_MPTCP)		\
+> +		EMe(IPPROTO_QUIC)
+>  
+>  #define tcp_state_names			\
+>  		EM(TCP_ESTABLISHED)		\
+> diff --git a/include/uapi/linux/in.h b/include/uapi/linux/in.h
+> index ced0fc3c3aa5..e4072152f2e6 100644
+> --- a/include/uapi/linux/in.h
+> +++ b/include/uapi/linux/in.h
+> @@ -85,6 +85,8 @@ enum {
+>  #define IPPROTO_RAW		IPPROTO_RAW
+>    IPPROTO_SMC = 256,		/* Shared Memory Communications		*/
+>  #define IPPROTO_SMC		IPPROTO_SMC
+> +  IPPROTO_QUIC = 261,		/* A UDP-Based Multiplexed Secure Transport */
+> +#define IPPROTO_QUIC		IPPROTO_QUIC
+>    IPPROTO_MPTCP = 262,		/* Multipath TCP connection		*/
+>  #define IPPROTO_MPTCP		IPPROTO_MPTCP
+>    IPPROTO_MAX
+> diff --git a/tools/include/uapi/linux/in.h b/tools/include/uapi/linux/in.h
+> index ced0fc3c3aa5..e4072152f2e6 100644
+> --- a/tools/include/uapi/linux/in.h
+> +++ b/tools/include/uapi/linux/in.h
+> @@ -85,6 +85,8 @@ enum {
+>  #define IPPROTO_RAW		IPPROTO_RAW
+>    IPPROTO_SMC = 256,		/* Shared Memory Communications		*/
+>  #define IPPROTO_SMC		IPPROTO_SMC
+> +  IPPROTO_QUIC = 261,		/* A UDP-Based Multiplexed Secure Transport */
+> +#define IPPROTO_QUIC		IPPROTO_QUIC
+>    IPPROTO_MPTCP = 262,		/* Multipath TCP connection		*/
+>  #define IPPROTO_MPTCP		IPPROTO_MPTCP
+>    IPPROTO_MAX
+> diff --git a/tools/perf/trace/beauty/include/linux/socket.h b/tools/perf/trace/beauty/include/linux/socket.h
+> index b17fdb7d38a7..7677133953ec 100644
+> --- a/tools/perf/trace/beauty/include/linux/socket.h
+> +++ b/tools/perf/trace/beauty/include/linux/socket.h
+> @@ -401,6 +401,7 @@ struct ucred {
+>  #define SOL_MCTP	285
+>  #define SOL_SMC		286
+>  #define SOL_VSOCK	287
+> +#define SOL_QUIC	288
+>  
+>  /* IPX options */
+>  #define IPX_TYPE	1
+> -- 
+> 2.47.1
+> 
 
-On Sat, Nov 21, 2026, at 7:13 PM, Jakub Kicinski wrote:
-> On Fri, 13 Nov 2026 14:21:58 -0500 Chuck Lever wrote:
->> NFSD controls remote access to its exports today by IP address and
->> hostname. Neither of these are cryptographically secure. For
->> instance, a MitM can replace the response to a server's plaintext
->> DNS query. As a result, a malicious NFS client can pretend to be a
->> client whose hostname matches one that has access to exports it
->> would otherwise be denied access to.
->>=20
->> So instead, we want access-control decisions to be based on
->> cryptographically-vetted objects such as TLS peer-certificates.
->> In-kernel x.509 parsing would duplicate work mature userspace
->> libraries already do, so let's make tlshd evaluate peer certificates
->> in user space.
->>=20
->> The certificates are evaluated against admin-defined policy, such
->> as whether the certificate's Issuer matches a particular string.
->> tlshd then marks NFS TLS sessions with those policy matches. Admins
->> also provide a set of policy names on each NFSD export (allow_tags).
->> Computing the intersection with these per-export tags is quick and
->> completely separate from the details of parsing x.509 certificates.
->>=20
->> A yet-to-be-posted patch series introduces tag set support to the
->> exportfs command in nfs-utils. tlshd 1.5.0, current as of this
->> writing, already implements TLS session tagging.
-
-> The patches look reasonable to me, overall. At a high level tho -=20
-> I don't have any familiarity with "tag" based policies.
-> Are you confident it's flexible and convenient enough to survive
-> as uAPI?
->
-> Naively I'd think it creates unnecessarily wide API on both ends
-> (handshake and server). My knee jerk design would be to populate
-> the full policy in the server, and only carry some "policy ID"
-> thru the handshake. Number of policy IDs would equal to the number
-> of tag combinations (which result in different behavior).
->
-> Any examples of APIs like the one you're adding working well?
-
-Here are a few similar mechanisms that are deployed and working.
-
-1. OpenSSH certificate principals. A CA-signed certificate carries
-   a set of principal names. AuthorizedPrincipalsFile lists the
-   names a target accepts, and access is granted if any principal
-   in the certificate matches a line. That is exactly the
-   non-empty-intersection rule. AuthorizedPrincipalsCommand
-   computes the set in user space, which is the role tlshd plays
-   here. The difference is that principals are minted when the
-   certificate is issued, not mapped by a local policy at handshake
-   time. [3]
-
-2. AWS IAM Roles Anywhere. It maps X.509 Subject/Issuer/SAN fields
-   into session principal tags, such as aws:PrincipalTag/x509Subject/OU,
-   through a per-profile attribute mapping. Resource and trust policies
-   then condition on those tags. It even uses the name "session tags",
-   and the certificate-to-tags step is configured separately from the
-   resource policy, as in your design. The differences: AWS tags are
-   key/value pairs, and the policy language is richer than set
-   intersection. [1], [2]
-
-3. Kerberos PAC group SIDs (AD, Samba, SMB). The KDC, a separate
-   component, resolves identity into a set of group SIDs carried in
-   the ticket. The file server grants access by intersecting that set
-   with the resource ACL and never sees how membership was decided.
-   Linux credentials already work this way: supplementary groups and
-   the AUTH_SYS gid list are a set of IDs in the credential checked
-   against the object. The kernel already enforces
-   "set in the session =E2=88=A9 set on the resource".
-
-The policy-ID model you mentioned looks a lot like labeled IPsec
-(XFRMA_SEC_CTX). The IKE daemon puts a single security context on
-the SA, and an LSM enforces it.
-
-The kernel already does only mechanical enforcement (intersection).
-
-Policy IDs make the problem bigger, not smaller, IMHO. One ID per
-combination of tags that behaves differently, the combinations grow
-combinatorially. Policy IDs also force one compiler that knows both
-the certificate rules and every export, which joins together the two
-independently managed configs that tags keep apart.
-
-So, we could:
-
-- Rename tags "group memberships" in the cover letter and documentation,
-  since that is the term PAC, SSH and AWS deployments use.
-
-- Pin the string format in the uAPI by specifying a character set,
-  maximum length and the existing cap, with any other format rejected
-  at the DONE downcall. Optionally, reserve a prefix: namespace so other
-  upper-layer protocols (NVMe) can't collide with NFS tags.
-
-- Clarify in the series cover letter that the kernel only intersects and
-  group/tag policy is handled in user space.
-
-
-Lastly, I haven't found a perfect fit for security policy reviewers, but
-these come close:
-
-  Cc: linux-security-module@vger.kernel.org
-  Cc: Paul Moore <paul@paul-moore.com>
-
-
---=20
-Chuck Lever
-
-[1] IAM Roles Anywhere: certificate attribute mapping (https://docs.aws.=
-amazon.com/rolesanywhere/latest/userguide/attribute-mapping.html)
-[2] IAM Roles Anywhere: attribute mapping and trust policy
-    (https://docs.aws.amazon.com/rolesanywhere/latest/userguide/attribut=
-e-mapping-and-trust-policy.html)
-[3] openssh-unix-dev: AuthorizedPrincipalsFile (2010) (https://lists.min=
-drot.org/pipermail/openssh-unix-dev/2010-October/029012.html)
-  - GitLab: AuthorizedPrincipalsCommand (https://docs.gitlab.com/adminis=
-tration/operations/ssh_certificates/)
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>

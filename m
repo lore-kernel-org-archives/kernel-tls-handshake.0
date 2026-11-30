@@ -1,49 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796038210;
-	b=Dwocevhz8D9Soq4axZFnjbdkHtHXnva0xE+nD8O3cJe7W416JM25Wr+zlt9URlH08NaZ
-	 eovo62SvMq6VpLj19OKpuBI1ymxLbJpBfqKuuZ4RXjtMmNfur6XyMEOaCgUVkz+x0g8vT
-	 S/SC9UH2BQK3qnoU2goXmkcmzNkcJNeiKWx9+7hz1BRTdlOMcNvg5CN4cxJn0Uc0TshEM
-	 6NBeesknvYk2GLdgjwPjoWuuDOSjlXSDbAztWt71h8oKRrBSS6ckdJwwxXNrYG19wB1jT
-	 AicxM+mk0jMnN65k/NN8zYTIxTewxebfia/x+g9pxfxf162o//gcWGLtlyVnW8gR/SA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796038210;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=C9xqSfdsz7wuGYXfd8l3q5NGccC+ybKDDLXJn+ZQIm0=;
-	b=dNh5bCWrE09/KM15MRg3zeGpCTYfTE6o7OksrvPIBFwSr4g+9Gnv38BKkO1aDtl+oJCG
-	 jnqX41Yb4cbaRgybMxru+cQPFlB9vPYj1BHPM5eNjbX2+Kmxa2t+ARQIAvkMi+AYZQZUC
-	 Js1phGfm5sUMd8vWUIhpqHl+eRSZ0qu6DuaxH1nc0oC4oF2m6iToFYXBIY+OTC2unS4SX
-	 2t0SUq2t7xfXi/zJ6Kl0USS1LS+yh+MiEPrCOWnpvJN5Y9O9AV3hk3YogSymiYsxYoFrb
-	 bgU0Ww5W76bNhps5ltPNyqjPr+PVFC6mSSG7hxFq87BPAVRiZlbhHbk6ZVKX2XnORmg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CvEnH9/E";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796038326;
+	b=ZgNCNVnNQLSpPK/PS3zg5Wj+7uI12ixAqg/ZjSxVfv5yBxA1yGNPcwlFoQKlxbINiY1/
+	 uerATr8Rr+N/jr5pV58IWgikr5CzAYsc7wB18UdiUXPGE4i4r4N4sTmIDtyttDA9ul8ui
+	 4930GEDMXLdoKkXMQNcYVP+I8JcmwEaE/qQ0vNQUYLezIyK0KrakYmCfwqrQLMQwhb7QY
+	 KZKPD+oz0W2Vvya7jYtHJcDkhfjsC/85SyAj/F1VjUQl/eYLEqDDmPOKj9GVYC/JxCEEd
+	 spTbpKzsgiqTd4Bs4GvqxEIqyGNPuz1MLH8IPEK9GFUb+Kph2dkSG7VrFOH9AE4/VPQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796038326;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=TcCNvfjUktMYtdoDwleQ8bOtRctmYNXIKEwq4iiHNX0=;
+	b=kTV1zuTMM/bIjeLcNqA7qtjQzof1lITeiBItZHPkRg8CibqjNB8dPsPY067enkKX3iFS
+	 GWU/V6Ompeq+As/t3brROdEhPufNZ8JKs+KFd0siEVxKqXmWFU3P/qurtYSr5GeV36B2M
+	 lq+IohW00hge8xe990WwP7nTzHQ7A3l3wWiSrW/vu7POeYmjiie2Oisb7xh8sesVWAIP1
+	 JT3amK/65c8cWXK0L+b87WZ9WSZWOtBhrYR+H0qTqMQz1zkJPYq8fz45PSCkRUn/7YsFt
+	 GC33hS5Em3AthKK7xp5zZETx0GmpW06pNcWCYt3LJGbGJY/PTghKWSFD4hf6WtolenA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6wvUxJe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04010606A330;
-	Mon, 30 Nov 2026 11:30:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8EC4606A320
+	for <kernel-tls-handshake@lists.linux.dev>; Mon, 30 Nov 2026 11:32:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvEnH9/E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F6331F000C1;
-	Mon, 30 Nov 2026 11:30:09 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6wvUxJe
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796038326;
+	b=Xy8pIMuJtsrdFPHhCBvs9PVjVjkRglsbyFURxtj1ra63r1ax6LcmVNYRxGi7iZDVAy8W
+	 DCS+4y+XaWm6aNmZZ7gYql4nabjsh7WkBZEyN5SaSGdYezZMc9W4K1DjKHexbTHqI0e8i
+	 6jEKETnDFr8ygrqBjpJxZl84sRqzhqH67VA36iZwJEtbmw3frDKJ6kaU3bARENIu+Nw1g
+	 VbmekjMbSr5iwyi4zyhyheKe+E6aNJcnqC26LgQ7vPhC2eIpjUTN67ANHQ5zqP2fv0Fuh
+	 HAWpCHxaJD3xeAhEd46bRmBEnVk7zMrZzWAmfpvPpoCJrZluSdDjr0Pp1tIlSo9aORw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796038326;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=TcCNvfjUktMYtdoDwleQ8bOtRctmYNXIKEwq4iiHNX0=;
+	b=DFc2zCInkooyBQ2Tthl26tnaQfKbKBMFdPuewpy2ZFL+1J3iIyTNoEcvUujo42KLvoeD
+	 H5aQJ0pwjEaHnRs3QY1yj250vDE7guYGV2m56InruMUpeOwYx5gW8Bv4LV4YljbnbmbTk
+	 0uzaodyfH9N5jDBrhy7+cgSorBJ4V4bpSao9enU8CGee8A8OufrN/eYVXS1vxpXDFLYnX
+	 Agp+1PvZ7UhO8kTq6lsfiBL5nZXJo3zwHrMVYfDS6tv/V4UeOq5ZTbOAecLqU7XwLJDGy
+	 sfdqfgzA+xSVDYF/ER1JhDJdkFALZHBIidw9fK2zZJazal3cbdNy5FnTqemCVPbB01Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4A2FE1F00897;
+	Mon, 30 Nov 2026 11:32:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796038209;
-	bh=C9xqSfdsz7wuGYXfd8l3q5NGccC+ybKDDLXJn+ZQIm0=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=CvEnH9/E6deaHKMsHt/ZLPy1KX/S7aPsJKI6UjajINffhQxx2+LBIJPEvEw2qazbI
-	 v5jhaUU/KaMrFHeGOAEQx+EAKqdOlw/VC1EBJUyG7IRb2B55VGLlAjizEbwv2tomUn
-	 0Fdst77mBkfmkqi4xukFLDDZM8bBGERWzBZr50hzS4gAikaV5Q3yDfzptlxVArHz9U
-	 w4OahvkxQEZrJZjXwJczVud5iJi42P/A//pJ+Q59vlNOXJPZTHakMIxle/OMCmSIUg
-	 Ixe21zRRBWAuvodskocg0oYU8fWfVWLfqN0jr/oD4iuj8N/UzoWLgccTDazDxTnpuF
-	 3n/GcWM1aAUew==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 346DD39D608D;
-	Mon, 30 Nov 2026 11:30:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796038326;
+	bh=TcCNvfjUktMYtdoDwleQ8bOtRctmYNXIKEwq4iiHNX0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=m6wvUxJelXUgyFi1GE7Wbri7fKADWSFBZFkBfrznoLONjCq7myKna/m/aKqXJJSPN
+	 ZQqw+rz4/9+9driNT/6Lu86dyVo+ycPLevXlObk9bke2+LR+brxkbj6p4ezEb7fz+v
+	 FB7Qdq1+bewZHV7RTRguhS3J5Gg3poSoGu6UqlOnOkTq35tj7ZBbz2/YphYDVJM9IT
+	 nvKlXPLl5k2QLy2pUUSevarWxJ/aQtI83wnedptCEGuPkwh1Zv/T0ccwdqBxZa1i0T
+	 laWDw1MC89lI5c1l/xhxk5jBze9jQUpoW1Sevuwnet70iyAqyC4BB7n1vtUNPa4q9J
+	 zMTrMYuznXnUw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C1E5E4E7C5;
+	Mon, 30 Nov 2026 11:32:01 +0000 (UTC)
+From: Martin Belanger via B4 Relay <devnull+martin.nvme.dev.gmail.com@kernel.org>
+Date: Mon, 30 Nov 2026 06:32:00 -0500
+Subject: [PATCH] tlshd: allow kernels without TLS_TX_MAX_PAYLOAD_LEN
 X-Mailing-List: kernel-tls-handshake@lists.linux.dev
 List-Id: <kernel-tls-handshake.lists.linux.dev>
 List-Post: <mailto:kernel-tls-handshake@lists.linux.dev>
@@ -53,81 +82,101 @@ List-Unsubscribe: <mailto:kernel-tls-handshake+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kernel-tls-handshake+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v19 00/15] net: introduce QUIC infrastructure and
- core subcomponents
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179603820801.3238314.13469060326902187642.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 11:30:08 +0000
-References: <cover.1795393690.git.lucien.xin@gmail.com>
-In-Reply-To: <cover.1795393690.git.lucien.xin@gmail.com>
-To: Xin Long <lucien.xin@gmail.com>
-Cc: netdev@vger.kernel.org, quic@lists.linux.dev, davem@davemloft.net,
- kuba@kernel.org, edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org,
- metze@samba.org, mbuhl@openbsd.org, tfanelli@redhat.com,
- hepengtao@xiaomi.com, dreibh@simula.no, jamie.bainbridge@gmail.com,
- linux-cifs@vger.kernel.org, pc@manguebit.org, linkinjeon@kernel.org,
- tom@talpey.com, kernel-tls-handshake@lists.linux.dev, cel@kernel.org,
- jlayton@kernel.org, steved@redhat.com, hare@suse.de, aahringo@redhat.com,
- dhowells@redhat.com, matttbe@kernel.org, mail@johnericson.me,
- xiyou.wangcong@gmail.com, alibuda@linux.alibaba.com, jbaron@akamai.com,
- illiliti@protonmail.com, sd@queasysnail.net, marcelo.leitner@gmail.com,
- daniel@haxx.se, andrew.gospodarek@broadcom.com, mef@scarletmail.rutgers.edu,
- paul@jakma.org, kuniyu@google.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-tx-payload-len-fallback-v1-1-b52dcfb18f15@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBA0auQWTtJB1OIXsW4mJYBBptCWjQYw
+ t2tunyL/3fIklQyXKsdkrw06xwL6FSBHzkOgtoVQ23qhuhscN1w4XeYucMgEXsOwbF/IF2Ms2Q
+ b620LpV6S9Lr9zrf73/npJvHrdwfH8QGGueK7ewAAAA==
+X-Change-ID: 20261130-tx-payload-len-fallback-190b51565c57
+To: kernel-tls-handshake@lists.linux.dev
+Cc: Chuck Lever <cel@kernel.org>, Wilfred Mallawa <wilfred.mallawa@wdc.com>, 
+ Martin Belanger <martin.nvme.dev@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796038321; l=2842;
+ i=martin.nvme.dev@gmail.com; s=20261014; h=from:subject:message-id;
+ bh=igwt2yLXsYdPVeU7tiz3F1aaNMKMQjsF68syMOLAfVw=;
+ b=oRwOwMAcyzONgcHwPotAhltwAeZYHFo00AbWqejYAXEzZx0nfaY7y1qa651lPycbPUDFJEVq3
+ FJwWUnfWbV1DrFI3vewOK7qLlAvVXzVcJaf9fiAKnkYZf7R4QtqmrsS
+X-Developer-Key: i=martin.nvme.dev@gmail.com; a=ed25519;
+ pk=4K+XXetGK35w2LzRRddd/bbHawZU222BN+YZRuSpN+k=
+X-Endpoint-Received: by B4 Relay for martin.nvme.dev@gmail.com/20261014
+ with auth_id=1176
+X-Original-From: Martin Belanger <martin.nvme.dev@gmail.com>
+Reply-To: martin.nvme.dev@gmail.com
 
-Hello:
+From: Martin Belanger <martin.belanger@dell.com>
 
-This series was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+configure detects TLS_TX_MAX_PAYLOAD_LEN in the installed kernel
+headers. A kernel older than 6.19 rejects the option with
+ENOPROTOOPT, and tlshd then fails every handshake. Distributions
+often ship newer headers than the running kernel.
 
-On Sun, 22 Nov 2026 19:27:56 -0500 you wrote:
-> Introduction
-> ============
-> 
-> The QUIC protocol, defined in RFC 9000, is a secure, multiplexed transport
-> built on top of UDP. It enables low-latency connection establishment,
-> stream-based communication with flow control, and supports connection
-> migration across network paths, while ensuring confidentiality, integrity,
-> and availability.
-> 
-> [...]
+Ignore ENOPROTOOPT when the peer did not negotiate a record size
+limit below 2^14 bytes. The kernel then sends records of at most
+2^14 bytes, which the peer accepts. If the peer asked for smaller
+records, the error stays fatal.
 
-Here is the summary with links:
-  - [net-next,v19,01/15] net: define IPPROTO_QUIC and SOL_QUIC constants
-    https://git.kernel.org/netdev/net-next/c/9c70f91796fe
-  - [net-next,v19,02/15] net: build socket infrastructure for QUIC protocol
-    https://git.kernel.org/netdev/net-next/c/53f14d30a2a3
-  - [net-next,v19,03/15] quic: provide common utilities and data structures
-    https://git.kernel.org/netdev/net-next/c/9e136ddaa015
-  - [net-next,v19,04/15] quic: provide family ops for address and protocol
-    https://git.kernel.org/netdev/net-next/c/1dd25f936dce
-  - [net-next,v19,05/15] quic: provide quic.h header files for kernel and userspace
-    https://git.kernel.org/netdev/net-next/c/b4cf4c9e892e
-  - [net-next,v19,06/15] quic: add stream management
-    https://git.kernel.org/netdev/net-next/c/23328e89cb1a
-  - [net-next,v19,07/15] quic: add connection id management
-    https://git.kernel.org/netdev/net-next/c/0e55ff28470b
-  - [net-next,v19,08/15] quic: add path management
-    https://git.kernel.org/netdev/net-next/c/6c0e736edf15
-  - [net-next,v19,09/15] quic: add congestion control
-    https://git.kernel.org/netdev/net-next/c/b17d11002c41
-  - [net-next,v19,10/15] quic: add packet number space
-    https://git.kernel.org/netdev/net-next/c/453863641589
-  - [net-next,v19,11/15] quic: add crypto key derivation and installation
-    https://git.kernel.org/netdev/net-next/c/8c3c6c4acb45
-  - [net-next,v19,12/15] quic: add crypto packet encryption and decryption
-    https://git.kernel.org/netdev/net-next/c/eb65701f0fba
-  - [net-next,v19,13/15] quic: add timer management
-    https://git.kernel.org/netdev/net-next/c/0514d5b99ba4
-  - [net-next,v19,14/15] quic: add packet builder base
-    https://git.kernel.org/netdev/net-next/c/2f00d3000c5c
-  - [net-next,v19,15/15] quic: add packet parser base
-    https://git.kernel.org/netdev/net-next/c/c889cc690a1a
+Fixes: c1610edc2f08 ("tlshd: support setting the record size limit")
+Link: https://github.com/linux-nfs/ktls-utils/issues/63
+Signed-off-by: Martin Belanger <martin.belanger@dell.com>
+---
+Tested in a VM with nvme-tcp TLS to a loopback nvmet target, tlshd
+built against 7.x kernel headers:
+- 6.18.63: without the patch, the handshake fails ("setsockopt
+  (TLS_TX_MAX_PAYLOAD_LEN): Protocol not available"). With the patch,
+  the connect succeeds.
+- 7.3.4: with the patch, the option is set and the connect succeeds.
+Not tested: a peer that negotiates a smaller record_size_limit on an
+old kernel. That case still fails, as intended.
+---
+ src/tlshd/ktls.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+diff --git a/src/tlshd/ktls.c b/src/tlshd/ktls.c
+index 07651bc..2251753 100644
+--- a/src/tlshd/ktls.c
++++ b/src/tlshd/ktls.c
+@@ -348,18 +348,30 @@ static bool tlshd_set_chacha20_poly1305_info(gnutls_session_t session, int sock,
+ #endif
+ 
+ #if defined(HAVE_GNUTLS_RECORD_GET_MAX_SEND_SIZE) && defined(HAVE_TLS_TX_MAX_PAYLOAD_LEN)
++/* RFC 8446, Section 5.1: largest TLSPlaintext.fragment */
++#define TLSHD_MAX_PLAINTEXT	16384
++
+ static int tlshd_set_record_size(gnutls_session_t session)
+ {
+-	uint16_t max_send_size;
++	size_t limit = gnutls_record_get_max_send_size(session);
++	uint16_t max_send_size = limit;
+ 	int ret;
+ 
+-	max_send_size = gnutls_record_get_max_send_size(session);
+ 	/* For TLS 1.3 kernel expects us to account for the ContentType */
+ 	if (gnutls_protocol_get_version(session) == GNUTLS_TLS1_3)
+ 		max_send_size -= 1;
+ 
+ 	ret = setsockopt(gnutls_transport_get_int(session), SOL_TLS,
+ 			 TLS_TX_MAX_PAYLOAD_LEN, &max_send_size, sizeof(max_send_size));
++	if (ret < 0 && errno == ENOPROTOOPT && limit >= TLSHD_MAX_PLAINTEXT) {
++		/*
++		 * The kernel predates TLS_TX_MAX_PAYLOAD_LEN. It sends
++		 * records of up to 2^14 bytes, which the peer accepts
++		 * because it did not ask for a smaller record size limit.
++		 */
++		tlshd_log_debug("kernel does not support TLS_TX_MAX_PAYLOAD_LEN");
++		return 0;
++	}
+ 	if (ret < 0)
+ 		tlshd_log_perror("setsockopt (TLS_TX_MAX_PAYLOAD_LEN)");
+ 
+
+---
+base-commit: e957590189ea88663dee97348dd42a5dceb4a6ef
+change-id: 20261130-tx-payload-len-fallback-190b51565c57
+
+Best regards,
+--  
+Martin Belanger <martin.nvme.dev@gmail.com>
 
 

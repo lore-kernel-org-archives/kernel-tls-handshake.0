@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796161373;
-	b=fPTo74dW2qeLmdPhkoSl/q5S4BFqhbTlWnAmDNaBer9UdWADIqot3RRIw18tefQC20+E
-	 mm8y9a5rhz8BRgRKJHBNcp79tszr+0KaYIvr53P+Hwy0R0F7Ux1YqaeRcNgRpr5BvqET/
-	 BUTrmIs64agqEXyxldBAc06yIRBi+JRpNwiRAoMRyLLKXipBGA84/87Z0G3SvIOTDXdx7
-	 cmUyqNV4484aVN9gkx82To3iJtKxh/pFEUz23uGoY5yyJjqTWeEZ4WI5Y6nNlYD/E/7XA
-	 XKSG0kz824tbSHJZaJPiXT28cn0nWnDD51ywutUTWpVDgxX+QJBQCYUEu0hYk+aqOww==
+	b=pGulUEt9a9qglCbFcvTDPI5nZJFtSa9VBSH50j22xB60KxbrINLrIFvYb8Q2GVPQ4vWZ
+	 ras5jJu388Yz8zL0iqOCwnZ63cci2MGMYXp+hCT536nm/afz+2sqnsFwqjYghlPzTLB20
+	 kCibeded70Af8ueP7aUEfj7GHcBZA7ZyOgHbWFCg3b85e6uFH/ZetCPF17nvsZ993vGQw
+	 r+YiPS12mZ2pTWH8q484CHJGDOGbrdEN/cXSmAgHCvSAfU4NGYf2yFBlJomJ7SjpX+lPL
+	 4ErTojs8zlwJt5zFotZn87xvpRRILWg22uxMUOlBTLwFyTo1Kz8l7R/zH490Q3C6LxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796161373;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Ih85uHl9RH5sK7saBpcPFne/I2t8sF958uXht8nPKsU=;
-	b=2NVzSm7l6sPbhNjuME3IHoQ4llE5fN6HIR+VSaX4TIcW0cFC338Ad7RirAEUHxFTNZPU
-	 bafWh3v7smHoOUH79iYedV0z1CLaQyDahjYhoMLC1YkH8pF42Sbi8/FhULtMy/N+51FnP
-	 PzPdpZ8/jt4kdxj/3Tw0IfRu7Tq/DgrzkRyEmPnnuUs8LUp3iw2p7U9vHFFH8gi6EdMTZ
-	 gp1UeDXaQCWIovctxqent+mpNI+hi1FecKW8xGnYkx4Vk6YrRfg6w1aHnTukikHPjUmFF
-	 UT5PFORpWmjGo0iQ7HxgK3Y+bFJa7gSDMoIfKxbXg2/9g5WnOAKwCoO3mW/Y+6PTndg==
+	bh=JCYjGLLzO/w7n8xN3tDi4lkShrHSrBi51DaZyuU5ack=;
+	b=2kKxQFVL+3HFy/qJduHK6Mlf9C5V241yk1smsvS0yuSU6AUxJZxi6E87dFBPGXNelLna
+	 OvvyIL0F5mTLVXCofZmAsvSNoGa1mxPeBzF7TSkHpcAq3EZSYTtw8K0DEsgRKlaXMOqVa
+	 XwDOntKn6dOndkowb7QPewN+6kGSFngAjNpcxe1qFRgod6Ys4fsSkRmsKF/ZunxKL/Bj0
+	 S2H4Vu0yBsCbcTc5+HwfZFEN0YhIp1ysVrT4dFeXoeXLuubTAG4FYy3z0WIcJKADULPGa
+	 aABYrbGjJOSFHZ5/+g0tutMloFIHAHBv8fBQbpXFBhtst+DwXhWqydoe4Dbpgk+sqDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaLWpsE6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UwnYbZcv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A358606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73FB7606A327
 	for <kernel-tls-handshake@lists.linux.dev>; Tue,  1 Dec 2026 21:42:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaLWpsE6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B01991F000C1
-	for <kernel-tls-handshake@lists.linux.dev>; Tue,  1 Dec 2026 21:42:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UwnYbZcv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2187C1F00898
+	for <kernel-tls-handshake@lists.linux.dev>; Tue,  1 Dec 2026 21:42:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796161372;
-	bh=Ih85uHl9RH5sK7saBpcPFne/I2t8sF958uXht8nPKsU=;
+	s=k20260515; t=1796161373;
+	bh=JCYjGLLzO/w7n8xN3tDi4lkShrHSrBi51DaZyuU5ack=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=IaLWpsE69YXCuYZoGsaCcWMk+hLl2n1lmvzo99kgF6yprHni4ZSsCvobY/RhpyCl3
-	 LGOWuy9CsvOnqGxmYMTnFBKk/WQ1m7+DATna6VsN/bpAf8UrNh4X8ldEhIGSEX2lGE
-	 I/FvDlntmVv8fBDGVJcCNfJshB09kWWwrqlt/IdpHtRRhQdovECzfSCzcOmywp9klI
-	 8OB1H2obgHq07lVY0qN4vnjk+F34PNuxxuv7K6OndyjYoSB4SV4I2qWX4sm1syQ722
-	 W1fx/31bHMyQd+siE3fWSH0gQ6o9EfGBIlljKrwDJDtlHJBW8R+Ik7uPTAyEOMyZwo
-	 u9VkPcUdsmHyg==
+	b=UwnYbZcv6lMDFsW0OBqdARRNoFDXwMv1dPrPYCXG5h1+vGhMqefkMMzwWh0aX8JK+
+	 Ao7RDvdKKhTWHGglulatNjSkaJWJqWapK09tbyeTjZToAG06iozEhZgA+wUFRN+cRH
+	 fc/T5WXpoWLf0FpqbjU3L2ktcltpQxtmf239O8A5ZF0w/qOcyWuRGmVKZ9qLr7pGUl
+	 4KqkzWQuLeBi3e7vxsiPvuWNC+dX/xNV8TYF6nRn0J8ZR/Z5t4XiIcB47wwVaLz7CO
+	 uGQAQMdZo1qYSjtAeYH7sbYnarMwX445rKi4FBtQegi25f1mzG4AFEoNMvNZ+zGtxc
+	 HlgFSYAvzaHCQ==
 From: Chuck Lever <cel@kernel.org>
 To: <kernel-tls-handshake@lists.linux.dev>
-Subject: [PATCH v1 7/9] tlshd: Re-arm select() on each pass of the QUIC handshake loop
-Date: Tue,  1 Dec 2026 16:42:46 -0500
-Message-ID: <20261201214249.296675-8-cel@kernel.org>
+Subject: [PATCH v1 8/9] tlshd: Link a configured keyring only when root owns it
+Date: Tue,  1 Dec 2026 16:42:47 -0500
+Message-ID: <20261201214249.296675-9-cel@kernel.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261201214249.296675-1-cel@kernel.org>
 References: <20261201214249.296675-1-cel@kernel.org>
@@ -58,54 +58,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tlshd_quic_start_handshake() initializes readfds and tv once, before
-its receive loop. On Linux, select() overwrites tv with the time
-remaining and clears the socket from readfds when it times out. Once
-a total of one second has elapsed waiting for the peer, every later
-call has an empty set and a zero timeout and returns at once. The
-loop then spins on EAGAIN from recvmsg() until the handshake timer
-fires or the socket fails, so a peer that stalls mid-handshake keeps
-a tlshd child at 100% CPU.
+tlshd_keyring_link() looks up each keyring named by the keyrings
+option in [authenticate] by type and description, then links the
+result into the session keyring that every handshake child shares.
+find_key_by_type_and_desc() falls back to scanning /proc/keys, and
+any local user can create a keyring with a chosen description and
+grant others permission to link it. If tlshd's own keyrings do not
+reach the administrator's keyring, the scan can return the local
+user's keyring instead. The server PSK callbacks then search that
+keyring for the identity a client offers, so a PSK planted there
+authenticates a remote peer.
 
-Reset readfds and tv before each call to select().
+Refuse to link a keyring that uid 0 does not own. Keyrings whose
+names start with '.' skip the check, because add_key() and
+keyctl_join_session_keyring() refuse such names from user space. The
+kernel creates .nfs with the owner of the network namespace's user
+namespace as its owner, and tlshd does not always see that owner as
+uid 0.
 
-Fixes: 43a15fed2f33 ("tlshd: add support for quic handshake")
+Fixes: a70f14354543 ("keyring: merge keyring lookup in tlshd_keyring_link_session()")
 Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
- src/tlshd/quic.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ src/tlshd/keyring.c | 34 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
-diff --git a/src/tlshd/quic.c b/src/tlshd/quic.c
-index 25813e7385bd..f845b21540f6 100644
---- a/src/tlshd/quic.c
-+++ b/src/tlshd/quic.c
-@@ -741,13 +741,10 @@ static void tlshd_quic_recv_session_ticket(struct tlshd_quic_conn *conn)
- void tlshd_quic_start_handshake(struct tlshd_quic_conn *conn)
- {
- 	int ret, sockfd = conn->parms->sockfd;
--	struct timeval tv = {1, 0};
- 	struct tlshd_quic_msg *msg;
-+	struct timeval tv;
- 	fd_set readfds;
+diff --git a/src/tlshd/keyring.c b/src/tlshd/keyring.c
+index dd65d0c5b178..570540b43eeb 100644
+--- a/src/tlshd/keyring.c
++++ b/src/tlshd/keyring.c
+@@ -245,6 +245,34 @@ out:
+ 	return serial;
+ }
  
--	FD_ZERO(&readfds);
--	FD_SET(sockfd, &readfds);
--
- 	if (tlshd_quic_session_configure(conn)) {
- 		conn->errcode = EACCES;
- 		return;
-@@ -775,6 +772,11 @@ void tlshd_quic_start_handshake(struct tlshd_quic_conn *conn)
++/**
++ * @brief Check that root owns a key
++ * @param[in]     serial  serial number of the key to check
++ *
++ * Any user can create a keyring with a given description, so a
++ * keyring found by name is trusted only when root owns it.
++ *
++ * @retval true   The key is owned by uid 0
++ * @retval false  The key is owned by another user, or the check failed
++ */
++static bool tlshd_keyring_owned_by_root(key_serial_t serial)
++{
++	unsigned long uid;
++	char *desc, *p;
++	bool ret = false;
++
++	/* The description has the form "type;uid;gid;perm;description" */
++	if (keyctl_describe_alloc(serial, &desc) < 0)
++		return false;
++	p = strchr(desc, ';');
++	if (p) {
++		uid = strtoul(p + 1, &p, 10);
++		ret = (*p == ';' && uid == 0);
++	}
++	free(desc);
++	return ret;
++}
++
+ /**
+  * @brief Link a named keyring into one of the caller's keyrings
+  * @param[in]     keyring  name of the keyring to be linked
+@@ -272,6 +300,12 @@ int tlshd_keyring_link(const char *keyring, key_serial_t dest)
+ 		tlshd_log_debug("Failed to find keyring '%s'\n", keyring);
+ 		return -1;
  	}
++	/* User space cannot create a keyring whose name starts with '.' */
++	if (keyring[0] != '.' && !tlshd_keyring_owned_by_root(serial)) {
++		tlshd_log_error("Keyring '%s' (%lx) is not owned by root\n",
++				keyring, serial);
++		return -1;
++	}
  
- 	while (!quic_handshake_completed(conn)) {
-+		/* select() modifies readfds and tv on return */
-+		FD_ZERO(&readfds);
-+		FD_SET(sockfd, &readfds);
-+		tv.tv_sec = 1;
-+		tv.tv_usec = 0;
- 		ret = select(sockfd + 1, &readfds, NULL,  NULL, &tv);
- 		if (ret < 0) {
- 			conn->errcode = errno;
+ 	ret = keyctl_link(serial, dest);
+ 	if (ret < 0) {
 -- 
 2.56.0
 

@@ -1,124 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796173496;
-	b=mKl//vL0SQZZVWfjWFiiJDRazQkZi4Yw/zK/xXbMqFAt7mEDb084r3JHgDsjPaDm9EhM
-	 oFA0CKv5G40MWAH/lEeKlOwy1AW+CqNbQ3hfZxuyVInbkhwKxUJjKcW3v9sNwyHCzZs4e
-	 DkBQok4nTQHNq+cBZhpc+fflS/9RFeZkqrQ6mXtY4wrBhVkBakw+qPbvr4LocOY5A176q
-	 vJA6kGH2r4KQytW98jEYtQxcBTpiANWpSyp94wx+Z2/OjLY0PbzQmSgjBfBK5MqniiL5D
-	 FpcKh94mMjLdeHYly6w7sCXJFh9ldIk3s7B72i1oMUHK1zh6ieioaKsg/rwb4OfyO9g==
+	t=1796225838;
+	b=miKH8ueAB/H6LgLsOkqFzNSbEO2w36+FYEj5l+wCVA+WKDSt615qAAqq7WDJNkbpW6Bu
+	 bvYniypqBRdbPn2NWhUMvH4BSHgrk22Ubk6szqDTDRKL4cketeFMXX2EYUOoI/cfbjOeI
+	 qnEsbsBF8XlePk5yWCA90m0B2JvvK6UT72zWHkHqkmufYMJGRc8Ees67o9ZAdIuBw+Ejt
+	 5l7jEWH5EuhzkT2p2Pdmpyv8GX+24WLXfJEYE0hU037A0NjoQcRLun82pJKz0/fHFaJcA
+	 C4cHQfu66kPtaMXGR87CxasZFvZ66i0quReUZQ8hc2JfhTkqgz9LUf5jIPqafDAr5JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796173496;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Subject:From:To:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=qJA1IIfeWtqxPrHTBhlTMiqvTnQ625uP1N9m+oxIEZ8=;
-	b=ooBk/ZUQq9R55crbCVxHMeJt6LKIRWi2Lf//Wu3orORv/LvImh28rCAu0zxWYdBKlFql
-	 nCfK+ECX3AvW/nskvr3tJag7zsbrO6trSgNSxUAfbEfxhqtuTENKSpllN8tDmDGu4thFI
-	 cK8cQ6YV335iIWpwVTF8iNGwUTgZAzbvj9r7bNmzJ2npjQsfMI4CGefEcBZseimSkNSLd
-	 0wYeqZzM/AreP1pSiJJpOlDUBunnpo091KfxZgpT8Hl4TnFnCkxcszFygcI2eMKCc6HAB
-	 uKlBCinJYdUFpfZcDcBCxzsOqzQAlZQPDr8+45ghmVWS/5Ml9wlzvca/fMEqmSnRlyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225838;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=F2wRZy+jfXwd1hOgae58aXsiZQ2tH0hmCreJWg5Q5XI=;
+	b=wJcqw0yjXPhgZmKzaNt8SSneZJmr5nkncMwyT3/YaVk3pHLiy1UEU1rPPpePmB2ZYrCi
+	 jzVvk6eXlZMsE4bUOHE1u0teG+4Ub3SIMU4DPf6wTPzIrCKltmEemKLGIrVGRVREIGbND
+	 0DyMN96lZ8DT4bYGaH3XVBJC84r2VsAYhkdfDDhPeavmN4RM9EH9ug10BQgH1XFF23A5n
+	 lN6W6xg2smN4/8bT/QVzXFvYuu7gahHDHRooybloKjiq9NsudinXEHm8rlqBWTcbPqkMp
+	 PV9NwjZuF8cTVWWRwkl0yT1E8Y3Df5b/PObXu4jPfj5bsgREZflo7JkZzbRm1qWlS8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=alistair23.me;
-	spf=pass smtp.mailfrom=alistair23.me;
-	dkim=pass header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm3 header.b=qS0jXzfo;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=p7qIRE9C;
-	arc=none smtp.remote-ip=202.12.124.146
-Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=voq97teT;
+	arc=none smtp.remote-ip=74.125.224.132
+Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22813606A31A
-	for <kernel-tls-handshake@lists.linux.dev>; Wed,  2 Dec 2026 01:04:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22813606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alistair23.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alistair23.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E4A6606A31A
+	for <kernel-tls-handshake@lists.linux.dev>; Wed,  2 Dec 2026 15:37:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E4A6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm3 header.b=qS0jXzfo;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=p7qIRE9C
-Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
-	by mailfout.stl.internal (Postfix) with ESMTP id 7B2511D000B4
-	for <kernel-tls-handshake@lists.linux.dev>; Tue,  1 Dec 2026 20:04:55 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-12.internal (MEProxy); Tue, 01 Dec 2026 20:04:55 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alistair23.me;
-	 h=cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796173495;
-	 x=1796259895; bh=qJA1IIfeWtqxPrHTBhlTMiqvTnQ625uP1N9m+oxIEZ8=; b=
-	qS0jXzfofydp9lPsPDKYob5s+pj1ZmHZo0tIzw7Ljevg8rx6H6NCuO/BMU11/0xS
-	NgHZx+h3BJqzb5Lg4RiC5eDbUQ6vf0CsRmYI+JaOTIWsvw7tWFoWrVRyKLq6EygC
-	+KoNFgg99WJnf2tpVc2zeOpzowQ+7MvO+d3S8v5wGwF93FoU6UWPkYfYoA6WJPZk
-	VQtpXwMLvjVr+8SRJcbcLvu3WRg4OvTkkrLpQWHq35u32vrPtAvkjXmnd2nQHzsi
-	EJ8wEqHrmYdvDH9+PPlKFChVXMLzqz2Y/wt6WVAT6oluX3KYD3FBQU/bGmO12lGk
-	uwmMOp8iOzQ9KrmxvDxYPg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:content-transfer-encoding:content-type
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796173495; x=1796259895; bh=q
-	JA1IIfeWtqxPrHTBhlTMiqvTnQ625uP1N9m+oxIEZ8=; b=p7qIRE9CSjNpq35ik
-	Ztf/yPCpKECLhF1xrf8bVfw/8rd40GTTILKrtcw/na78k3aCHjZIfgEmMUAznhv4
-	CDXQgD3JB+XPyNyVETJG1kQa1Pbj7hbcAwy5UjqlucfYt9hstEkEOrJt2/CYmE4s
-	5pDZ0Sx/n9pkvOEoHQPfgpauDtrwCpJKfE9quqiQQ50IBHau1v+5lL7m1E4W+/9P
-	IKwzWqHvq1x+ftGx4+MjPjAXS39OHVoYCTA1wXvUy2X64U5wROeeDMStWUWf5vJR
-	wlKEHnIcZ9390TGRSs2yTxqK3dNnz3UMRoFyk6gZocNKxD+HXe907+aSQZislyFF
-	2tKwg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=alistair23.me a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796173495; d=alistair23.me;
-	mf=PGFsaXN0YWlyQGFsaXN0YWlyMjMubWU+;
-	rt=PGtlcm5lbC10bHMtaGFuZHNoYWtlQGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm3:rsa-sha256:Dj0TggY+5vfFW2ncw18USxcjFhoY909Gb+Ryuo1cB5Eiktd
-	Q8tYxPNElverb4Jexwd9LwvtvRchh+df5It1Tq7BBW1K7oPzYc9pmeV+YynyEQ2y
-	oE9rH1hDg7u3K+wT9fyeaqP5cQ73kij6B0ASpf+EmHA34cBYvSu3lEIBlfufqs57
-	fMLgRdCIyYvaT4hjCosCpnVKMqTqQfqccyGHdeIPRcnvuDWoFYSKraq3KH4CCMjY
-	PnV31O00a48u810WJNtaHYNjUvSWFoETMTfFQMFFeFtnrKAav683n9h06DuqL8tN
-	ZOhSxhFYRtH92kZGi7HoFEjfEmeetaAO9A9ixlQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=content-transfer-encoding,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to,
-	user-agent;
-Message-Instance: m=1; h=sha256:lVmRGefpTMu2s/whdO3PYjvVZKxEDPKmVWKpPQljCQE=:qJA1IIfeWtqxPrHTBhlTMiqvTnQ625uP1N9m+oxIEZ8=;
-X-ME-Sender: <xms:t24Pa4Kp9UV4ogApTfxn0S0ukDOt5zMZIQsDmndeEjF5C8NyZqKr2w>
-    <xme:t24Pa-KXT1gZb_0Hcd-rfvogqlPxxzLvx1GtxYP2BcHUYPMEU9kXR_3fhSzcIpWrs
-    KLXxLcGIkiI550II7TWFyVWrNDxOW1N-a9OaI2VwnjKjW7gwIDy2J9T>
-X-ME-Received: <xmr:t24Pa2Wt-VBut4uzOYy23u7nYthHErqVXcvFRS1wio0f3sVWY6y8VnMTcha1eYLwhNivQlIOUJ-ovarYk2-2hHyD9_Y>
-X-ME-Proxy-Cause: dmFkZTF2YF6ZIicmdNNlCFBm25bF8K0U3h6bWh3azFLScxsTSd2BUiAIQ7eD18DdnFdq+I
-    sda7WoYyBxw0QcC561TxsXA5aAtAtZZARbNVZ2YRFYqJjfpdsAUu6hUcUIrjm8GTZreGNp
-    LjaVgATUqD40t40kbLqXWwy2+wEKdGKFgK/+M5SSWNt/Cux5awPJPdrMTb6yyWRocUK7HO
-    9CGVFN00bN9rxDGA9gTSeDG5I8bu38mabrqT0badglHkSi5O6KxiqS4j/oz62sRyuERjGX
-    fiNHtCffLuE9RkavFdU0rxulavjCUEycnn9mpMpPpe9tlequJGH3KWbwv1q82Ws0MOaNfc
-    GWNmSrXKqWdGW+I0pc3mPcL1km/M9PGCQshIs9IAFs0epvubHvc4i2a1F07bGqlIdbnmTO
-    tzGRAT6qa9uC/CInei3rDp0uvlY0cvcUHh2WLSChFGhj3/ke743Zc0OHIblukeqtyf5cpr
-    lYdi5RWWxVv2k2JPGw1v52QUK4oghRE83UiUsGojbJsVsbBK8IHBPxhWVZRyOUewJECa8/
-    m7vITRYVllt7PAPGcsG4Whro/eeEStUSLvFv2oELnozJu93Uq9/9q2Flg17RH/PGYzetDr
-    RSx63R04l32MC4krH/g34YiBEVontrkIVbUbvokd1y7X2BBjkDCG+YC15KMQ
-X-ME-Proxy: <xmx:t24PawjbDWN2nk8hck6vWJmqXZxyXMNqCQCsgOXY7WUryQ6ZmYtm4Q>
-    <xmx:t24Pax_w1WQqNsj_7iBp-iWxdDFKU5k7pODgQCBIbm62E0QgQcBBYA>
-    <xmx:t24Pa6AC_wD9kbfKfeosgjO7itpCEFI-RGwhSPmRMNxv49lJ_cZERQ>
-    <xmx:t24Pa-KQBJCjfqKA7_mJvdpM8jEEUx77lyniB9gyjhTmdNzX-qK0IA>
-    <xmx:t24Pa_8W1oSefdpzAdODX8ZIyaSWDE_01xeuV7qUhD-2VTC225QXgNEQ>
-Feedback-ID: ifd214418:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 1 Dec 2026 20:04:53 -0500 (EST)
-Message-ID: <e383bab5fb624d652d7bb9e3753dd6af14fb7781.camel@alistair23.me>
-Subject: Re: [PATCH v1 9/9] tlshd: Validate DN strings as UTF-8 before glob
- matching
-From: Alistair <alistair@alistair23.me>
-To: Chuck Lever <cel@kernel.org>, kernel-tls-handshake@lists.linux.dev
-Date: Wed, 02 Dec 2026 11:04:52 +1000
-In-Reply-To: <20261201214249.296675-10-cel@kernel.org>
-References: <20261201214249.296675-1-cel@kernel.org>
-	 <20261201214249.296675-10-cel@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (by Flathub.org) 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=voq97teT
+Received: by mail-yx2-f4.google.com with SMTP id 00721157ae682-8b4d009162bso32959427b3.1
+        for <kernel-tls-handshake@lists.linux.dev>; Wed, 02 Dec 2026 07:37:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796225837; x=1796830637; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=F2wRZy+jfXwd1hOgae58aXsiZQ2tH0hmCreJWg5Q5XI=;
+        b=voq97teTlSUm6Z7EYGsXaXhOlF+h3spSjOE8PKjnjLAPjXtp3y85OuJ3RR/KJPFZzf
+         Ir3DDaCpUN6LEFtwWHagEjk5JmoZntZsgMEE4kqBpHAeLlebg49ZQV3HLcxPCPrCOPIw
+         tlMsJbfsj/MXtcYVFZYIHCesaqh/o5vVpbJ4vjm1DvYKe5imYX8Kdod291wn+btPjreZ
+         TnwRUhH8yPSb1Ma3RifIApcS7ptq/j8kErP7t6b7+FsQ5EhRDKfb98OXYqfmXJTIXChO
+         OgB3cS+N6VBTKeMsUZzk+LUMvaYzGuuNMnDDVWuWI5M4cikzU3BXkEVbipT7g3v0uyZ8
+         +o4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796225837; x=1796830637;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=F2wRZy+jfXwd1hOgae58aXsiZQ2tH0hmCreJWg5Q5XI=;
+        b=OZ+v6qY0lFFEwfV1tjbCF0mMIB5lzVjIwx786/0Ttl0r9j5Xw1tvgfoBWQCZ6nvkly
+         GIGzVaZgr41qjCYgcaf207NyFM1Rgls+KY1bzA4JGxefGxfMu8gUpHgD1WMNbmkY8mN1
+         dcV0pyJB83okGF3bAocCweOWK+Rh6Kat47ZS2aqAwNZHmXhE/Ac6lq4M8hu0UUJm4HVo
+         z7lUky5/L9mzZhKal1OKTqkJX29/Dki4gAPg8hesCjxIGj2TcnJ6YmavFwT0WoEviqYo
+         lU+wZW2ZQMjAnQHWlXFnO2ZaET5fWxghl0d7PrYr2JdS6jy1u/KaTt1kRfezfO5+fb87
+         jY/w==
+X-Forwarded-Encrypted: i=1; AL+hErEFEQFiYDvGjHy5IVTvskfDCREPkVPqQwna8MwtOZE0On2PhkcR79UNrJrPAgwQL1LC61kiA0K6ut01XnIYj21kAaiXFQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z81SQN4WUJXoSXwlj/hGhgQKrXP1frAFxAMKW5A4CbOuG7ygab9
+	AeYXpuxSsqwRFf585Tuw1gjPNpLYrs3JmkxXAjiZChpm+zv+Sad4lEKU
+X-Gm-Gg: AZFdTZesXGi0Y33f8wK9DQ5doknJiadJj01tnir3CEwxepZuvmTN7GJ7dx8aUB0TNx9
+	/T0xmTiuaWZ6Jd4KkeGkD71lRBu84KaQLMrHe9mKYmcg7artpQGl2F2urPD5VZZ5P/rwvG/wnhq
+	3r+PL+QhFtQDDZGCU30a3Y/e+VwqHzIPbtOHQuF43QebgImEfW62anbOX4y76pVM/GA0pS5K3dF
+	QPOU9/AGBYjWU+9KqTYJjZO16iD5mU9PT5HRBHJNtTQia3/6ZPTc2w/BRO4cARSF4+MUgRYR9sQ
+	2HV+1xvcugZgQsNqL/zvgBJ9DA9pd3ITEkmsmG0iYllME5KzrBvABffNGAg3g92gwjzNeRKi/WB
+	UrN7iCByVcLrVK/9xOTUKRJzR6CZhytmK2eLUkg6uIsw01rkwLojDzir13Dmt4Z9Sx4cs5iKL3s
+	c9FnOuE0b9OqnGTpUMUBPWx8hnMgznu25H1kbzWogqfhXIGZx+dyhCqZ7SHS9jewpLyoXrQsDfd
+	JFJxqfeyoufiZQQplRoSfFcou33+ezOxu1kv5f12Lw71790FGGsVE+STBw5FddTvKaOECSNAK5Q
+	wWlMKvxUhuY4Q/RqOtNi2OMKPYgoClCXQg==
+X-Received: by 2002:a05:690c:9a05:b0:8b4:dc54:1d3a with SMTP id 00721157ae682-8b520329966mr181774257b3.8.1796225837330;
+        Wed, 02 Dec 2026 07:37:17 -0800 (PST)
+Received: from [10.0.0.48] ([71.69.222.122])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5201b8cdbsm156599847b3.1.2026.12.02.07.37.16
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 07:37:16 -0800 (PST)
+Message-ID: <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
+Date: Wed, 2 Dec 2026 10:37:16 -0500
 X-Mailing-List: kernel-tls-handshake@lists.linux.dev
 List-Id: <kernel-tls-handshake.lists.linux.dev>
 List-Post: <mailto:kernel-tls-handshake@lists.linux.dev>
@@ -128,74 +92,101 @@ List-Unsubscribe: <mailto:kernel-tls-handshake+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kernel-tls-handshake+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the
+ kernel
+To: Sabrina Dubroca <sd@queasysnail.net>
+Cc: John Fastabend <john.fastabend@gmail.com>,
+ Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ Hannes Reinecke <hare@kernel.org>, Chuck Lever <cel@kernel.org>,
+ kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org,
+ Alistair Francis <alistair.francis@wdc.com>,
+ Martin Belanger <martin.belanger@dell.com>,
+ Daniel Pereira <danielmaraboo@gmail.com>
+References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
+ <au5JP__7P_PzwDUe@krikkit> <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
+ <aw6-EhjhIh5TuHIt@krikkit>
+Content-Language: en-US
+From: Martin Belanger <martin.nvme.dev@gmail.com>
+In-Reply-To: <aw6-EhjhIh5TuHIt@krikkit>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, 2026-12-01 at 16:42 -0500, Chuck Lever wrote:
-> The subject and issuer filters pass the DN that
-> gnutls_x509_crt_get_dn3() renders straight to
-> g_pattern_spec_match(), which takes a UTF-8 string. GnuTLS copies
-> the bytes of a UTF8String or PrintableString attribute through
-> without validating them, so a certificate can present a DN that ends
-> in the lead byte of a multibyte sequence.
->=20
-> GLib advances through the string by the length that each lead byte
-> declares. For a pattern with wildcards at both ends, such as
-> "*,OU=3DExample,*", g_utf8_next_char() steps over the terminating NUL
-> and the matcher reads past the end of the DN buffer. For a pattern
-> whose last wildcard is nearer the end, such as "CN=3D*,O=3DExample",
-> g_pattern_spec_match() first reverses the DN with
-> g_utf8_strreverse(). That function fails an assertion and aborts the
-> process, or, in a GLib built with G_DISABLE_ASSERT, writes up to five
-> bytes before the start of its result buffer.
->=20
-> Treat a DN that is not valid UTF-8 as not matching the filter.
->=20
-> Fixes: f11519ab4a45 ("tlshd: Match ingress certificates with defined
-> TLS session tags")
-> Signed-off-by: Chuck Lever <cel@kernel.org>
+Hi Sabrina,
 
-Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Welcome back, and thank you for the review.
 
-Alistair
 
-> ---
-> =C2=A0src/tlshd/tags.c | 12 ++++++++++++
-> =C2=A01 file changed, 12 insertions(+)
->=20
-> diff --git a/src/tlshd/tags.c b/src/tlshd/tags.c
-> index cd0004fce4f8..1863f4b34510 100644
-> --- a/src/tlshd/tags.c
-> +++ b/src/tlshd/tags.c
-> @@ -1515,6 +1515,12 @@
-> tlshd_tags_filter_type_match_x509_tbs_issuer(struct tlshd_tags_filter
-> *filter,
-> =C2=A0=09=09tlshd_log_gnutls_error(ret);
-> =C2=A0=09=09goto deinit;
-> =C2=A0=09}
-> +=09if (!g_utf8_validate((const gchar *)dn.data, dn.size, NULL))
-> {
-> +=09=09tlshd_log_debug("Filter '%s' did not match: issuer
-> is not valid UTF-8",
-> +=09=09=09=09filter->fi_name);
-> +=09=09gnutls_free(dn.data);
-> +=09=09goto deinit;
-> +=09}
-> =C2=A0
-> =C2=A0#ifdef HAVE_GLIB_G_PATTERN_SPEC_MATCH
-> =C2=A0=09res =3D g_pattern_spec_match(filter->fi_pattern_spec, dn.size,
-> @@ -1631,6 +1637,12 @@
-> tlshd_tags_filter_type_match_x509_tbs_subject(struct
-> tlshd_tags_filter *filter,
-> =C2=A0=09=09tlshd_log_gnutls_error(ret);
-> =C2=A0=09=09goto deinit;
-> =C2=A0=09}
-> +=09if (!g_utf8_validate((const gchar *)dn.data, dn.size, NULL))
-> {
-> +=09=09tlshd_log_debug("Filter '%s' did not match: subject
-> is not valid UTF-8",
-> +=09=09=09=09filter->fi_name);
-> +=09=09gnutls_free(dn.data);
-> +=09=09goto deinit;
-> +=09}
-> =C2=A0
-> =C2=A0#ifdef HAVE_GLIB_G_PATTERN_SPEC_MATCH
-> =C2=A0=09res =3D g_pattern_spec_match(filter->fi_pattern_spec, dn.size,
+On 12/1/26 07:31, Sabrina Dubroca wrote:
+> I think almost all of it could be in net/handshake.
+
+I agree. Here is a proposal along that line. I would like your view
+before I post patches.
+
+> Stealing handshake messages under a full TLS implementation's feet
+> doesn't seem right.
+
+No new socket options. TLS_TX_TRAFFIC_SECRET, TLS_RX_TRAFFIC_SECRET
+and TLS_TX_KEY_UPDATE go away. User space cannot give secrets to kTLS,
+so kTLS never takes KeyUpdate away from a TLS library. Libraries keep
+the rekey support you added.
+
+This is less than v6 offered. Only kernel consumers (nvme-tcp,
+nvmet-tcp, sunrpc) get KeyUpdate in the kernel. User-space TLS
+libraries such as GnuTLS and OpenSSL get nothing new from this. They
+keep doing KeyUpdate themselves, as today.
+
+KeyUpdate moves to net/handshake. tlshd passes the traffic secrets in
+the DONE command. net/handshake keeps them and does all the TLS 1.3
+parts: HKDF-Expand-Label, the KeyUpdate message, the update_requested
+state, and the choice of the record limit. The consumers (nvme-tcp,
+nvmet-tcp, sunrpc) do not change.
+
+kTLS gives three record layer services to net/handshake.
+net/handshake registers for them on the socket when the handshake
+completes:
+
+1. kTLS shows each received handshake record to net/handshake.
+   net/handshake consumes a KeyUpdate. Any other handshake message
+   goes to the consumer as today.
+2. Before the next data record, kTLS sends a KeyUpdate from
+   net/handshake, with the current key. kTLS does this when a reply is
+   pending (net/handshake set this flag when it processed the received
+   KeyUpdate) or when rec_seq reaches a limit that net/handshake set.
+   Both are plain checks in kTLS: there is no call into net/handshake
+   for each record.
+3. At a record boundary, kTLS installs the next key that net/handshake
+   derives, through tls_set_sw_offload(), the same path as your
+   rekey. The sequence number restarts at 0.
+
+kTLS has no secrets, no HKDF and no KeyUpdate logic. As in v6, this is
+for the software path only.
+
+I have a working prototype. kTLS gets about 210 lines of code, instead
+of about 400 in v6. net/handshake gets about 230. I tested NVMe/TCP
+host and target with AES-128-GCM and AES-256-GCM, with and without
+update_requested, and with a KeyUpdate every 20000 records to make
+them frequent. The data read back matched the data written.
+
+Testing: the v6 selftests register the secrets from user space. That
+is not possible without the socket options. I plan KUnit tests in
+net/handshake, which already has KUnit tests. I have not checked yet
+how well KUnit can drive a kTLS socket pair. If you prefer another
+way, please tell me.
+
+> If we end up going further with this approach, please CC some crypto
+> folks on at least the first patch
+
+I will Cc the lib/crypto maintainers and Herbert Xu.
+
+Chuck, this adds attributes to the DONE command and per-socket state
+to net/handshake. Is that acceptable for you?
+
+Thanks,
+Martin

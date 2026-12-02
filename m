@@ -1,121 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796172178;
-	b=pmVSUB3guYsVLW4zzSaUOU4fBohHVAlEQicsueudhI1XZ7TO1CkZ6DUUmj6tw2U0eDv8
-	 ogvAICEOa49w2YcJRRBx4NCkENbviIXzb5KN/bZvswMg/E7L1LU2+m6xlkCLvNUgwlq/g
-	 0SXg3sljf1iWzwB4bztp3n2AD+IBepJUEIX9k9zgP1gLT8Pf2Fpu0wWfSeb/DZgOXvVF4
-	 dMuMviiHn4Gc55pu0gUeVG/huPqgH4FHPecyUaZEkUBXoBMYuWSnTRiZXXl8vFamk0rbo
-	 /FhsT2E9dXzgFzUtkP/YtGG0WKczdNIwqhYVG0wxQcNzTi1jvHcZSx1Q3nopu1bEPtA==
+	t=1796172417;
+	b=CTac9OEdQoFbxqC1MCaEvoEH6fEgnSYuTw8aj9i2SZl4QQvGc4T2G1iOzPB7X5HZ7jks
+	 bHyaVVzNS+lrMEg9ZfJSLYz1LYTAWyqpetFj8SwfKUaP0gHLEs0d4MrteAh2Sb73kMr+0
+	 0sB8R8rgA/8yR7J00vSb8Bd+DmkkMwtjaZJrXCE+mYp0YHjq/o8TIRrxJZFWOqN0FSkv5
+	 i89bdVsR1NvFhZUT7q5bd4KdDzzX6oDuJviTkIadsKlYck9kayjwzPZjwg+EJD+jcCzDY
+	 9bcKiAJZRNqUBDegN4G611u974N57Y9Qte84Y73HUJXnnldgHF2SVxN9x7P48nAjCjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796172178;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796172417;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Message-ID:Subject:From:To:Date:In-Reply-To:References:
 	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=0X47vT9TL5VrdgjTvHFcvISkMDIpr/aCBJW8r3Jamjw=;
-	b=ou/Z9RG47fOz+S/9QT8npePS/+NDkF8t8m707PIbE4AdKapKQsuAW0QDyCJ0Su22nhT+
-	 BYXF0Mxg5VXDSqb1qw1oupQrGV5CUTbFxfW52GkxK9HSJHAtIue5Buc08srZx2dSozMdZ
-	 b0z4NBeeiJ+Kgg/gQjDgGy+X8eR14Cc3QxOC47ZlJ+MpyI5aeqMW4dC+kyfUaqbHURbxi
-	 eT8fLjp5bUBvAw+ergK4IS30LPOmvoA/DGk4rEk2cBDfy92GODSO258H69d85oLLB/0Aw
-	 fzOu3UYSA6Lr7JqsiOewHXHe2inE1PeR1V//atS5elo8OrS7xw+u2fbZN9tnPa7o4lA==
+	bh=HRscJVBDmvTaThdgQ8dN0A90dNcxu8oIeS3yi5skI7A=;
+	b=Nc7UXQltZggOXQQX+PMubMDAG4W3ZAoQyN/zeSNKjW8cyGl8olCAEakHm079LjYMD1pP
+	 sWzaL3k33rEEwxGSAUJ6XO3Mw+NEFU1ryNrMv/4TUc/QkiU/4hsWpLUd4h8i7KNWA4nob
+	 nQVnGySKFSV8jtS/pqhJVIKYpGH6F1iLSjyUyDAo4/i7FrZyqprVf35fy6nXlEr/ieiWg
+	 HFJBc5PNaxbOFa45t5v2pah3FKDjeFauEvqUXToMH74BSlq4AWoD0YKcoblYYDOm7o7z0
+	 muB+jNtR4KMyS5A/hcuC2E1wdvZdTf2+YhJjdENQqgKpqgO1xEmr75ew1cNqiPi8D8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alistair23.me;
 	spf=pass smtp.mailfrom=alistair23.me;
-	dkim=pass header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm3 header.b=JQ7eO3Q1;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=MVyxuqM5;
-	arc=none smtp.remote-ip=202.12.124.155
-Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
+	dkim=pass header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm3 header.b=agmEkmzm;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=kftupbqz;
+	arc=none smtp.remote-ip=202.12.124.146
+Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9113E606A329
-	for <kernel-tls-handshake@lists.linux.dev>; Wed,  2 Dec 2026 00:42:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9113E606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25538606A32F
+	for <kernel-tls-handshake@lists.linux.dev>; Wed,  2 Dec 2026 00:46:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25538606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alistair23.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alistair23.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm3 header.b=JQ7eO3Q1;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=MVyxuqM5
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id DBD807A005F
-	for <kernel-tls-handshake@lists.linux.dev>; Tue,  1 Dec 2026 19:42:56 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-10.internal (MEProxy); Tue, 01 Dec 2026 19:42:56 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm3 header.b=agmEkmzm;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=kftupbqz
+Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
+	by mailfout.stl.internal (Postfix) with ESMTP id 4A81C1D000E1
+	for <kernel-tls-handshake@lists.linux.dev>; Tue,  1 Dec 2026 19:46:56 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-12.internal (MEProxy); Tue, 01 Dec 2026 19:46:56 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alistair23.me;
 	 h=cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796172176;
-	 x=1796258576; bh=0X47vT9TL5VrdgjTvHFcvISkMDIpr/aCBJW8r3Jamjw=; b=
-	JQ7eO3Q1zUNEnCsTBG6FjWhMbBlOkS/I6jSGDUBdfAgQR/yB/WCGEBSnNNvQo+Kz
-	/NylIhtSWsvwt4xy1TQ/pQ1RD0vH8EqCamHdwsN8a3UiGkoz+ltxWSdgyTHR1ZDc
-	6E1d/ZSONW6513XZoEN+Y2yMaSL8XR/WKQKABDfRE2QRhHRudKRQW6ZBSYTyvOE4
-	NtvRFdQvXFkxN4oLkAXAy6f2jOKozrAHAnRH1EZlPrDWpAfBQRDQy6rjSqfErfVV
-	lDOoVF9Wd9LicK2AnIHszwcmtfUqXvcLohfPHozmzwcAvRI2U152H2t+WuzWIDTU
-	irfsHhm7pPuM2FvIzI/aBg==
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796172415;
+	 x=1796258815; bh=HRscJVBDmvTaThdgQ8dN0A90dNcxu8oIeS3yi5skI7A=; b=
+	agmEkmzmLnLkyhbyG4nDYQ+8aGBpO0xGIKrVOdaZVD4JdRPCUgwQRKWm0Wsoevv3
+	rz+kH3ys1WHfPWPzdgSQHNDq7xjNKrGWNo7MMUj+FwvGNPx+v37UV4kHPdueBIPs
+	ZG/Hy8L1nsWfUYC6NMNma4EATP7SelZOsLoEzfrexEzd86aCjQU/nby1GxzXF7fl
+	1qqtfGIqqxUSME4suSRLeG8EGmctgSf6CmFPX3WiK23b4jgGWWEjr6+uvjVTlSt3
+	Qqv/B5Bvz4u46kbBSoawtEDkBvE4AG70eZOa+vWMhyS6q8t+h+D5vdfRSorxh0rR
+	TE6U7FJbvZ68RBcQPeVM7A==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:content-transfer-encoding:content-type
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796172176; x=1796258576; bh=0
-	X47vT9TL5VrdgjTvHFcvISkMDIpr/aCBJW8r3Jamjw=; b=MVyxuqM52GQ0rfczI
-	LcLWJ19m7fVwBRJhh3EplrSrJbY8fmNXz0K4DQ6NGO7y2IReOpRRvKCJrWq6af2Q
-	mMqHVd58vNWxR/zhrmzI/MLSlirePdnyDPAol+2sTgnGn1ru0e0xtpfzCmAO883g
-	cNS1M1z/QCzL4FE5no2E1PynLm9FIsBnrRDB3R0hgKeymqH7+J0gPy/5tRdA0yMC
-	szx8UlrTN5Cr26H9ZHE0bOukssX28CKX20hQ1v84j2E/SxNWOsF8TXQ/EamjKIHm
-	ezWJcAwcBCD6wp2Oe1HTPMChSIQS+aMa+1grRrGcVHy145I5rhD+R0hkwHjD7Oxl
-	rVgeA==
+	:x-me-sender:x-sasl-enc; s=fm3; t=1796172415; x=1796258815; bh=H
+	RscJVBDmvTaThdgQ8dN0A90dNcxu8oIeS3yi5skI7A=; b=kftupbqzpDqqSUEkB
+	+EHNsDPINNX8ZSllaaIdneEQqZPVFPbRzmHoxnHoR3XwudzcZt56oimyJqR/D5YO
+	bANmKmxEeYVUOJEEi8FcbvkqbsiSFhCWuT90Qn6fE0U6p3iTbqCZVFo+cqfppXtS
+	dgUwe7X2glMQsHiof3F8fmauXqddYFXYIaVe004FDT6uzW6qopmy4bLiA/7ZG3uX
+	g2ONglcoX+ToxcJsrS0Ecxa7LIxLoWYhEo9w/JInKk063OvDNtaYk26o5NtO6RoU
+	YJIpRvn408o+znniploBOdiDY1SRCacZd0lvXzsoYn5UGoeHUlJqxNPxyB8OlakZ
+	fFdvw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=alistair23.me a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796172176; d=alistair23.me;
+DKIM2-Signature: i=1; m=1; t=1796172415; d=alistair23.me;
 	mf=PGFsaXN0YWlyQGFsaXN0YWlyMjMubWU+;
 	rt=PGtlcm5lbC10bHMtaGFuZHNoYWtlQGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm3:rsa-sha256:k7twrqYEQzsJJ83GqiktP3YPKlujyyLnNVYmB6OQrfsqQ5M
-	qPkWG1x/9rw02hlf37j9AM3Z1sAQYEFEdrgCCzFvcvWjfx5q3dTuOtZV7B8p7lB2
-	eukCcCIpheEp/tPbw8wPTTKNkFUVBC4tpW6Iy7C2Qgek80zcb1vVUaabR9CW8u+P
-	EKbGI0CSBZkqCxVzy3JEsIIwYkv6ew61FGe9bs46AyCY64g8kOI9ukO/fiZKccil
-	yzAM6z3awgp2DN0Ylw0+772MEbnholVyUkbuHvFUoRPXI+SFS8WvnHa3noauatkf
-	HW5Rr2X7xdecWt6hEAd0vOOn3ARg1GTVXX3BKxA==;
+	s=fm3:rsa-sha256:aayoHIA2OYRkbF8ayRYCB1/z/qDB1nsPSBvTuoJ33CJRkY7
+	JEPGbBE1C1pOKl3TDqtMHUyz2QoRS+sGveAgN03bTtdz0S9bYDirhUlKDAWF22nA
+	1lhtNIqWgjhk5+F1I3wFLDE1tQZU2Gn4UohowBzDjFJ0Ss/vLcZiq/Uog+U0e1Mo
+	3US4cSsgB1tHhWTk5JMyZ7sxIC5eL+WXJfOrPGHqPt9BQsTdAPO3wONGtrPmQ9/o
+	hg5S2epvAgBStc3ivuKYVvHrlNxOHk+RuKBGFrrbj1eZyezmMZgrPUCv5FoSQHr5
+	52gr9g4POYikNnJjHWmr+q8Tm4U9XAk29GqcRLw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=content-transfer-encoding,content-type,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to,
 	user-agent;
-Message-Instance: m=1; h=sha256:yZ14YkLbqKawF3FBG3wEnja6VmzYjdyNC1VploBF2Kc=:0X47vT9TL5VrdgjTvHFcvISkMDIpr/aCBJW8r3Jamjw=;
-X-ME-Sender: <xms:kGkPa4bLkTX5yaMf05Tw4DuRc6WTq8J7yavqzof_diRGgxn5WSR3kg>
-    <xme:kGkPa5arCXh8bvdXenrwGZf0vbYkjDWrzk-6Qf3WZD0y-RH3GawsMi0pNvQ2T5eY6
-    pC59N82vVFqStIPFAEHmNOWJT9D4Ki9NBuKcL2j1gmUdTY8OI_AIVll>
-X-ME-Received: <xmr:kGkPawnJ10Ku0u-0kDYwOS7eUDMBJse7594zn-dbPMs-gSN0KYrn2pSi7YEzYfHAcHL7tT9QNv1q2cuYereqsdykfy0>
+Message-Instance: m=1; h=sha256:6TnZ4G5ZQjYo1TvYKYd/Gih9lBPRw7GCZ5PMbB8IyQA=:HRscJVBDmvTaThdgQ8dN0A90dNcxu8oIeS3yi5skI7A=;
+X-ME-Sender: <xms:f2oPa7pVgI9r80eMJSZBpLwoVMeoxT4tOHCt0zqBYuTq2twvLF49hA>
+    <xme:f2oPa7o7tZK63k4cvFek22zUBMC9CKZBuvixqucc2xIK9u67mbiCV24DdRFdRiHuS
+    Lfr1RmZMGzbO9xxKrDVbzC0m5kGl2Ii38wK0a8zoY9cM4s9jK5O9uiB>
+X-ME-Received: <xmr:f2oPa12AlNqWwXXmCUjAbcqTvMSm8YMnkgnRfz-Jt4naCQ8NClDvmudYavv5ZJQH8cKcWUaBaM82XPtiZKBiBCeL5SA>
 X-ME-Proxy-Cause: dmFkZTEhi2NOdw9ulzko5Fqs7ww1OHeXa83onXjWuvsZNkgn8n76yoU3U9tqVPG369WvzN
     Wph9qdXSt/LzdicemeIJyRjSFUsFQmbtSVS7+QCW/g3VYMnQXn2tuaO6q9nnXHxYT/H+iq
     MYC9wSgQFv7Vzn8ikAO8ggBvCOz8p9isTNo6e2t/rvEmLIlNG9rfHs57ZdyZ2slHrg22Tt
     IaEaPeDbIFShVd93dS1kWwkfb9OY+1Kp2F9O0JK9b+m9Npc1wVjIywM5DNR0KLe/Hzg4Vc
-    ZFRbU0otoL9UCMQKV5WjeXytUX8Yj19oBv4aK0hNS09emMcAw3T32QWp7YTkLfkII7dqn0
-    WAPnP0KteUPnV76QE311XNZN9qoP2Ng2vNYXLlZWIbjgm3BygwWvIjFiPdPlLbGkAaHGkA
-    aYixCcQrrR2OT5SQ6LoobPk2QrIUdiBjtaheVS/dNgxhCqMb7m6pDieMcybaIHB1J9ipzy
-    vc8Wh3QywtE6YynhwZEmCwVTdLWbsFuBg8zYPWIK6ZyS+vWvWOWbQRJaXb87wThRbvTR9h
-    RNv3vBIb5VzIikbCq22sEs5++Ut2jjgt4YIV2hJ0QxIF2voBs2Ojqualabn/5RKEIpyd/M
-    SuHDDsaNurRd5pva/v5CcjWaCD+Ovxlbx3kte6rHiac5Vw78fIC58OkyHAhw
-X-ME-Proxy: <xmx:kGkPa9z3pJ6UOLRFFia0R24XO5hW0we0ndLE2H7qOmsv-VLSHiYt8Q>
-    <xmx:kGkPa2Oug_MotLZM7hInpRP_6SL1bo6kuWNp8Ef444Uo3D912tyfxQ>
-    <xmx:kGkPa5QdmjidJaHg4Vb383T-szwU0xwlhnz2tcnpgyrvN4rP2IA54Q>
-    <xmx:kGkPa8ZCNgi2R8xM3xz_GjKGQbgOB26bqsyn-tYGSGIkVRl2_WjXHw>
-    <xmx:kGkPa-OK2o9GtOyIEmX8Wy8NHFphyPSBksxa-sdO_rSxlnITiXesr87Z>
+    ZFRbU0otoL9UCMQKV5WjeXytUX8Yj19oBv4aK0hNS09emMcAw3T32QWp7YTkLfkII7dqSe
+    DTjjn5DrP7kXzwfJjyMjWrblnaB1s+aGkTlSU5VyBk/5EtThIBliZ/8qee+epzSwb4F/Wt
+    lViMHX0J1vubIDu0MIjTqzkYeLcPiuXG7MN5h/1bV0XeLdEWZD4cXEGzObOsNf+p2OaNfk
+    XpNGMP1yEE26+5NP3tV1bdY0JdhdNJTy4OdUwZCN73uUoophHTd9uBeE7LcFCCC+D1c7i0
+    U5N/QlTtrhjKsUB9quJumUDNv+TLG5W9UQ/2o/QJ6BuI9sdzBNKJ3Udige+RF1SDxPtyiG
+    /GRvHVHqXkp1przu4fTb/wFdrlefAHdd5fBHMIC199KpXeKlKL8bTohzzD5Q
+X-ME-Proxy: <xmx:f2oPa6B-JKBV3F65Img9YUYt6-W_J3d_Ht9jOzLJZT4W7GOTnwsHAw>
+    <xmx:f2oPa9cnlF5L8qTZFhbblQVVH57MzE69ZeayrvNP5AhKJKHmfAmzow>
+    <xmx:f2oPa_gLrCpq8JiwvM9fz31gcFTkfs7TFqndkqqX_8zUIfv8Aq6VSQ>
+    <xmx:f2oPa1qbNrJpEzM1Beukkj2jBjpA3QyLr2f8tSwr5z5VQVI7rTHtNQ>
+    <xmx:f2oPa3e99glgQTUgIi3zh1btfV13G-EYpfzukN8QYSeTbnnHic1wbVeH>
 Feedback-ID: ifd214418:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 1 Dec 2026 19:42:55 -0500 (EST)
-Message-ID: <d22450b20a357bb81522926cccb8a1439176e7df.camel@alistair23.me>
-Subject: Re: [PATCH v1 3/9] tlshd: Fail the handshake when a configured
- trust store is missing
+ 1 Dec 2026 19:46:54 -0500 (EST)
+Message-ID: <b88faecf65f8e51c79f9ec59224a11692152d44f.camel@alistair23.me>
+Subject: Re: [PATCH v1 4/9] tlshd: Accept only "psk" keys in the QUIC server
+ PSK callback
 From: Alistair <alistair@alistair23.me>
 To: Chuck Lever <cel@kernel.org>, kernel-tls-handshake@lists.linux.dev
-Date: Wed, 02 Dec 2026 10:42:53 +1000
-In-Reply-To: <20261201214249.296675-4-cel@kernel.org>
+Date: Wed, 02 Dec 2026 10:46:52 +1000
+In-Reply-To: <20261201214249.296675-5-cel@kernel.org>
 References: <20261201214249.296675-1-cel@kernel.org>
-	 <20261201214249.296675-4-cel@kernel.org>
+	 <20261201214249.296675-5-cel@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.62.1 (by Flathub.org) 
@@ -130,25 +130,21 @@ Precedence: list
 MIME-Version: 1.0
 
 On Tue, 2026-12-01 at 16:42 -0500, Chuck Lever wrote:
-> tlshd_config_get_truststore() returns false when the configured
-> x509.truststore file does not exist, which is the same result it
-> returns when the option is unset. Both callers then load the system
-> trust store in its place. On the server side, a typo in the path or
-> a file removed after configuration turns client authentication over
-> to every public CA, and the only sign is a debug-level message.
-> tlshd_config_get_crl() treats a missing x509.crl file the same way,
-> so revocation checking stops without notice.
+> When no "psk" key matches the identity a QUIC client offers,
+> tlshd_quic_server_psk_cb() searches for a "user" key with that
+> description and uses its payload as the PSK. Keys of type "user" are
+> not provisioned as PSKs, and some of them carry public data.
+> nfstlskey stores each certificate as a "user" key named
+> "<identity>:cert", and systemd puts an "invocation_id" key in the
+> session keyring of every service it starts. A client that offers one
+> of those descriptions as its identity, with the public payload as the
+> key, completes the handshake, and tlshd reports the key's serial
+> number to the kernel as the authenticated peer.
 >=20
-> Drop the access() checks so both functions return the configured
-> pathname whether or not the file exists. GnuTLS then fails to load
-> the missing file, and the handshake fails. Log that failure on the
-> server side, as the client side already does. An unset option still
-> selects the system trust store.
+> Search only for keys of type TLS_DEFAULT_PSK_TYPE, as
+> tlshd_server_psk_cb() already does on the TCP path.
 >=20
-> Fixes: ad57063880e1 ("config: supply meaningful error for non-
-> existing pathnames")
-> Fixes: 88a93dc33f41 ("tlshd: Add server-side CRL checking")
-> Fixes: 9ab34c1b1054 ("Add client-side CRL checking")
+> Fixes: 43a15fed2f33 ("tlshd: add support for quic handshake")
 > Signed-off-by: Chuck Lever <cel@kernel.org>
 
 Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
@@ -156,58 +152,32 @@ Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
 Alistair
 
 > ---
-> =C2=A0src/tlshd/config.c | 10 ----------
-> =C2=A0src/tlshd/server.c |=C2=A0 4 +++-
-> =C2=A02 files changed, 3 insertions(+), 11 deletions(-)
+> =C2=A0src/tlshd/server.c | 7 +------
+> =C2=A01 file changed, 1 insertion(+), 6 deletions(-)
 >=20
-> diff --git a/src/tlshd/config.c b/src/tlshd/config.c
-> index b1fdd0c0e1b2..e62830daec63 100644
-> --- a/src/tlshd/config.c
-> +++ b/src/tlshd/config.c
-> @@ -465,11 +465,6 @@ bool tlshd_config_get_truststore(int peer_type,
-> char **bundle)
-> =C2=A0=09=09=09=09=09 "x509.truststore", NULL);
-> =C2=A0=09if (!pathname)
-> =C2=A0=09=09return false;
-> -=09if (access(pathname, F_OK)) {
-> -=09=09tlshd_log_debug("tlshd cannot access \"%s\"",
-> pathname);
-> -=09=09g_free(pathname);
-> -=09=09return false;
-> -=09}
-> =C2=A0
-> =C2=A0=09*bundle =3D strdup(pathname);
-> =C2=A0=09g_free(pathname);
-> @@ -502,11 +497,6 @@ bool tlshd_config_get_crl(int peer_type, char
-> **result)
-> =C2=A0=09=09=09=09=09 "x509.crl", NULL);
-> =C2=A0=09if (!pathname)
-> =C2=A0=09=09return false;
-> -=09if (access(pathname, F_OK)) {
-> -=09=09tlshd_log_debug("tlshd cannot access \"%s\"",
-> pathname);
-> -=09=09g_free(pathname);
-> -=09=09return false;
-> -=09}
-> =C2=A0
-> =C2=A0=09*result =3D strdup(pathname);
-> =C2=A0=09g_free(pathname);
 > diff --git a/src/tlshd/server.c b/src/tlshd/server.c
-> index 4cb97b03c4a1..341b047cc894 100644
+> index 341b047cc894..ab6d7b3b93c2 100644
 > --- a/src/tlshd/server.c
 > +++ b/src/tlshd/server.c
-> @@ -294,8 +294,10 @@ static int
-> tlshd_server_get_truststore(gnutls_certificate_credentials_t cred)
-> =C2=A0=09=09free(pathname);
-> =C2=A0=09} else
-> =C2=A0=09=09ret =3D
-> gnutls_certificate_set_x509_system_trust(cred);
-> -=09if (ret < 0)
-> +=09if (ret < 0) {
-> +=09=09tlshd_log_gnutls_error(ret);
-> =C2=A0=09=09return ret;
-> +=09}
-> =C2=A0=09tlshd_log_debug("System trust: Loaded %d certificate(s).",
-> ret);
+> @@ -727,17 +727,12 @@ static int
+> tlshd_quic_server_psk_cb(gnutls_session_t session, const char *userna
+> =C2=A0=09key_serial_t psk;
+> =C2=A0=09long ret;
 > =C2=A0
-> =C2=A0=09if (tlshd_config_get_crl(PEER_TYPE_SERVER, &pathname)) {
+> -=09ret =3D tlshd_server_psk_search("psk", username);
+> -=09if (ret >=3D 0)
+> -=09=09goto found;
+> -
+> -=09ret =3D tlshd_server_psk_search("user", username);
+> +=09ret =3D tlshd_server_psk_search(TLS_DEFAULT_PSK_TYPE,
+> username);
+> =C2=A0=09if (ret < 0) {
+> =C2=A0=09=09tlshd_log_error("key search error %d %s", errno,
+> username);
+> =C2=A0=09=09return -1;
+> =C2=A0=09}
+> =C2=A0
+> -found:
+> =C2=A0=09psk =3D (key_serial_t)ret;
+> =C2=A0=09if (!tlshd_keyring_get_psk_key(psk, key)) {
+> =C2=A0=09=09tlshd_log_error("key load error %d", errno);

@@ -1,121 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796171941;
-	b=4uSriqUAy42sZlpdj+La3dH2vIyHn5Yf7UiZScp/g1WGvHUQds/oC5MkyB//fy5Fr8i6
-	 llWSsxXcoFEY6d5fq19qPanF8nHNu3LZYJGTbk4+1Cy60o9MMQjXYVWTjfRrr54NXfJfy
-	 7Rq53Zx2T2PRgwmw4F1DD8vKu7zeRjLZf8/qMF77HsMaNF+IxiD/gqMb9r8FGYLF3BrpM
-	 +e4oSR43kfMwGVxI5In1ojF/1jryZ1SmvlFbPIsa47T3nwNDuiD+rkOBUM6YTQXNKF4Lm
-	 X+uCH3Hp/VTa0aBlwYcujOa6k3LCSioW4fP+ie7R3PQQ7bVCkvOUAx3e1VzFd9y9INA==
+	t=1796172052;
+	b=2tlshRNui8LgALCT7umFYPpgTYEfOASpBZaznM2c1+1eIcreTtEOHYQKie1Nj57xbxP8
+	 IWSo8BRvvWwj8wclrmnCjCK15S7TPM4VYwlZcSN7BESx8xCJH47nfJDDngwrY0qcVvfBI
+	 kH/qbwXeo5UidR2jY5KOIRrFlHLFyDJxS9Wh0jd3vUB23a9LHTrcz/CFtKvdwY9TTe3bW
+	 JuAbauuEbwkCt25xiwP4DYyf8cjr5kgHIfgVr8VsOsT9Pm00BWgHFwCfc+bKoep8rvWFS
+	 8KdkWq5a8J7mzGJgR4R+ele3SNBi6juBipqUS1Px2iz4m88NKZbDTk9yz+NQqDJycEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171941;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796172052;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Message-ID:Subject:From:To:Date:In-Reply-To:References:
 	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=71DaRBRB2TttC8mNoYczeXzUHQ/JQUuMQLKRtTv5Zls=;
-	b=3BO1iGjHLNyH+igmNg/p1fWS3MbSrqYaBVq90cpZNSXjvV99+m3XuxtwEziIUckNMoUM
-	 ZBzI6txxwlupP35nD4AGlVQs6z3mTd5XfDhoMfQ/lqDm2Izy0e4qN6brv2CB9VfNnFBoD
-	 u9CFiu+OdvBba1vGTDJJfrheTNrlLf5kgD4okIsxBNbI6vVCFm57c6IA2+H3YRHq0PZ3H
-	 NLhf/EbmEmqfZN0aLHdgjwE/8NQmiZsXIarmJeigL6urkraCKVH5tJAKByaaI6Lk28wT+
-	 uzUaE2BDHkGJOTqD83ziyI6czaircvwuO8b/f0jK19rnbnYl4/XjG0lkMXtew3d4P/Q==
+	bh=V817NkcIi2+a+GqIAa/LMpJV5OfT+DH5DHehvBDy/QA=;
+	b=U80oS5KPkv3SJjWP03rdTw17y/EeWI08nBFCVWoqOmlMlnRqeqYJMntd6WEvx7HjL9GV
+	 RbN51a0kdKJMZC05E94LBqrLQnFoz7C55uZNZBE9evW3hn0cOlO9NfR4fvysG0wGgZRek
+	 WG1s/05XgyXNMiGOe9pay07BbgympFMH+h93isVhk4dFYQsE3tURHBPDEm5GbpO6TLEZh
+	 QhHFH9CcDeSlJ1n3sVwx7HdQigLpvXxY2UwJDxAoFGkOH9ju3MFTV+Jicz+BWiNJAYb+t
+	 mBWN7m3OYrbzLnXYwdr5B+ksZDGKnKQ0Q3Iee8KABgKnnh9UP5C94dtozByRnen6Xuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=alistair23.me;
 	spf=pass smtp.mailfrom=alistair23.me;
-	dkim=pass header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm3 header.b="Vc6r8F/v";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=oNMo9YpS;
-	arc=none smtp.remote-ip=202.12.124.146
-Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+	dkim=pass header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm3 header.b="F/ChoIMl";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=sWzrZU0O;
+	arc=none smtp.remote-ip=202.12.124.155
+Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BEE3606A6A0
-	for <kernel-tls-handshake@lists.linux.dev>; Wed,  2 Dec 2026 00:39:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BEE3606A6A0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAD0B606A339
+	for <kernel-tls-handshake@lists.linux.dev>; Wed,  2 Dec 2026 00:40:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAD0B606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alistair23.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alistair23.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm3 header.b=Vc6r8F/v;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=oNMo9YpS
+	dkim=pass (2048-bit key, unprotected) header.d=alistair23.me header.i=@alistair23.me header.a=rsa-sha256 header.s=fm3 header.b=F/ChoIMl;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=sWzrZU0O
 Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.stl.internal (Postfix) with ESMTP id 473081D000C3
-	for <kernel-tls-handshake@lists.linux.dev>; Tue,  1 Dec 2026 19:39:00 -0500 (EST)
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 452BF7A00BE
+	for <kernel-tls-handshake@lists.linux.dev>; Tue,  1 Dec 2026 19:40:51 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Tue, 01 Dec 2026 19:39:00 -0500
+  by phl-compute-04.internal (MEProxy); Tue, 01 Dec 2026 19:40:51 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alistair23.me;
 	 h=cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796171939;
-	 x=1796258339; bh=71DaRBRB2TttC8mNoYczeXzUHQ/JQUuMQLKRtTv5Zls=; b=
-	Vc6r8F/vxi4MMDqKXUP3njYcHWl0f5buHub0ryp9kBjkw8qdEQUyJ97EFZBn0dic
-	I3LX4pal8FoqhZpsMb8KV5KUL2BFJohldpgcl09/+KjsrgGeguDpoSKdA6VvMQHG
-	zs4xxFfBI+Pum4k+KxiCqGvIWFCovticaPt6OUF9n3bXAqMfR7wn5LmvSWCePuwT
-	QRxlCu6OtThaEQ6B1M2vU3lX0yOJ+5zm+KLGYJslSoNoF0YIHPayboDyRyzlEKB2
-	Q+7GRMBnM5KIjdsuMLYSIQTIuVz0RF3UTWymlSMh7iPLmCx0M95X1Z/1t8TybhSX
-	2ZvCKSt9eCrdlf2gkuxKBw==
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796172050;
+	 x=1796258450; bh=V817NkcIi2+a+GqIAa/LMpJV5OfT+DH5DHehvBDy/QA=; b=
+	F/ChoIMlREEvzqsHh0cWqJoBM8qN2OOC67IxAqag3NzEy0fOZ/d22fIVO35koqrc
+	Bs7qkobswov3ykKWlhKZZDWs8txCC/cl1TICMhtjk9MwiHDxR5EEigjn4LtboNJM
+	mZIa4zMYjpylnH5U6+5Iz2ySkozrTbD3I9SRblZCDj/+FI2WwGVipDpzq3X1r5cU
+	RyMtBXyj8w0NFbDcEIEbELSUcF/zMR/CUBcNdyPzHQzvSKLnsbNLHaI3K5quIVc/
+	hf1mDahdJxK3T7dmPcEMLCho89Eb7SAZf3h1lSCWzwgNfLWd+fuKwhpsgqKjjQhf
+	V7GcAJLFydqib95qVJ8VJw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:content-transfer-encoding:content-type
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796171939; x=1796258339; bh=7
-	1DaRBRB2TttC8mNoYczeXzUHQ/JQUuMQLKRtTv5Zls=; b=oNMo9YpSS6yUOlDNs
-	X/h5ilFfPsuP5BOzP3v9TE6j+n89JCNdgtrUv70/pNC4AGCra3FXGc5MuxcFVfYr
-	wzNazJ5BQUgJir8QzgTaHJNtH6yhORRweAeX9tDIczPA/1c+/WuIaVG4Rb04fveq
-	YZvVycAS2UMDk3OwgGkCszyUfmA1e22DoMJ58U6kIGVTydRCZ98gIUiu0DJKr8dV
-	2aPNHNiJ98y2CRWViYkk4L3rzZed2pEqp27Au6meT/Y58GT+8FCDVuYy1Gw7DU34
-	drPsDtAl9lF9G2YqfsH33ItQ2lq05CAC49xCPJCWSdYpqAdWu7gZUscS4AmDM0wh
-	67G/w==
+	:x-me-sender:x-sasl-enc; s=fm3; t=1796172050; x=1796258450; bh=V
+	817NkcIi2+a+GqIAa/LMpJV5OfT+DH5DHehvBDy/QA=; b=sWzrZU0Om/EVB0BBj
+	vp2drLC2SpriZBiHebo+sWfCOUddlwepkxskTzYL1aCzFWufF7P5Wx8RWTPJWz1P
+	TV2icZY+TTsBF/3hCOF43PBIXj3rJVM+qlSBV/a8WQw+Dx7KB76LYnqcOtw1IKja
+	1jYgISIrws6CTIamuBZbUs8ClZ79Z2hnt9hJpk0Jz9G6+05J2v/NHzGwWpsFtFT8
+	/bldVf9mgJlM+hffun1xZAxBa0fgCrPkn928OrU1CGiusDEYhvUQdYHmp/TNnhDA
+	RM8CvrpU+pHvYrR1/sMu35hwJstWYdFRB5MgQv6/ks7pcmAfvR7P/b6dAMWZyW+n
+	XQrpA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=alistair23.me a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796171939; d=alistair23.me;
+DKIM2-Signature: i=1; m=1; t=1796172050; d=alistair23.me;
 	mf=PGFsaXN0YWlyQGFsaXN0YWlyMjMubWU+;
 	rt=PGtlcm5lbC10bHMtaGFuZHNoYWtlQGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm3:rsa-sha256:WV7KltxZLy9B2Sk3m39Bwfwtz2PE09reoSqddSvYat8rtIS
-	fDPMeBpvAloP4Qy8RKmCR8KBPM0qLe9rhsFZswDR//xKZsrAVjZ1JTHAQill8qfI
-	vDlwaa52RQdKxfoqZB/nHZvC7JLJlggoPvtABI0BWmvMz/uWv6y6MXtEnf8LAdLb
-	cjjJP0MCBCrGJgVjbyM5w5LqKGGDOXL9MJRAsCY3VOfViUnocI+0ybSIKLaCUukS
-	UcntFPsXB65EasxvTKas2ESfo0kMzzPDCvXZizxfV15O/HePYduSCgzRr8AKuKvo
-	s9NiH5tcL7qr3679a9yAPYPgIhDV1Z9N3Sozlrw==;
+	s=fm3:rsa-sha256:VuvR4Py6SELBfhraxUgrVTiF01FZVk6KZsYGHeduz7KSdCr
+	+mmu9rfmtlcLdwZPYS0kXCBrshUjZr579jUG8HWzCt6n1GqsjmfYE1n6OLNyBBnm
+	pR28sjuAe9wLmIm6oOAKbeH9Llb+R6KX6zrMYei5l5AAh6jgBLA90rHQljElMyqP
+	IFkVJICqC0nU3vQdCHuHUkZKd++kw0/jM+2BlgKfhK4Zi7re2HvBv87P74Ypm6xW
+	DAi6JfuEKLpC8XbZiE+N3rSofVcQdxmhe+D6h4ixjI57eTdx30roxNKoSepPR8qS
+	2udcnlz5HE+vKcbGdT3SQx+p8afSoj6YqqRE3ow==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=content-transfer-encoding,content-type,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to,
 	user-agent;
-Message-Instance: m=1; h=sha256:Whz2ZEeSAW5Izk5rnAOd3yPBSNafaMwFczUVFzV6mjE=:71DaRBRB2TttC8mNoYczeXzUHQ/JQUuMQLKRtTv5Zls=;
-X-ME-Sender: <xms:o2gPa6oVkAsxWwVYqyMAzR39N5fIutlj49W22vVcOV53o4ZASoQpwA>
-    <xme:o2gPa-qUG50k-uB_Z_7u-T2r3Ph0Q04gTSjzuHVuNpgdkR_4loHvJnuz7ryRMHMew
-    k3wtcHqaUchBmW-RYqkRDzgxghmMtoVFjkLjL4RXfTgBhSh6B5YrV8>
-X-ME-Received: <xmr:o2gPa82ZiRQ21lvk-CTMwbNHp3Miw3jNJ7zvdIQ87KLP2ZLLsROzx2odzGs61iy6fS5C6XcVdTXfrtvKsTt73ZJhaew>
-X-ME-Proxy-Cause: dmFkZTGkupYH2Xnae74ax3J7kJ+2C568MBVWb/87/wy9JKSNq/G4evgBxIa/47HyS6UTmJ
-    Ba78uw3IBV+52Vtn2cNQE+k/SQOgarFSRrVK4MkPrdT+m1HQRMuilTP6pRyj8VKY+L9TXV
-    fyNLSmO16I60PKjXyJOVA2JArI4QYvvVOlNeu2nYwkC140ajh7Vlo3YiI0vMzKwPQr7fUy
-    nO8wK2BU5Sxe9FEZOah55vExJc8EHjebupRk+g0PZ4JbuIl6YKyzoiXhU5hT1QPLcbvt+9
-    nav85LKmPJUGagN6mWt5V0l0h6U/PSflT6HlL3/S/pXZWv95cc3wN0T9kYti8FzIKUxsKu
-    VN2d72Ee2izWZYEHT5mV8KauZTsTaCXPvryspDZEDniav3Ea31s5sQDT6yZS2Kc815IRbO
-    2i2UFbUjHxra1UmLkOAYE4zvzokF5PV3o7rBnwBJbZ/JoIDrXAeoanQeHxBU555r61AYoR
-    0Doqo1KenB80Sos1rZqLsO+IM10SInVc8Aluk01pUw3QoVD/9S3NEmS35VzWfCNJVE8MFs
-    SardpdJuAYXLBJPBszyuZFdwP7jcgDQP22suDZa3hU0XN1YGWeu+RAAG0IYdx8ExfRz8ti
-    G0G+oRYBeIutCejpA6/RJpIhw7ECiZxztNIu+jAmkHFcSHFAo39mXGwDZOcA
-X-ME-Proxy: <xmx:o2gPa1DzmhXCivOCHh7I4dcSIbs1v9jr-hXfrElrrqu1kNp40Kn3ww>
-    <xmx:o2gPa8f2GQE4K0rvmLBpFs6pMyUgeEyZawuVNo60OOYWx-whJ0SHkg>
-    <xmx:o2gPayjI0Ho3DjJwLpXA3tbxvTYfoh7qK8T5zXvsoTJa1XxAzd_W4A>
-    <xmx:o2gPa8rbLe9DI_UPeF9LjpBlRYIIioy3u2Ql8uYTki54gimScAtl1w>
-    <xmx:o2gPa-f1RhtYM3-0FOZunQf_ULTvT5Y4L3gok38eOnCXCece1gry_UtN>
+Message-Instance: m=1; h=sha256:X3qd4jJOQyi4NMGi1XMoGNl4F2ogor8LFObOGk5ZD+k=:V817NkcIi2+a+GqIAa/LMpJV5OfT+DH5DHehvBDy/QA=;
+X-ME-Sender: <xms:EmkPaxV6Ct_pe6WWxMto5byasSaejP8Qr7OYvYmgCBo9YJOpCkSXsQ>
+    <xme:EmkPa3l4FPvZMY6eK3xG_GrnRH7suaJqzUOdJJV4FB_lAySlUnITq62D9DJRW2106
+    0TBJBZCi4JVXbhBIzNW7YutxkI7-yiWEHu0Ikxu1CO8GZXY_64DxZj->
+X-ME-Received: <xmr:EmkPa7D3yH0bSmYJKDmCopfwoM4DnKaAKEAFnqHA8H3JSgOv2OCMzL-mkpCBN171ymLUDtZkBpZ9GADIfugiiJE2KQI>
+X-ME-Proxy-Cause: dmFkZTGROl2EocgvQwkebmq/nWW7yrUPzjo/ryb5BTSQ5q45BihjrPHm7hz5wxR+S/G6Ls
+    581QAIURfIMAcblswvBIoBCR5ZNth9jEeAWmVIgg9RJ52nGvPIPJu9hr2NQphGqirFP2tR
+    4rG/U+szXBNeI9OruRYz+2YGBZty5x4fFDLC0HCg6oASYsIrLf1MVxpOk8z0PuctX1c7rK
+    2XFYLxgV8V/c6Nnc3ckerPa0oAyV2RYMapddPrkPRcqCbhpfXbsU0QkveiD13q+RHooSJa
+    IaMaJg7dtlf6KkOSIPYwOHTJkyIICrGGOuYGiXso57jZ19ryxpVh+08ZoyQXPLPDiPkqoz
+    isyN623dLIttWhLyT42gtevjpqYXylGgNFqsqhYCvVTH5O9RyNxxWdlMZ4R78CEO9hEFBL
+    4Lm9YA0q0zQd76AxjjnNm5HUPtQvDAKBYLBadWSOqawKlks7aVfnFLrAqDCS1/6GONFaYz
+    gpyDRRiC6Zeo9gAIE7LKjSaqd98IX4KF1B6BLMz6kbX3A6CSaf72wnSXUuhU3TU46/7GYq
+    JEzDqyiw6UiOJGd9CQ72MkwmqwGNbQhPHvfJwCc0u9pPumacdUWxzKCtuMUOMlz5swfnSA
+    PZ/AP2mjHzuh5uk7o2Fodm5qtRe1YFXU80iOOlNHYGdo89JySO/DwEh4QCiA
+X-ME-Proxy: <xmx:EmkPa_feMzuODWDnY3aByaTQISNOQuKM-B3rqOW5azLqYbQ-bvBjpw>
+    <xmx:EmkPa-JW4nZt4EMoZTBdkt94bo0lhbwSHD0cjFpkpf0l1cUtEFjXfQ>
+    <xmx:EmkPa6f1Xao-y7VAMXyJVnyQ7r5ERgx1a8GgUuC90l8D1yIkHoP9NA>
+    <xmx:EmkPa91UPhhA8UqQQ958bnllkeWUHXTmpbgi8XOMjEJ6cC7mEchGmw>
+    <xmx:EmkPa3p0oCrx56szLAzIusESeXIUCOc2utAZCH_Pimpayhu0XL8tBai8>
 Feedback-ID: ifd214418:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 1 Dec 2026 19:38:58 -0500 (EST)
-Message-ID: <6fa2bcf1c6bb0373fd6da035c197d65edb993e0e.camel@alistair23.me>
-Subject: Re: [PATCH v1 1/9] tlshd: Require the clientAuth key purpose on
- client certificates
+ 1 Dec 2026 19:40:49 -0500 (EST)
+Message-ID: <42588d7065133134d79be67b1f549c7470f490a7.camel@alistair23.me>
+Subject: Re: [PATCH v1 2/9] tlshd: Require the serverAuth key purpose on
+ server certificates
 From: Alistair <alistair@alistair23.me>
 To: Chuck Lever <cel@kernel.org>, kernel-tls-handshake@lists.linux.dev
-Date: Wed, 02 Dec 2026 10:38:56 +1000
-In-Reply-To: <20261201214249.296675-2-cel@kernel.org>
+Date: Wed, 02 Dec 2026 10:40:47 +1000
+In-Reply-To: <20261201214249.296675-3-cel@kernel.org>
 References: <20261201214249.296675-1-cel@kernel.org>
-	 <20261201214249.296675-2-cel@kernel.org>
+	 <20261201214249.296675-3-cel@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.62.1 (by Flathub.org) 
@@ -130,23 +130,20 @@ Precedence: list
 MIME-Version: 1.0
 
 On Tue, 2026-12-01 at 16:42 -0500, Chuck Lever wrote:
-> tlshd_server_x509_verify_function() checks a client's certificate
-> chain with gnutls_certificate_verify_peers3(). With a NULL hostname,
-> that call hands GnuTLS no typed data at all, so GnuTLS does not check
-> the extended key usage of the end-entity certificate. A certificate
-> issued only for TLS server authentication passes, and tlshd reports
-> the peer to the kernel as authenticated. When no server trust store
-> is configured, the trust anchors are the system's public CAs, which
-> now issue serverAuth-only certificates. Any holder of such a
-> certificate is then accepted as an mTLS client by NFSD.
+> tlshd_client_verify_peer() checks the server's certificate chain with
+> gnutls_certificate_verify_peers3(), which passes GnuTLS the peer's
+> hostname and nothing else. GnuTLS therefore does not check the
+> extended key usage of the end-entity certificate, and a certificate
+> issued only for TLS client authentication is accepted as a server
+> certificate for a name it covers.
 >=20
-> Pass GNUTLS_KP_TLS_WWW_CLIENT to gnutls_certificate_verify_peers().
-> GnuTLS then rejects an end-entity certificate whose extended key
-> usage extension omits clientAuth and anyPurpose. A certificate that
-> carries no extended key usage extension is still accepted, as RFC
-> 5280 Section 4.2.1.12 permits.
+> Pass GNUTLS_KP_TLS_WWW_SERVER alongside the hostname. GnuTLS then
+> rejects an end-entity certificate whose extended key usage extension
+> omits serverAuth and anyPurpose. A certificate that carries no
+> extended key usage extension is still accepted.
 >=20
-> Fixes: 9d1b6a30d57c ("tlshd: Basic support for ServerHello")
+> Fixes: 26b539227f24 ("tlshd: Add client-side certificate
+> verification")
 > Signed-off-by: Chuck Lever <cel@kernel.org>
 
 Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
@@ -154,47 +151,43 @@ Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
 Alistair
 
 > ---
-> =C2=A0src/tlshd/server.c | 10 +++++-----
-> =C2=A01 file changed, 5 insertions(+), 5 deletions(-)
+> =C2=A0src/tlshd/client.c | 14 ++++++++++++--
+> =C2=A01 file changed, 12 insertions(+), 2 deletions(-)
 >=20
-> diff --git a/src/tlshd/server.c b/src/tlshd/server.c
-> index 10a63c2a6a63..4cb97b03c4a1 100644
-> --- a/src/tlshd/server.c
-> +++ b/src/tlshd/server.c
-> @@ -330,11 +330,15 @@ static int
-> tlshd_server_get_truststore(gnutls_certificate_credentials_t cred)
-> =C2=A0static int tlshd_server_x509_verify_function(gnutls_session_t
+> diff --git a/src/tlshd/client.c b/src/tlshd/client.c
+> index b85b54c77269..eb4f9eacdda0 100644
+> --- a/src/tlshd/client.c
+> +++ b/src/tlshd/client.c
+> @@ -368,6 +368,16 @@ tlshd_x509_retrieve_key_cb(gnutls_session_t
 > session,
-> =C2=A0=09=09=09=09=09=C2=A0=C2=A0=C2=A0=C2=A0 struct
-> tlshd_handshake_parms *parms)
+> =C2=A0static int tlshd_client_verify_peer(gnutls_session_t session,
+> =C2=A0=09=09=09=09=C2=A0=C2=A0=C2=A0 struct tlshd_handshake_parms
+> *parms)
 > =C2=A0{
-> +=09gnutls_typed_vdata_st data =3D {
-> +=09=09.type=09=3D GNUTLS_DT_KEY_PURPOSE_OID,
-> +=09=09.data=09=3D (void *)GNUTLS_KP_TLS_WWW_CLIENT,
+> +=09gnutls_typed_vdata_st data[2] =3D {
+> +=09=09{
+> +=09=09=09.type=09=3D GNUTLS_DT_KEY_PURPOSE_OID,
+> +=09=09=09.data=09=3D (void *)GNUTLS_KP_TLS_WWW_SERVER,
+> +=09=09},
+> +=09=09{
+> +=09=09=09.type=09=3D GNUTLS_DT_DNS_HOSTNAME,
+> +=09=09=09.data=09=3D (void *)parms->peername,
+> +=09=09},
 > +=09};
-> =C2=A0=09const gnutls_datum_t *peercerts;
-> =C2=A0=09unsigned int i, status, num_peercerts;
-> =C2=A0=09int ret;
+> =C2=A0=09unsigned int status;
+> =C2=A0=09int ret, dane;
 > =C2=A0
-> -=09ret =3D gnutls_certificate_verify_peers3(session, NULL,
-> &status);
-> +=09ret =3D gnutls_certificate_verify_peers(session, &data, 1,
-> &status);
-> =C2=A0=09switch (ret) {
-> =C2=A0=09case GNUTLS_E_SUCCESS:
-> =C2=A0=09=09break;
-> @@ -350,10 +354,6 @@ static int
-> tlshd_server_x509_verify_function(gnutls_session_t session,
-> =C2=A0=09=09goto certificate_error;
-> =C2=A0=09}
+> @@ -377,8 +387,8 @@ static int
+> tlshd_client_verify_peer(gnutls_session_t session,
+> =C2=A0=09if (dane > 0)
+> =C2=A0=09=09return GNUTLS_E_SUCCESS;
 > =C2=A0
-> -=09/* To do: Examine extended key usage information here, if we
-> want
-> -=09 * to get picky. Kernel would have to tell us what to look
-> for
-> -=09 * via a netlink attribute. */
-> -
-> =C2=A0=09peercerts =3D gnutls_certificate_get_peers(session,
-> &num_peercerts);
-> =C2=A0=09if (!peercerts || num_peercerts =3D=3D 0) {
-> =C2=A0=09=09tlshd_log_debug("The peer cert list is empty.");
+> -=09ret =3D gnutls_certificate_verify_peers3(session, parms-
+> >peername,
+> -=09=09=09=09=09=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 &status);
+> +=09ret =3D gnutls_certificate_verify_peers(session, data,
+> +=09=09=09=09=09=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 parms->peername ? 2 :
+> 1, &status);
+> =C2=A0=09if (ret !=3D GNUTLS_E_SUCCESS) {
+> =C2=A0=09=09tlshd_log_gnutls_error(ret);
+> =C2=A0=09=09return GNUTLS_E_CERTIFICATE_ERROR;

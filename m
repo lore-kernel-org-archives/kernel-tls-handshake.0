@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796495268;
-	b=UGe74/j3VXn/TXQnl0CnxiiWlPAWO07/1ofX6orHNl+E/GYJ3PgUTWbTateYeF0Pfmel
-	 +3aQwkl4QDtxVjCaepSibF4WyTULQezS004YLKWUTpxN7P7LZlUqMHQegSPWDPT6KL4fQ
-	 atVRtdJfFSuzL9f/CZhkl+ak4mE2jfjPFwP7gF4fUHgCUIaWRUQ+wKEpvObKjLPx2r0Wt
-	 ncr+egYJ0CeXJ6Vd2o3urv1iRTUsLzML5RnGOAudtmHIghp16Yp3Md1urVCEufZcbL4/D
-	 ljTLSOGr28s/hfz+4vRSbn+wABZoG3jMLcwrzci0heJP5pjDgjy9Zze3/rd2qtctA3w==
+	t=1796495269;
+	b=WOWRePZDkIIchhXwi/FA2TPy0nq+kXQA+roI/j9Av7DlUC9CU3kpXxjklJf0G0uUPznq
+	 edBuptL46Sqw5dxV8reSb8jJJSlLTAwrLCS2apBND7+OESRyh43XUMoKnYLQL/CdX/y/U
+	 Z837nRAWF2XjHUgw8dLIq3OssA9XSp7GGeNSmbyvJ5ycjZrIFAiB1JsVq/OZNEfu3pEqK
+	 JSvQ3fJvcnwrtk8Dl12IMN42D99LdQisYAveoXo9VgUzmKI5pPCNCGV7rCe1GCJsxEFFQ
+	 8qO+EJaNDE7GNi3neHhfSlx7AWPfL3+YPvCsTx+B7UAxMepqtJkjJOiHLW70AKiyz0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796495268;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796495269;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=xXK9/GZOOlZ69IXdNdrb/WoMGlaigQAkaLHotNRWWhI=;
-	b=l1v/Sel39At1aWT4B9rUOeEvpXet6F/sq463x2tiefiOIGzSSgqJZ7i6LmEF0xvQHrDF
-	 VYw55EQQdnwbPuQf6d/xk7tRXeitbrP1UJoGTvOSCepSFs0YKkfaycwpaEMXrzNRoQEAB
-	 GrAyxlZWqYppZYQxcj3tG8l/TuCJi+tiB1rtAlNNaQRV4EVaiw9eTIxFiPmXhg3EfmeXX
-	 1wYgt6xyrtCTHhR78w6+Ua1Vx0505KvWpHWIoET5Cwn//6TkopvTM3xP+iip7cuMwGh9m
-	 j8Zx7ys9PtGQEWneui4Fm6PjzowpKpJjxJ7WQpI9ogTvcTJHhFb4VRtEj6TQYHr4/NQ==
+	bh=4d5H1zQWO+PzIRJrhVv1PCy5CQuh90vtVGEDVK3tGmM=;
+	b=rcY0vuVbPgD8Js2dv9A4mumixNeq+PEyKHI4wt5AwPRgLiSo4IkLo2Fjtzi2N6XEu5e8
+	 Dg7uVx3MbP37UBqik3OlhmK80+TC5cQ8qG90uniaXosYMfjyUfLbfDcGscUHncBjPLpsc
+	 rfuYu+6vh9Py+/iNX85QLR2WIuFPfpINYIUIl+IhEq/UF1ivYXVn4IBDDUgpt0XWFIZgo
+	 Qk5lpMJnXuW8mhf+WHnLJ/viTeMCz30QWWZN469G8tOEnN3et7zXWVTlItroSkMIw1M1o
+	 upt1w8za73z7X0Gravfqz6YYej7pA97iX7NvbkaoGw/UPPJrJrzLHklKoKxcGwrSpcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkXoJxjq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDoGIn8N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B4E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFBC1606A31F
 	for <kernel-tls-handshake@lists.linux.dev>; Sat,  5 Dec 2026 18:27:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkXoJxjq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B47D1F00A07
-	for <kernel-tls-handshake@lists.linux.dev>; Sat,  5 Dec 2026 18:27:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hDoGIn8N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0BEC1F00936
+	for <kernel-tls-handshake@lists.linux.dev>; Sat,  5 Dec 2026 18:27:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796495268;
-	bh=xXK9/GZOOlZ69IXdNdrb/WoMGlaigQAkaLHotNRWWhI=;
+	bh=4d5H1zQWO+PzIRJrhVv1PCy5CQuh90vtVGEDVK3tGmM=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=WkXoJxjqn/0tXB7emAecaM/c2Cdasft36B6pZpjPssaD1/jEeEeXwLQ0BRyjhehMD
-	 WXCIxxmYUmNfTXAsp2bFsN+XSu4vT2aF5+VVCkOaeZb01H4SUysUpbCROk+tLKHf0W
-	 S7OIfdAmJA+7uy4RXoi+MiE5a1f1FvVxQukpslSnr9h0ScnLgCuP3BQBgForFTfz/I
-	 3B56qDSdSqXgonOg036pM3DEkz8A9djurMUysJboYJw1YAC51Hy4y5JAqvrR1NH//v
-	 7a6m4iurJl9tmGA7OJR9oZIQ21FeuLzCG+4MXr3mRcLeafohN+nympYIBKcPe7msKf
-	 9F4U83vHerRNQ==
+	b=hDoGIn8N+xUE2maD6pmxX0rFtRBCvyWq9Qn2LUAqBxzrbF5h/kT6uwjz+WNDDcIFB
+	 nB7lvi5fPY7NrW17VKSb2N+2P5anIjdQ4hECEHO1Nx6S3PWVkwWpj63uhRKxOxGlLq
+	 +K5RhButVLdNKjnNoMhKr8x+KYbpiLt+8SfzJb0N6OduKH8DmVwTdPDiyhyGwNwoLR
+	 pix32WcDmwKg/+uePungK47cMccoitpcXY4/eoWdXMFr/EtPEKEUb0fTXEH8cXQTxK
+	 lXWwqGuF/cNST43itLTTQAtL2dtleh8RoT629nbmAm22wysu5WbIfDNJf8ocRhbK1R
+	 2pmCILPbSYEvA==
 From: Chuck Lever <cel@kernel.org>
 To: <kernel-tls-handshake@lists.linux.dev>
-Subject: [PATCH 6/8] tlshd: Strip whitespace from keyring names
-Date: Sat,  5 Dec 2026 13:27:41 -0500
-Message-ID: <20261205182743.79220-7-cel@kernel.org>
+Subject: [PATCH 7/8] tlshd: Escape certificate names before logging tag filter results
+Date: Sat,  5 Dec 2026 13:27:42 -0500
+Message-ID: <20261205182743.79220-8-cel@kernel.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261205182743.79220-1-cel@kernel.org>
 References: <20261205182743.79220-1-cel@kernel.org>
@@ -58,32 +58,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-GKeyFile does not strip the whitespace around a list separator, so
-"keyrings=a; b" yields the name " b". The lookup of " b" fails and
-tlshd does not link keyring "b". A reload after an edit that only adds
-the space also unlinks a previously linked "b".
+When the debug loglevel is nonzero, the x.509 issuer and subject tag
+filters log the issuer or subject DN of the peer's certificate.
+Whoever created the certificate chose the names in both DNs.
+gnutls_x509_crt_get_dn3() and gnutls_x509_crt_get_issuer_dn3() can
+return a DN that contains a raw newline or escape character, and such
+a DN passes the UTF-8 check. A newline logged this way can make part
+of a name look like a separate log record.
 
-Strip each name before using it, as is already done for the
-dane.resolver list.
+Pass each DN through g_strescape() before logging it. The filters
+still match against the unescaped DN. Non-ASCII characters in a logged
+name now appear as octal escapes, and the backslashes of RFC 4514
+escaping appear doubled.
 
-Fixes: 58741f474fb5 ("tlshd: add 'keyrings' configuration option")
+Fixes: f11519ab4a45 ("tlshd: Match ingress certificates with defined TLS session tags")
 Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
- src/tlshd/config.c | 1 +
- 1 file changed, 1 insertion(+)
+ src/tlshd/tags.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/src/tlshd/config.c b/src/tlshd/config.c
-index 79ec46165aa3..1cfcb8283799 100644
---- a/src/tlshd/config.c
-+++ b/src/tlshd/config.c
-@@ -146,6 +146,7 @@ static void tlshd_config_apply(void)
- 					      "keyrings", &length, NULL);
- 	if (keyrings) {
- 		for (i = 0; i < length; i++) {
-+			g_strstrip(keyrings[i]);
- 			if (!strcmp(keyrings[i], ".nvme"))
- 				continue;
- 			if (!strcmp(keyrings[i], ".nfs"))
+diff --git a/src/tlshd/tags.c b/src/tlshd/tags.c
+index 1863f4b34510..ed83062433b1 100644
+--- a/src/tlshd/tags.c
++++ b/src/tlshd/tags.c
+@@ -1505,6 +1505,7 @@ tlshd_tags_filter_type_match_x509_tbs_issuer(struct tlshd_tags_filter *filter,
+ 	gnutls_x509_crt_t peercert;
+ 	gnutls_datum_t dn;
+ 	bool res = false;
++	gchar *desc;
+ 	int ret;
+ 
+ 	if (!tlshd_tags_get_peer_x509_cert(session, &peercert))
+@@ -1530,10 +1531,12 @@ tlshd_tags_filter_type_match_x509_tbs_issuer(struct tlshd_tags_filter *filter,
+ 			      (const gchar *)dn.data, NULL);
+ #endif
+ 
++	desc = g_strescape((const gchar *)dn.data, NULL);
+ 	tlshd_log_debug("Filter '%s' %s issuer '%s'",
+ 			filter->fi_name,
+ 			res ? "matched" : "did not match",
+-			dn.data);
++			desc);
++	g_free(desc);
+ 	gnutls_free(dn.data);
+ deinit:
+ 	gnutls_x509_crt_deinit(peercert);
+@@ -1627,6 +1630,7 @@ tlshd_tags_filter_type_match_x509_tbs_subject(struct tlshd_tags_filter *filter,
+ 	gnutls_x509_crt_t peercert;
+ 	gnutls_datum_t dn;
+ 	bool res = false;
++	gchar *desc;
+ 	int ret;
+ 
+ 	if (!tlshd_tags_get_peer_x509_cert(session, &peercert))
+@@ -1652,10 +1656,12 @@ tlshd_tags_filter_type_match_x509_tbs_subject(struct tlshd_tags_filter *filter,
+ 			      (const gchar *)dn.data, NULL);
+ #endif
+ 
++	desc = g_strescape((const gchar *)dn.data, NULL);
+ 	tlshd_log_debug("Filter '%s' %s subject '%s'",
+ 			filter->fi_name,
+ 			res ? "matched" : "did not match",
+-			dn.data);
++			desc);
++	g_free(desc);
+ 	gnutls_free(dn.data);
+ deinit:
+ 	gnutls_x509_crt_deinit(peercert);
 -- 
 2.56.0
 

@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796495267;
-	b=SrbjSSK9KADP1n7aOLSXSqKobeaYqqk/pU3u61wDx2NuoASxe28yP8cKfEXR9iXnWu2z
-	 sAdOodZOskfNsTrQNqX/dy5GTp9tpUzfnBNqowK7tp3+dlfhmu3gqz9HBR+P0nKbYdrHZ
-	 5b9Anq7MWv/NsSMfK1JCftC96W4ExQr8/m9sSlxlS6wPMOhaUbpmmz1muHKmD83C+Y6Vr
-	 gradYEEWNMq5y8xMTdTdKfBbRZaFzoSuRa0ldBDiNKVhdFr/Cjyd5unr9xiQON8BUgCVu
-	 Gr+06SaGX94sitzOOoBXpfblkazCez2bUrtZ3i7h4T/i5QHSL9CRi0r1+DfVap5W74Q==
+	t=1796495268;
+	b=t6YaxE4BKDCl0g3b7+mOmfE3BpmoHkrHuPT10d+EXE7pjBmss3pDcY7HahbFlQuJ96On
+	 BvH/zWpoaRcBVxWJH+PWkOHaJRctzI51u8CNu2OmbhFPvG8oti21FmJhHIBHL5yyV7XsP
+	 69PJ/RasXsL525kbBDjOwJQOb/S0oFQJgtbK9NxCsN77iOwZfcP8wlFpVZnY5LVN5ecBt
+	 jnxzxKBRL3O5nIW4KB/Lu7D/WORafkd3cOGr9Sg2Hl05KIQ9S1zMC7QVoPj9ZTpvXxL0p
+	 zCRzT/sbJkYVWNh5006yg4Pc2GGtbYu2UfURBz7QZPa/ixOxqKD7kWUwoFc50IjR8aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796495267;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796495268;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1ktPmz7h1VWwu1omtlEcyibKfHL5KcVWZNNrk54MkYs=;
-	b=2JNuH+JLYfc4NaMF5HsXtPiR48mfi6Kkulh6BPwx6p35uB7GZJWjdn0Q4s/QyS20bSfh
-	 z+h8/oVGJ04XGjX51AbydKc8EXy5k916OeF3RDQ+/r0nLZXsPCz4F0o5RpjEjUZ19DwlM
-	 HACVwXxwfkMVmIVxDLaCt5YowVvzbieGq8hhO5EPdnQ8B3/oHlkQF5kmv1jqLt4JrSrXh
-	 K6LG3O8fsgDNY6O2mPCjlF+TQYOiPlJc45mU5ZK30lL9h9woNss9qKihzk8HcpHSeT3qx
-	 zxl1HYkFNzIdEJX60+xsgsF+UJdFjNlJc93EgmtPyXQIbIfsCfDY81AE7MFPU2pu8Lg==
+	bh=5RwmQOiKi57EEZuCeDayn2wNbrvE0shSiT5AmJ9kaU0=;
+	b=nUwpLshDs+jFJvP104Q1nX4DSriPxZuAn9/72wKrm/Lm2wKHKqGroHKRSHefJ6gAM2Jn
+	 6f8ZJL75vePxw2yXA/Bu219ET5Cd3eJdIXk5TKweyMy5i90tlQjhHHUuFd25DKnm+TaiK
+	 axWz/IQuMwIBxVzOvUgubv7zhIS95sQPaCFSlvpMIgGCc0dMA2yzVj9b/uWaRbcNNEeWU
+	 DgsM08OoNDQwEHwZ+AO0qv/tR0zPnPoWnGajKypXFzO330P5lphwZ6bGmfzzpFi3mLS72
+	 DErRK5fot3Vud9KnreWoJ4r+Nw9WZJNg233c+FdX2r3mYMLPU/CkqRYV4AgwZn7EJvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jyWym8/l";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YOGNOuxr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9979D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E674A606A31F
 	for <kernel-tls-handshake@lists.linux.dev>; Sat,  5 Dec 2026 18:27:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jyWym8/l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0582D1F0092B
-	for <kernel-tls-handshake@lists.linux.dev>; Sat,  5 Dec 2026 18:27:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YOGNOuxr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827901F00936
+	for <kernel-tls-handshake@lists.linux.dev>; Sat,  5 Dec 2026 18:27:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796495267;
-	bh=1ktPmz7h1VWwu1omtlEcyibKfHL5KcVWZNNrk54MkYs=;
+	bh=5RwmQOiKi57EEZuCeDayn2wNbrvE0shSiT5AmJ9kaU0=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=jyWym8/lk4Y9G56dO2T0t+FC9CIHFRTW3C+yF5ueFAljlt75eFFobekw29VhrsRWv
-	 +Wv1asoTX7FijM2MDLBzUybS+tMkdIUPGg0q9YKTkmx5/lDIBueYvZLaJ6O+xT86xb
-	 1DGHBwJDP66zptz0kCTAvuhpC+6UiXM18zYq/cxLRAYOflYAj1rB7hJMh24753u6c0
-	 lv91JP5bdlyS7zN0Vg4VMoqTNa1AFfACg4TMLoWwqo/RlgK2h4Jh5koqqWAGmxAmvv
-	 RiGjMBfnjHxwFzoa3wFMlC+vRQ1xgH5NK5hmCNHlfVlQcy1Amo30k67GFWGT9EFppA
-	 FDu2UvELRl62g==
+	b=YOGNOuxrI53vA5RGrykgAGH3A6JVcvJZUGlGz3/MXZgIxnA6aSsznhDoz0ybNXVPT
+	 PCtV5IYYKKfjrNZcgmMM5zi6rI97IMao3Wq5N9h9Qc27xR2hiEQeJQsW3wvFNZJ+yl
+	 h0rgSBSGRYQoZG/cL0jUdM0APOAI4QV6dRU3IwauPqUlI/0Htt1NluF8YN49QIhmlY
+	 h/mFj+S4BV4CC5WwLlGFZ9uLkBDtSC4XTihMwQvTFCjamGhwJAHoB+Mok7IWstAJsB
+	 W3LFhJQHtDhEbSRudlLSgS86PHWX9PDnQo8p18FwiZhLLd3GutUaxZgMw5SwZwAGjB
+	 son9d0ZHlFVog==
 From: Chuck Lever <cel@kernel.org>
 To: <kernel-tls-handshake@lists.linux.dev>
-Subject: [PATCH 4/8] tlshd: Limit the number of concurrent handshake processes
-Date: Sat,  5 Dec 2026 13:27:39 -0500
-Message-ID: <20261205182743.79220-5-cel@kernel.org>
+Subject: [PATCH 5/8] tlshd: Enforce the QUIC handshake timeout in the event loop
+Date: Sat,  5 Dec 2026 13:27:40 -0500
+Message-ID: <20261205182743.79220-6-cel@kernel.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261205182743.79220-1-cel@kernel.org>
 References: <20261205182743.79220-1-cel@kernel.org>
@@ -58,228 +58,176 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tlshd forks a root child for every handshake notification and does not
-count the children that are still running. Each connection to an
-in-kernel TLS server produces one notification, so a remote host that
-opens connections and then stalls accumulates children until their
-handshakes time out, consuming memory and PIDs.
+The QUIC handshake timeout is a SIGEV_THREAD timer whose handler
+writes conn->errcode from a separate thread.
+tlshd_quic_conn_destroy() calls timer_delete() and then frees conn,
+but timer_delete() does not wait for a handler that has already
+started. If the timer expires as the handshake ends, the handler can
+still be inside its log call while conn is freed, and the handler
+then writes ETIMEDOUT into freed memory. A remote peer can aim for
+that window by delaying its last message until the timeout is near.
 
-Run at most 256 children at a time. The kernel multicasts one
-notification for each request and does not repeat it, so tlshd cannot
-simply drop a notification at the limit. Count those notifications and
-fork for them as running children exit. In the meantime the requests
-wait on the kernel's queue, and the kernel refuses new requests once
-that queue is full. A peer that stalls 256 handshakes therefore delays
-all other handshakes until some of the stalled ones end.
+Replace the timer with a CLOCK_MONOTONIC deadline that the handshake
+loop checks, and shorten the select() timeout when less than a second
+remains. A deadline that passes during the wait for a session ticket,
+after the handshake has completed, no longer sets conn->errcode.
 
-Replace the SIG_IGN disposition of SIGCHLD with a case in the signalfd
-loop that reaps children. Record the PIDs of the forked children, and
-lower the count only when a recorded PID is reaped. tlshd can also
-reap a child that it did not fork, such as one inherited across
-exec(2). Also log a failed fork(), which tlshd currently ignores, and
-keep the notification for a retry on a later event.
-
-Fixes: a4fd25b872bd ("tlshd: Introduce infrastructure for using netlink")
+Fixes: 43a15fed2f33 ("tlshd: add support for quic handshake")
 Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
- src/tlshd/netlink.c | 121 +++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 102 insertions(+), 19 deletions(-)
+ src/tlshd/quic.c  | 84 ++++++++++++++++++++---------------------------
+ src/tlshd/tlshd.h |  2 +-
+ 2 files changed, 36 insertions(+), 50 deletions(-)
 
-diff --git a/src/tlshd/netlink.c b/src/tlshd/netlink.c
-index a14fddc885ce..d7b8f9ba2162 100644
---- a/src/tlshd/netlink.c
-+++ b/src/tlshd/netlink.c
-@@ -28,6 +28,7 @@
- #include <sys/stat.h>
- #include <sys/socket.h>
- #include <sys/signalfd.h>
-+#include <sys/wait.h>
- #include <netinet/in.h>
+diff --git a/src/tlshd/quic.c b/src/tlshd/quic.c
+index f845b21540f6..801a7d777a94 100644
+--- a/src/tlshd/quic.c
++++ b/src/tlshd/quic.c
+@@ -36,54 +36,37 @@
  
- #include <stdbool.h>
-@@ -71,7 +72,7 @@
-  * The event loop in tlshd_genl_dispatch() waits on two file
-  * descriptors:
-  * - Netlink socket for handshake requests from the kernel
-- * - signalfd for SIGINT, SIGTERM, SIGHUP, and SIGUSR1
-+ * - signalfd for SIGINT, SIGTERM, SIGHUP, SIGUSR1, and SIGCHLD
-  *
-  * Signals are delivered synchronously through signalfd rather than
-  * asynchronous signal handlers, ensuring that signal processing
-@@ -84,8 +85,9 @@
-  *
-  * When a handshake request arrives via netlink, the parent process
-  * forks a child to service that request. This occurs in
-- * tlshd_genl_accept_handler() at the call to fork(2). The child
-- * process:
-+ * tlshd_start_children() at the call to fork(2). At most
-+ * TLSHD_MAX_CHILDREN children run at once; further requests wait
-+ * until a child exits. The child process:
-  * - Closes the signalfd and unblocks signals
-  * - Closes the netlink socket
-  * - Calls tlshd_service_socket() to perform the TLS handshake
-@@ -93,7 +95,7 @@
-  *
-  * The parent process:
-  * - Continues running the event loop
-- * - Ignores SIGCHLD (children are reaped automatically)
-+ * - Reaps children when SIGCHLD arrives
-  * - Remains responsive to new handshake requests
-  * - Handles configuration reload requests
-  *
-@@ -446,6 +448,92 @@ static sigset_t tlshd_sig_poll_mask;
-  */
- static int tlshd_sig_poll_fd;
- 
-+/**
-+ * @def TLSHD_MAX_CHILDREN
-+ * @brief Maximum number of concurrent handshake processes
-+ */
-+#define TLSHD_MAX_CHILDREN	(256)
-+
-+/**
-+ * @def TLSHD_MAX_PENDING
-+ * @brief Maximum number of notifications remembered at the child limit
-+ *
-+ * The kernel queues at most 50 unaccepted requests. Notifications
-+ * beyond that number belong to requests it has since cancelled.
-+ */
-+#define TLSHD_MAX_PENDING	(256)
-+
-+/**
-+ * @var unsigned int tlshd_nr_children
-+ * Number of handshake processes not yet reaped
-+ */
-+static unsigned int tlshd_nr_children;
-+
-+/**
-+ * @var pid_t tlshd_child_pids
-+ * PIDs of unreaped handshake processes, in the first tlshd_nr_children
-+ * elements
-+ */
-+static pid_t tlshd_child_pids[TLSHD_MAX_CHILDREN];
-+
-+/**
-+ * @var unsigned int tlshd_nr_pending
-+ * Number of notifications for which no process has been forked
-+ */
-+static unsigned int tlshd_nr_pending;
-+
-+/**
-+ * @brief Fork handshake processes for pending notifications
-+ */
-+static void tlshd_start_children(void)
-+{
-+	pid_t pid;
-+
-+	while (tlshd_nr_pending && tlshd_nr_children < TLSHD_MAX_CHILDREN) {
-+		pid = fork();
-+		if (pid < 0) {
-+			tlshd_log_perror("fork");
-+			return;
-+		}
-+		if (!pid) {
-+			/* child */
-+			close(tlshd_sig_poll_fd);
-+			sigprocmask(SIG_UNBLOCK, &tlshd_sig_poll_mask, NULL);
-+
-+			tlshd_genl_sock_close(tlshd_notification_nls);
-+
-+			tlshd_service_socket();
-+
-+			tlshd_gnutls_priority_deinit();
-+			tlshd_config_shutdown();
-+			exit(EXIT_SUCCESS);
-+		}
-+		tlshd_nr_pending--;
-+		tlshd_child_pids[tlshd_nr_children++] = pid;
-+	}
-+}
-+
-+/**
-+ * @brief Reap handshake processes that have exited
-+ */
-+static void tlshd_reap_children(void)
-+{
-+	unsigned int i;
-+	pid_t pid;
-+
-+	/* One SIGCHLD can report several exited children */
-+	while ((pid = waitpid(-1, NULL, WNOHANG)) > 0) {
-+		/* A child inherited across exec(2) is not counted */
-+		for (i = 0; i < tlshd_nr_children; i++) {
-+			if (tlshd_child_pids[i] == pid) {
-+				tlshd_child_pids[i] =
-+					tlshd_child_pids[--tlshd_nr_children];
-+				break;
-+			}
-+		}
-+	}
-+}
-+
+ #ifdef HAVE_GNUTLS_QUIC
  /**
-  * @brief Process one netlink notification event
-  * @param[in]     msg  A netlink event to be handled
-@@ -472,20 +560,8 @@ static int tlshd_genl_event_handler(struct nl_msg *msg,
- 	    HANDSHAKE_HANDLER_CLASS_TLSHD)
- 		return NL_SKIP;
+- * @brief Callback to handle a timer expiry
+- * @param[in,out] arg  user data
+- */
+-static void quic_timer_handler(union sigval arg)
+-{
+-	struct tlshd_quic_conn *conn = arg.sival_ptr;
+-
+-	tlshd_log_error("conn timeout error %d", ETIMEDOUT);
+-	conn->errcode = ETIMEDOUT;
+-}
+-
+-/**
+- * @brief Set a handshake timer
++ * @brief Set the handshake deadline
+  * @param[in,out] conn  QUIC handshake context
+  *
+- * @retval 0   Timer configured successfully
+- * @retval -1  Failed to configure timer
++ * A timeout of zero leaves the handshake without a deadline.
+  */
+-static int quic_conn_setup_timer(struct tlshd_quic_conn *conn)
++static void quic_conn_set_deadline(struct tlshd_quic_conn *conn)
+ {
+-	uint64_t msec = conn->parms->timeout_ms;
+-	struct itimerspec its = {};
+-	struct sigevent sev = {};
++	gint64 msec = conn->parms->timeout_ms;
  
--	if (!fork()) {
--		/* child */
--		close(tlshd_sig_poll_fd);
--		sigprocmask(SIG_UNBLOCK, &tlshd_sig_poll_mask, NULL);
--
--		nlmsg_free(msg);
--		tlshd_genl_sock_close(tlshd_notification_nls);
--
--		tlshd_service_socket();
--
--		tlshd_gnutls_priority_deinit();
--		tlshd_config_shutdown();
--		exit(EXIT_SUCCESS);
+-	sev.sigev_notify = SIGEV_THREAD;
+-	sev.sigev_notify_function = quic_timer_handler;
+-	sev.sigev_value.sival_ptr = conn;
+-	if (timer_create(CLOCK_REALTIME, &sev, &conn->timer)) {
+-		tlshd_log_error("timer creation error %d", errno);
+-		return -1;
 -	}
-+	if (tlshd_nr_pending < TLSHD_MAX_PENDING)
-+		tlshd_nr_pending++;
- 
- 	return NL_SKIP;
+-
+-	its.it_value.tv_sec  = msec / 1000;
+-	its.it_value.tv_nsec = (msec % 1000) * 1000000;
+-	if (timer_settime(conn->timer, 0, &its, NULL)) {
+-		tlshd_log_error("timer setup error %d", errno);
+-		return -1;
+-	}
+-	return 0;
++	if (msec)
++		conn->deadline = g_get_monotonic_time() + msec * 1000;
  }
-@@ -504,6 +580,7 @@ void tlshd_genl_dispatch(void)
- 	sigaddset(&tlshd_sig_poll_mask, SIGTERM);
- 	sigaddset(&tlshd_sig_poll_mask, SIGHUP);
- 	sigaddset(&tlshd_sig_poll_mask, SIGUSR1);
-+	sigaddset(&tlshd_sig_poll_mask, SIGCHLD);
  
- 	err = tlshd_genl_sock_open(&tlshd_notification_nls);
- 	if (err)
-@@ -528,7 +605,8 @@ void tlshd_genl_dispatch(void)
- 	/* Detect which optional netlink attributes the kernel supports */
- 	tlshd_detect_kernel_caps();
+ /**
+- * @brief Delete a handshake timer
+- * @param[in,out] conn  QUIC handshake context
++ * @brief Compute how long to wait for the next handshake message
++ * @param[in]     conn  QUIC handshake context
++ * @param[out]    tv    One second, or less if the deadline is nearer
+  */
+-static void quic_conn_delete_timer(struct tlshd_quic_conn *conn)
++static void quic_conn_wait_time(const struct tlshd_quic_conn *conn,
++				struct timeval *tv)
+ {
+-	timer_delete(conn->timer);
++	gint64 usec = G_USEC_PER_SEC;
++
++	if (conn->deadline) {
++		/* CLAMP() evaluates its arguments more than once */
++		gint64 left = conn->deadline - g_get_monotonic_time();
++
++		usec = CLAMP(left, 0, G_USEC_PER_SEC);
++	}
++	tv->tv_sec = usec / G_USEC_PER_SEC;
++	tv->tv_usec = usec % G_USEC_PER_SEC;
+ }
  
--	if (signal(SIGCHLD, SIG_IGN) == SIG_ERR) {
-+	/* An inherited SIG_IGN would reap children without notice */
-+	if (signal(SIGCHLD, SIG_DFL) == SIG_ERR) {
- 		tlshd_log_perror("signal");
- 		goto out_close;
+ /**
+@@ -537,13 +520,21 @@ static int quic_handshake_recvmsg(int sockfd, struct tlshd_quic_msg *msg)
+ 
+ /**
+  * @brief Predicate: Has the QUIC handshake completed
+- * @param[in]     conn     QUIC handshake context
++ * @param[in,out] conn     QUIC handshake context
+  *
+- * @retval true   The handshake completed
+- * @retval false  The handshake has not completed
++ * Sets conn->errcode to ETIMEDOUT if the deadline has passed on an
++ * unfinished handshake.
++ *
++ * @retval true   The handshake completed or failed
++ * @retval false  The handshake is still in progress
+  */
+-static bool quic_handshake_completed(const struct tlshd_quic_conn *conn)
++static bool quic_handshake_completed(struct tlshd_quic_conn *conn)
+ {
++	if (!conn->completed && !conn->errcode && conn->deadline &&
++	    g_get_monotonic_time() >= conn->deadline) {
++		tlshd_log_error("conn timeout error %d", ETIMEDOUT);
++		conn->errcode = ETIMEDOUT;
++	}
+ 	return conn->completed || conn->errcode;
+ }
+ 
+@@ -613,10 +604,7 @@ int tlshd_quic_conn_create(struct tlshd_quic_conn **conn_p, struct tlshd_handsha
+ 		goto err;
  	}
-@@ -580,6 +658,10 @@ void tlshd_genl_dispatch(void)
- 			case SIGUSR1:
- 				tlshd_config_reload();
- 				continue;
-+			case SIGCHLD:
-+				tlshd_reap_children();
-+				tlshd_start_children();
-+				break;
- 			default:
- 				/* SIGINT or SIGTERM: exit */
- 				goto out_sig;
-@@ -592,6 +674,7 @@ void tlshd_genl_dispatch(void)
- 				tlshd_log_nl_error("nl_recvmsgs", err);
- 				break;
- 			}
-+			tlshd_start_children();
- 		}
+ 
+-	if (quic_conn_setup_timer(conn)) {
+-		ret = -errno;
+-		goto err;
+-	}
++	quic_conn_set_deadline(conn);
+ 
+ 	*conn_p = conn;
+ 	return 0;
+@@ -639,7 +627,6 @@ void tlshd_quic_conn_destroy(struct tlshd_quic_conn *conn)
+ 		msg = conn->send_list;
  	}
  
+-	quic_conn_delete_timer(conn);
+ 	gnutls_deinit(conn->session);
+ 	free(conn);
+ }
+@@ -775,8 +762,7 @@ void tlshd_quic_start_handshake(struct tlshd_quic_conn *conn)
+ 		/* select() modifies readfds and tv on return */
+ 		FD_ZERO(&readfds);
+ 		FD_SET(sockfd, &readfds);
+-		tv.tv_sec = 1;
+-		tv.tv_usec = 0;
++		quic_conn_wait_time(conn, &tv);
+ 		ret = select(sockfd + 1, &readfds, NULL,  NULL, &tv);
+ 		if (ret < 0) {
+ 			conn->errcode = errno;
+diff --git a/src/tlshd/tlshd.h b/src/tlshd/tlshd.h
+index 1a8a4419d4c2..28c0c44f3bf1 100644
+--- a/src/tlshd/tlshd.h
++++ b/src/tlshd/tlshd.h
+@@ -231,7 +231,7 @@ struct tlshd_quic_conn {
+ 	uint8_t cert_req:2;
+ 	uint8_t is_serv:1;
+ 	uint32_t errcode;
+-	timer_t timer;
++	gint64 deadline;	/* g_get_monotonic_time() units, 0 if none */
+ 
+ 	struct tlshd_quic_msg *send_list;
+ 	struct tlshd_quic_msg *send_last;
 -- 
 2.56.0
 

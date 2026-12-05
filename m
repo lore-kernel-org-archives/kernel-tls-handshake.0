@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796495266;
-	b=wKuJN01WGL9wvMzU9drVUs3vyYFElm759qSRODNeiXscChmlIeyuAFI7HtMnmYk5W2qx
-	 wbPd0OMpTPH6ZeAV/u6T8prez6Dvc2tYd6xjHmINT8XywV30L4LstFOQvcuvfWjscCgqB
-	 xrtzTxnLXsEVXi00j8edLEth1pmRPz0Prdm14P6VYwy2s9OaYvm6j0x1UqoKC6LX3qo8k
-	 SdsxwxrOvNv8M+ukgCgDsHhoFP1NvDq5bYxkL9mvXefcfks49pU2CUYiBXK1sjPT/oFFS
-	 pbD4rj+I7+FdDHgd2fAuZ7126o6zkhetkpP6FLd7TOEMeuJ992Vt5tCjjkcT9tzbInQ==
+	b=iuM07Ycld0Yj26B31LphAkINBK9NuNISsZpU0lAENmobP2HvR8eHf8dPCchk+4tJDhdw
+	 n8ydRIpB6DwPyyXTuNUKpU5AxDs34dkCv3xacMaKIuJjY9mxnglERvK8NzzS2Xiep0Qf9
+	 MzTtI55p4dbxwKf7+HUdoDIXDkH3InqUUvJYY2spCOSTHIuu6eIYwNCX6X37MwutKaQQp
+	 z9H07/lIApQ80KVKMBbuaOV6n1lfj/A7UtTQW5X4wZ4X0CBvkOROEgvqgB3d4Tj7IIha8
+	 ySGfNMGOCoq1BxLzr82rE0Fisy5pljHo6QdOU1fyr6Z0yjmaNvpaky3vZmmvsh0nmZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796495266;
 	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gD0jiG25u8rgJkxrXUhm57ujDTHXnKAn+n9w0SleQu4=;
-	b=xiYH4x464+hZpPN+OhYumHnyYX1SOryJPyl1fPUUo0XJHI6tG/RRdFFFZeYDGr+xTFIR
-	 kCSywkpYJIyihb5iVZ+SkaRfSlehEKTIFTtwdRmeFLKtUNgZHEYS6nmTy33nqyGLr7gKb
-	 N8394XXAVb06jrThFydbbkK50jbuEE196gNBBDkmqc2w50bRvYNOxzhokAI1JqRdaVBPN
-	 jNe74LWKymYLsqtdoo8Ccxpqb2F/TKsGvd9Okn74KCiChjBd/QWU0SpFcP6bZSFrozEN+
-	 xIPypjjWIw7N5S49QY9kFe7mjUZDvEjk9cwQtLPdHgoL9/Ri+QZf0g8aX61PyB4SH4g==
+	bh=EyKm/RKJDKX0Ps/mdmunCxUlto485Te8ZbLvX9anpyg=;
+	b=w5XaVRuLtMWij4lZikPoWIsvOKI9kDPivbQ8u5eJAJxKQDYSDDU8aPvNAGH53GZkmPvZ
+	 O50NU4RQS+jg89buB/DCYVp2Wf8bRX8lMOdQ5B8yynJuZT3FeHocXtApxQs22YKQ1/+ux
+	 xnnrs2/DhbaMWWJ6rCCO6RGbRrlLldRf+Zt/P35uq6CHA3aZTQJi9okMbXpwqJJZBcUNF
+	 ppc/H0KX02i1oeC/4YgolQz2uPJeQxTRv29HFgOgswtxVDyFFdD0CVf5ri8RmnZC8zbo3
+	 74cj455yiYdhADLl+OYVaevkxfVYNTHEv0B1pavSP816+pkXv2zSMVderZr3n2ffDQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MUFcX0st;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDVKvxcg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75C64606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C623E606A32F
 	for <kernel-tls-handshake@lists.linux.dev>; Sat,  5 Dec 2026 18:27:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MUFcX0st
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1B6B1F00A07
-	for <kernel-tls-handshake@lists.linux.dev>; Sat,  5 Dec 2026 18:27:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDVKvxcg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6323A1F0092B
+	for <kernel-tls-handshake@lists.linux.dev>; Sat,  5 Dec 2026 18:27:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796495266;
-	bh=gD0jiG25u8rgJkxrXUhm57ujDTHXnKAn+n9w0SleQu4=;
+	bh=EyKm/RKJDKX0Ps/mdmunCxUlto485Te8ZbLvX9anpyg=;
 	h=From:To:Subject:Date:In-Reply-To:References;
-	b=MUFcX0sty2ntqlUOIlYCGgi2Cui5F6+cwe1GJpNJ3edMF4D1WoNphEhGvDebQfJPa
-	 9StNJsduCWN1XPVuqyECsIEs2amVtp7WlDJGlGnHW1uEfI3zGnipp8yRgtPmFf4YxF
-	 1qdW7xoOWipBoqKaszXin+l3ezmF2v7daghaG4s+xh0rmPTFnVN7S/g5R2bEG6YX0K
-	 Zh3MXL+ypRFzn9qoBcRWG49gA1bPun+XjMTdv5XnvI15NQyac8Q/jGnf1/1MG4G94P
-	 sOrfwXs/zn82Q2yWTCvRLSNWEsQLKMDeWb5+UszOCQIy8DOfyo6HAxxsTR61wKUu+K
-	 +wJTMZUdyzS7Q==
+	b=FDVKvxcg6wkoTV9TsiKGwXXdE3UGNmGguLvmlqGNqVLiZqSsgUVz3JHdSkyHGu9M5
+	 b0JldQkS64fnfTA6Qwdnz8yguPbV5QdxcKP3UOjBhnSPTGBo5LeOQ6XdyuZG8EbhUm
+	 ZsGfWtmq6FUYGXYBLdfz/Tml2NOoPN57qgH0Q//HFjEpcLSqrGFky0Oliycj/CbCZF
+	 +A3rfXgLWxkykhyZE59t/BzgKvMN8tNXJMWSqgotgfTQ66nEoKLy9PId9IQj9XWF5D
+	 zVwjBbHUyKV3tPy5JxY/ToMAcJxo/Zl7Eu/6IOZdIoEcR1it8XO1IEm36fMEleKAzo
+	 OoXxH70hmjVWw==
 From: Chuck Lever <cel@kernel.org>
 To: <kernel-tls-handshake@lists.linux.dev>
-Subject: [PATCH 2/8] tlshd: Escape client PSK identities before logging them
-Date: Sat,  5 Dec 2026 13:27:37 -0500
-Message-ID: <20261205182743.79220-3-cel@kernel.org>
+Subject: [PATCH 3/8] tlshd: Escape the client certificate description before logging it
+Date: Sat,  5 Dec 2026 13:27:38 -0500
+Message-ID: <20261205182743.79220-4-cel@kernel.org>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261205182743.79220-1-cel@kernel.org>
 References: <20261205182743.79220-1-cel@kernel.org>
@@ -58,53 +58,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The PSK identity in a ClientHello is chosen by the remote client and
-arrives before any authentication. When no key matches it, both
-server PSK callbacks pass the identity unmodified to syslog at
-LOG_ERR in the LOG_AUTH facility. A client can embed newlines or
-terminal escape sequences in the identity to add what look like
-separate records to the authentication log, or to disturb a terminal
-that displays the log.
+When the debug loglevel is nonzero, tlshd_tls13_server_x509_handshake()
+logs the one-line description of each certificate the client presented,
+including certificates that failed verification. The subject and
+issuer names in that description are chosen by whoever created the
+certificate, and any network client can present a self-signed one. A
+newline or terminal escape sequence in a name reaches the LOG_AUTH
+facility unmodified, where it can look like a separate authentication
+record.
 
-Pass the identity through g_strescape() before logging it.
+Pass the description through g_strescape() before logging it. As a
+side effect, non-ASCII characters in a name appear as octal escapes,
+and the backslashes of RFC 4514 escaping appear doubled.
 
-Fixes: 4632eb9bba64 ("tlshd: improve error logging for tlshd_server_psk_cb()")
-Fixes: 43a15fed2f33 ("tlshd: add support for quic handshake")
+Fixes: 2f68c313c9a9 ("tlshd: Show ingress certificate on successful handshake")
 Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
- src/tlshd/server.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ src/tlshd/server.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/src/tlshd/server.c b/src/tlshd/server.c
-index 206fb9a45401..34965b0b036b 100644
+index 34965b0b036b..19266054999c 100644
 --- a/src/tlshd/server.c
 +++ b/src/tlshd/server.c
-@@ -543,8 +543,11 @@ static int tlshd_server_psk_cb(gnutls_session_t session,
- 
- 	ret = tlshd_server_psk_search(TLS_DEFAULT_PSK_TYPE, username);
- 	if (ret < 0) {
-+		gchar *identity = g_strescape(username, NULL);
+@@ -480,7 +480,12 @@ static void tlshd_tls13_server_x509_handshake(struct tlshd_handshake_parms *parm
+ 					       GNUTLS_X509_FMT_DER);
+ 			if (gnutls_x509_crt_print(cert, GNUTLS_CRT_PRINT_ONELINE,
+ 						  &cinfo) == 0) {
+-				tlshd_log_debug("Peer certificate: %s", cinfo.data);
++				gchar *desc;
 +
- 		tlshd_log_error("failed to search '%s' key '%s'",
--				TLS_DEFAULT_PSK_TYPE, username);
-+				TLS_DEFAULT_PSK_TYPE, identity);
-+		g_free(identity);
- 		return -1;
- 	}
- 
-@@ -731,7 +734,11 @@ static int tlshd_quic_server_psk_cb(gnutls_session_t session, const char *userna
- 
- 	ret = tlshd_server_psk_search(TLS_DEFAULT_PSK_TYPE, username);
- 	if (ret < 0) {
--		tlshd_log_error("key search error %d %s", errno, username);
-+		int err = errno;
-+		gchar *identity = g_strescape(username, NULL);
-+
-+		tlshd_log_error("key search error %d %s", err, identity);
-+		g_free(identity);
- 		return -1;
- 	}
- 
++				desc = g_strescape((const gchar *)cinfo.data,
++						   NULL);
++				tlshd_log_debug("Peer certificate: %s", desc);
++				g_free(desc);
+ 				gnutls_free(cinfo.data);
+ 			}
+ 			gnutls_x509_crt_deinit(cert);
 -- 
 2.56.0
 

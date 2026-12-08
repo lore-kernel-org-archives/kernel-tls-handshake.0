@@ -1,105 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663226;
-	b=3EVSM8taTW34dZgywUSLVxWrQc0dHFQIpsH/rUpNSXCMBYnvCLxjkYjK4WP37nAQlUva
-	 xhDrYGjvQOFfYLqpK1L0vFvIstDg9xgNeu3f7c2144z1I6ezMu6A+A5XtnXvnaa05I6Ko
-	 FGQ7MFDghVdy9zTlC+F33fXwfH9ekvGZ+HU/EoHFbwRaVk9qb+7b3lOKUHv5OWDuhX8Dc
-	 +TLfwcZqm5T3M4Wt2FBMmqpTOziByNSvCmi83O76M9oUVyetupSN+6gT5ZeSeMenvkg2P
-	 KIiv5nJV49rgz4NAXG9Y/5+HGIFFicVmnZz2bTuucXjHPjJdaVpMnpQ7JUaat6ZaCMA==
+	t=1796737753;
+	b=w1sWayRiROGpKX1izbdo2haq8RKz3h0+BeyZsaaJPX+YYVgC22Utu4zrjHinYKW/U628
+	 T1/GrhVc9SUsk73V160rapmQNXViuTztcP4EglAxcNJLiTVnuXXXBCpQNdA6uYd5vMxgY
+	 116zqZO0Iyx2cXjgY30/rIpgMRfzEa0RgdUhtvjoCl2nmrvAHKO5ZqCkpbFFRZhh9acDe
+	 x1A8CZ5dw2uc0MnJ4sloIBgFPwx3uF/k8bQYAK195e3CNv/b2wN8faGBtHYcSpU3LqE5S
+	 WTfSyj1c+OSiw8mhFtnH+mZ5XF18VqnmtrUbTQi+m6ulmRipe6Cmhr0IUIQ40vTmDqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663226;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
-	b=VfpYGRU1aXIBX96PZN50z1gEF1vNnJBA7lvBYUayMHS0kqA4MvvW5R3PPDAnCQqcZ0kN
-	 sR0QvVxZ8HJNv2714OkM1ZJwfZM8KjX+PVzsksFEUNMNUwCSuMmjrKyMA1DUOOXRoakZ8
-	 sLRRH0khaX1YefLTK//6uLnBCFtz4mpbLZw4rJweXmvKzgqK80TI6pXFDonmqUEbmWy1D
-	 SNfg2xD/jD6hleuJYl0mxdhY8x1bURQBsutsfi0/XfBOuyh8XFoUG5JP5Rv7EgpauE576
-	 7jxenbmSC5ORDCMhR5GZl2zirAYo7CjiyEj6O1wYbtRT6Mq+j1pSe+OqxiCBsu5xF9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796737753;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-MIME-Autoconverted:
+	 Content-Type;
+	bh=CRKTlarbU9qLZo2fvSMT4my/NJeGWAMTfvhfHRWkFb0=;
+	b=sH4DqjdwZlfsbi0hYI6KiNo1v2JyBvd0ob5bG1iRr/F9GRWNlnzNxTC7C6F1bnLwNsFM
+	 Yy3KSMS3Gk049b8+1myZJruOBosbBRomfT589o+kp3m3dXbN2mVmVLurzQ1LAlb06zPTA
+	 o4L6v7chevRrcEsjwnCMuugQ2dCJwwjRsTVTS1Slh+m99rCVT8bcqVJCUtSmnTEhHLOM/
+	 Hrxzwz5QjHTkjEps7sS4707K9y0cbS+wiD2qYLt+5/+TkF+PiiKNOpL3T+tpm5zvKaX8h
+	 ZYxJQ7KEve247Zi1M4oepPUj0FCSgO79+M30Jp6JsAWrD4KcEuMxiPJekZh6A+cT/5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=MSpf+vYo;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=hardrain980.com;
+	spf=pass smtp.mailfrom=hardrain980.com;
+	dkim=pass header.d=hardrain980.com header.i=@hardrain980.com header.a=rsa-sha256 header.s=purelymail1 header.b=cfHifnM7;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=ISGxBV9L;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52FC4606A321
-	for <kernel-tls-handshake@lists.linux.dev>; Mon,  7 Dec 2026 17:07:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52FC4606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A8CA606A33B
+	for <kernel-tls-handshake@lists.linux.dev>; Tue,  8 Dec 2026 13:49:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A8CA606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hardrain980.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hardrain980.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=MSpf+vYo
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3869f03af6aso48938eec.1
-        for <kernel-tls-handshake@lists.linux.dev>; Mon, 07 Dec 2026 09:07:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796663224; x=1797268024; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
-        b=MSpf+vYoWFpjWajj+tYCQht/k+WGyCeAZEPuWzv3Mk7o2hJiLwz12f0EDdTT/xRzeL
-         KLBaKmyD5Ypt8/joA7/bQciUoCu06jdLx/2U0zbDCzq702/w5efkae8ALyETDJwhOxzm
-         ZMHSjOVFvvZAn8vy8Y24W0DldphaOeWJ17Sz/fiRJ6A3RNoB/AO/D6/DFqhms+i3agsz
-         sMbxTVQTc9iTQ4rrcnzpOnJ1pj+VZHkIB8vEc1/IROocaG9IlUk8qK6b5IUlESy9KTRI
-         3WXoQVhMxEpGO3omANpfT+1rzouMte31YzHP3iWA6H+ZTuStn3xlsMHK8TXqE5F4iRMR
-         7wSg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796663224; x=1797268024;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8dR7yYMqmYwX7bvbqisbMyxkBweTcRea/1PnBXHTnec=;
-        b=O/OeMXM9X2jNw7v3acAOwT8yGvPvjKCR3aSbZNG/d0yzZ+PIMDYJG690ZCTPOPMaQB
-         fbz5KzRe809/ZOOWAOMvswYqeLbJlj3Zkfr+r5Di8cBkeB/SwT/8OYOXo63pE64/cf/f
-         xAikCV71JLE985WqrW3zZvCso5IyTEX/vG3G8yf6KhpJ6x9MbCs0ehuwGww8t/F7DjAA
-         DrIz8ApX5Yg5DjWJSmnAHuN3jScn9gVgoxa2AXkJIKVdvC5wLqW0I/2KvQKbcE205gkf
-         mLurQ1npG3ugudmNOIR/sXXPsK5prNK5VmYlFLaCf/A9FseAeJhUslEFOROGtiVGdxZa
-         MoRA==
-X-Forwarded-Encrypted: i=1; AL+hErHffEBEslhC//uW44/PNZRUEw4d+AHIYIbY8p8VKyAq2/kWzR0Jd6Hn8ML/stEUtNdLWxdMB9vWuVEYQcUFeBky1bf6xw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFXyUMpgcy+KkJTkMIy4Hor8C5fSQqNtYslycrOHVDVT10h0dZ4
-	ruNoU2+rquVD29ZSjlcjgxQE787yKYKPuwu1rOw2yw1AXrZCqvZrp92oDZ2+8mvdqjE=
-X-Gm-Gg: AZFdTZePK74cnQwrm9TowD8VvdUxFiUHRpxsIR3TPq10PeXOUhWoN6CLaRvP229wARR
-	eRUH2vUyAUFFepVa/AS578Mf6rIN6lCGm5P1Gto650CgA8SSqV6ZWTpub8M0BAchvMO3b6TGF4R
-	7aLWfkS92AcXG1DYFM0CoEg7pRK2/VjaTzrcl8QXev6+VulGDESA/4w7iUvqyghOyrUzFPBV9JK
-	vMtu7/0o2IVGcxahsmqjb+qPo13bqZLRgXyqrGeXM9qfoD1qvfW7M7lp+YU44PDDTmwhGp5hD9B
-	SAYmSiZtOBnVCoi6HpX7sMiW04F3rfVa7fPxsupw7GkPmbGvKNnPvGrSIZCmXtSOhfvZBnD6I6a
-	BXP5gxbZLyro4YPiVtHH7xMzlqZ1IT5g1uKml1dHtV2ktzfoDViZb2PbebMItHDV0p7BNACUVO6
-	hI+DHEGYk+Snl66axLlX3qPCJsjA3eQW5XrYEfNClnbNg69wr22Uf31RObfWOoiZs/aUndg/EZJ
-	e7jVViZRhoiKWGZ8si8KaEprmSdFoq4T5YEwDB4B+IVNULB+9XQilbaoP+94w5mX6fevk8uXhx3
-	yhmgqh3JuoGoSoihse+bqfjBRYBtZxKJKq3WMcgUWYE9e5RMjH2bfnNwZL4cnYjBnX0Q6anzmEd
-	HxmuXHhWBVjUuib9DWnl6xFtEL81b7a5LTTGVw8YatsuPuEvK
-X-Received: by 2002:a05:693c:220a:10b0:386:bd8:7abb with SMTP id 5a478bee46e88-389abf1c684mr71733eec.11.1796663224201;
-        Mon, 07 Dec 2026 09:07:04 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm43660754eec.12.2026.12.07.09.07.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:07:03 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>, 
- Lars Ellenberg <lars.ellenberg@linbit.com>, Chuck Lever <cel@kernel.org>, 
- kernel-tls-handshake@lists.linux.dev, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
- Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
- Dave Jiang <dave.jiang@intel.com>, 
- Alison Schofield <alison.schofield@intel.com>, nvdimm@lists.linux.dev, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
- Donald Hunter <donald.hunter@gmail.com>
-In-Reply-To: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
-References: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
-Subject: Re: [PATCH v5 00/21] drbd: DRBD 9 rework
-Message-Id: <179666322281.13885.3137418719651229732.b4-ty@b4>
-Date: Mon, 07 Dec 2026 10:07:02 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=hardrain980.com header.i=@hardrain980.com header.a=rsa-sha256 header.s=purelymail1 header.b=cfHifnM7;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=ISGxBV9L
+DKIM-Signature: a=rsa-sha256; b=cfHifnM7kTpykYqPi2/GzRRiyyd5v/GGq0LZRtSYSg0evWPwEowGoVKfGQstNTmIQp8sBiALYe9JHzfqeZL2iwhVKowrr2ejscMwEgpbgeeid6leEbq58Ew8XcuUmOplP0rGUh1lltyb6omzvZ7lpB4AMb/ktLUGXSKM/aNC8AW+W8oQms3hGccjWutS0vJUrYihNVQ4NeXHfL8UAEBOyqr9kRw7vWgFJF+MyH/bQP14cpOEN+YbGZWhHb3SDzg4oS3prQnvbXQmU5d6lnlKHWq+iQVAfJA5y+rtgANGpDpSDyr1bgxUm+8IURsme68izJsIlmWh7Gr8BHxnLwfcUQ==; s=purelymail1; d=hardrain980.com; v=1; bh=CRKTlarbU9qLZo2fvSMT4my/NJeGWAMTfvhfHRWkFb0=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=ISGxBV9LictW8NDfZ6TwWgH+OUiH2czSL5kW2Q945kuzRAL9FjsCIy5Qg2/+lyFt1iHEHsgpPaNuh7rWKAEmvkJscvtdR44kXl459l6dmzCZwZLZZT+x6wc/xWJxxF1g8U9IyndDRtUo04v2F+CD2fkn2gU5/JmLS2fO+9FK2oRtLN6IYSfWYrt5tvM5DnLghNsNrSTg+8D9khyyELPyYfdwGrDYF/yGd34OO3VPHAzuLtzARoB9rw5ZLcTqfabHDcN1C+DoIdnarJWhFHsYVyVkCcsw6mv7YzO1GghU/DmAeo+IlckRK61mAZZ2ojAUVxLdxOOgSjC/tNPcVW+5/g==; s=purelymail1; d=purelymail.com; v=1; bh=CRKTlarbU9qLZo2fvSMT4my/NJeGWAMTfvhfHRWkFb0=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 1876888:70668:null:purelymail
+X-Pm-Original-To: kernel-tls-handshake@lists.linux.dev
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1338883906;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Tue, 08 Dec 2026 13:49:07 +0000 (UTC)
+From: Leo <i@hardrain980.com>
+To: kernel-tls-handshake@lists.linux.dev
+Cc: Leo <i@hardrain980.com>
+Subject: [PATCH] bugfix: src/tlshd/ktls.c miscategorized GNUTLS_CIPHER_CHACHA20_POLY1305 as sha384 which should be sha256, besides it lack of AES_128_CCM_8 cipher support
+Date: Tue,  8 Dec 2026 21:48:57 +0800
+Message-ID: <20261208134857.102401-1-i@hardrain980.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: kernel-tls-handshake@lists.linux.dev
 List-Id: <kernel-tls-handshake.lists.linux.dev>
 List-Post: <mailto:kernel-tls-handshake@lists.linux.dev>
@@ -109,73 +60,67 @@ List-Unsubscribe: <mailto:kernel-tls-handshake+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kernel-tls-handshake+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=UTF-8
 
+with this bug made disabling AES-128 (per NSA suggested, dec 2026) impossib=
+le with such GNUTLS config override:
 
-On Mon, 07 Dec 2026 00:39:20 +0100, Christoph Böhmwalder wrote:
-> As discussed in [0], this is the DRBD 9 rework series, for
-> for-7.x/drbd and linux-next, and later the block tree.
-> 
-> The in-tree driver is DRBD 8.4. Development has continued out of tree
-> as DRBD 9 [1] for more than ten years, and the two have diverged a long
-> way. This series brings the in-tree driver up to DRBD 9: multi-peer
-> replication, a transport abstraction with a TCP transport, the new
-> state machine and meta-data format, and an optional DRBD 8.4
-> compatibility layer. The patches are grouped by topic. Some of them are
-> large, because they replace most of a file.
-> 
-> [...]
+```
+[overrides]
+default-priority-string =3D NORMAL:-VERS-ALL:+VERS-TLS1.3:-GROUP-ALL:+GROUP=
+-X25519-MLKEM768:+GROUP-SECP256R1-MLKEM768:+GROUP-SECP384R1-MLKEM1024:-CIPH=
+ER-ALL:+AES-256-GCM:+CHACHA20-POLY1305:
+```
 
-Applied, thanks!
+which results in errors like:
 
-[01/21] drbd: mark as BROKEN during DRBD 9 rework
-        commit: 5b6194036b4e9459eeecfe21137ff251ce3c7bbf
-[02/21] drbd: extend wire protocol definitions for DRBD 9
-        commit: 4b86158126635d9e3725329ddc46d57ccd0c9c77
-[03/21] drbd: introduce DRBD 9 on-disk metadata format
-        commit: 8f0ae37b13b07f5767236dd2182bcc98396bc1db
-[04/21] drbd: add transport layer abstraction
-        commit: 0139097a98379a060163d3a27ff3f850cc7b41ac
-[05/21] drbd: add TCP transport implementation
-        commit: bac1fe2627f9ecd33556ff0622594029361fe7f6
-[06/21] net/handshake: allow the DRBD TCP transport to enable NET_HANDSHAKE
-        commit: 34a8aa47247a2283bc3b7a4ae5ece0b9c7fd3ffc
-[07/21] drbd: add DAX/PMEM support for metadata access
-        commit: e83a94a7252c96ef7e8145462b09b9fe41eb1274
-[08/21] drbd: add optional compatibility layer for DRBD 8.4
-        commit: 882fe6a23262085a4e65a41762c68684f14d6ef8
-[09/21] drbd: add application/resync IO synchronization documentation
-        commit: ff40bfa1ebc98661b115b5dd72f22be8c3f66818
-[10/21] drbd: rework sender for DRBD 9 multi-peer
-        commit: 7ed52b81a2205c5649ef528ed3cb03b42d351182
-[11/21] drbd: replace per-device state model with multi-peer data structures
-        commit: 3bd4578c151f4d8d2cb03192b5923f5c8d6bc565
-[12/21] drbd: rewrite state machine for DRBD 9 multi-peer clusters
-        commit: da45a90e19e1569dee9d7ae43b559d0695922bb2
-[13/21] drbd: rework activity log and bitmap for multi-peer replication
-        commit: c84a736fd1c02c80e83d54e1072162898681d43d
-[14/21] drbd: rework request processing for DRBD 9 multi-peer IO
-        commit: 222d51c74a1df0e3c767705dca0846b5dda07a10
-[15/21] drbd: rework module core for DRBD 9 transport and multi-peer
-        commit: 3bc02ff5d2cc7f8d0bc0c6690a6b28a18372fbf1
-[16/21] drbd: rework receiver for DRBD 9 transport and multi-peer protocol
-        commit: 7fa9349f172b510a16cbb472ab1b85750eef94f4
-[17/21] drbd: rework the netlink core for DRBD 9
-        commit: 5861e91284b4e28cba572707ceb132fca7cf18be
-[18/21] drbd: serve the "drbd" genl family at version 1 for existing userspace
-        commit: 5f17ae095c63a3dcb3e5572ea9f7e9f6c3c2e24e
-[19/21] drbd: add the "drbd2" genl family
-        commit: db6f079164c8ac5179267ef5e864a5be14fb8eb1
-[20/21] drbd: update monitoring interfaces for multi-peer topology
-        commit: f39093771cec27f9e0bfd9e258a7ac86f586c4ed
-[21/21] drbd: remove BROKEN for DRBD
-        commit: 0f9f9b83b2f99c9db645485f40ea0a56301a379a
+```
+leo@b.oxlab.org:~
+$ journalctl -b -t tlshd | cat
+Dec 04 17:28:55 b.oxlab.org tlshd[278]: Built from ktls-utils 1.5.0 on Sep =
+24 2026 16:19:13
+Dec 04 17:28:55 b.oxlab.org tlshd[278]: Failed to find keyring '.nvme'
+Dec 04 17:28:55 b.oxlab.org tlshd[278]: x.509 priority string: -COMP-ALL:-V=
+ERS-ALL:+VERS-TLS1.3:%NO_TICKETS:+GROUP-X25519-MLKEM768:+GROUP-SECP256R1-ML=
+KEM768:+GROUP-SECP384R1-MLKEM1024:-CIPHER-ALL:+AES-256-GCM:+CHACHA20-POLY13=
+05
+Dec 04 17:28:55 b.oxlab.org tlshd[278]: PSK priority string: -COMP-ALL:-VER=
+S-ALL:+VERS-TLS1.3:%NO_TICKETS:+GROUP-X25519-MLKEM768:+GROUP-SECP256R1-MLKE=
+M768:+GROUP-SECP384R1-MLKEM1024:-CIPHER-ALL:+AES-256-GCM:+CHACHA20-POLY1305=
+:+PSK:+DHE-PSK:+ECDHE-PSK
+Dec 04 17:28:55 b.oxlab.org tlshd[278]: PSK SHA256 priority string: -COMP-A=
+LL:-VERS-ALL:+VERS-TLS1.3:%NO_TICKETS:+GROUP-X25519-MLKEM768:+GROUP-SECP256=
+R1-MLKEM768:+GROUP-SECP384R1-MLKEM1024:-CIPHER-ALL:+DHE-PSK:+ECDHE-PSK
+Dec 04 17:28:55 b.oxlab.org tlshd[278]: gnutls: No or insufficient prioriti=
+es were set. (-326)
+Dec 04 17:28:55 b.oxlab.org tlshd[278]: Shutting down.
+```
 
-Best regards,
--- 
-Jens Axboe
+Signed-off-by: Leo <i@hardrain980.com>
+---
+ src/tlshd/ktls.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-
+diff --git a/src/tlshd/ktls.c b/src/tlshd/ktls.c
+index 92a5aa4..da0325e 100644
+--- a/src/tlshd/ktls.c
++++ b/src/tlshd/ktls.c
+@@ -571,8 +571,10 @@ static int tlshd_gnutls_priority_init_list(const unsig=
+ned int *ciphers,
+ =09=09=09skip_sha384 =3D true;
+ =09=09if (ciphers[i] =3D=3D GNUTLS_CIPHER_AES_128_CCM)
+ =09=09=09skip_sha384 =3D true;
++=09=09if (ciphers[i] =3D=3D GNUTLS_CIPHER_AES_128_CCM_8)
++=09=09=09skip_sha384 =3D true;
+ =09=09if (ciphers[i] =3D=3D GNUTLS_CIPHER_CHACHA20_POLY1305)
+-=09=09=09skip_sha256 =3D true;
++=09=09=09skip_sha384 =3D true;
+ =09=09if (!skip_sha256) {
+ =09=09=09pstring_sha256 =3D tlshd_cipher_string_emit(pstring_sha256, ciphe=
+rs[i]);
+ =09=09=09if (!pstring_sha256) {
+--=20
+2.56.1
 

@@ -1,56 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796737753;
-	b=w1sWayRiROGpKX1izbdo2haq8RKz3h0+BeyZsaaJPX+YYVgC22Utu4zrjHinYKW/U628
-	 T1/GrhVc9SUsk73V160rapmQNXViuTztcP4EglAxcNJLiTVnuXXXBCpQNdA6uYd5vMxgY
-	 116zqZO0Iyx2cXjgY30/rIpgMRfzEa0RgdUhtvjoCl2nmrvAHKO5ZqCkpbFFRZhh9acDe
-	 x1A8CZ5dw2uc0MnJ4sloIBgFPwx3uF/k8bQYAK195e3CNv/b2wN8faGBtHYcSpU3LqE5S
-	 WTfSyj1c+OSiw8mhFtnH+mZ5XF18VqnmtrUbTQi+m6ulmRipe6Cmhr0IUIQ40vTmDqw==
+	t=1796738534;
+	b=oR/LGfg17PNSSjHadkUvSU99nSCWnwp9uzSaUFRzgbSAEsZ/8wRK91YiPGZA9WA1DyCW
+	 LkvVusIzEW3G4RPUtVDpfvzrVr9zf+KlBk6RAJ6jKY9YWLZFMzFyUAJIQM1j9dIz6/4Lr
+	 NdD1i9PbZMUY28YgNAlE/s/h24a7JcUoCHqGVj0A6Iw1cfCbZ/jhyGR/UV6u8d5BONMog
+	 a9rMrKslZpeCY7CzYHXU2tfeSMn1+3FlelIo3cllB0zHf2+I7SdsSSldoWre0iAw38EE0
+	 GQ46HF/ZwtnsE7WWe8bqPwbf46b8M3OloobYL98Ov9vgGjER0SiJDv/MGBrNJypSBzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737753;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-MIME-Autoconverted:
-	 Content-Type;
-	bh=CRKTlarbU9qLZo2fvSMT4my/NJeGWAMTfvhfHRWkFb0=;
-	b=sH4DqjdwZlfsbi0hYI6KiNo1v2JyBvd0ob5bG1iRr/F9GRWNlnzNxTC7C6F1bnLwNsFM
-	 Yy3KSMS3Gk049b8+1myZJruOBosbBRomfT589o+kp3m3dXbN2mVmVLurzQ1LAlb06zPTA
-	 o4L6v7chevRrcEsjwnCMuugQ2dCJwwjRsTVTS1Slh+m99rCVT8bcqVJCUtSmnTEhHLOM/
-	 Hrxzwz5QjHTkjEps7sS4707K9y0cbS+wiD2qYLt+5/+TkF+PiiKNOpL3T+tpm5zvKaX8h
-	 ZYxJQ7KEve247Zi1M4oepPUj0FCSgO79+M30Jp6JsAWrD4KcEuMxiPJekZh6A+cT/5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738534;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=Bph1VHvxDF8idvEetBwx6pI6HYkhISQqgggzzNCdPbo=;
+	b=Wdp4tURMW7yiD4HbBUqqhuZ8SW95DCgkFYLfCMwcih+vvzPqZ1M+H4Kqgj6pnPHHovb4
+	 FTMUzd5jkpjoNN8D+HritXCi4zYO/MdNP1FOhHoCknKrfmGumI2uDo+uVUURtWku/Cdua
+	 uGtLNhdmVKJSQWZqeA3TaZW7npOePfOtkLX7GQbf5CUfJKs9qvaPGHjNrbAWh/bN2qTS1
+	 evcx+5fmiftyHy80xX9JyD9BdOsfoq1NB73CEckDINA4t2gDYTRZvtHdpRkEfpe89HUm7
+	 N64mAewCocvbIpSoSBRGPDi3wZv1VRWn4xeNKK3Xv5AdlFARXusJ4Nymw1oS8t53ajQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hardrain980.com;
-	spf=pass smtp.mailfrom=hardrain980.com;
-	dkim=pass header.d=hardrain980.com header.i=@hardrain980.com header.a=rsa-sha256 header.s=purelymail1 header.b=cfHifnM7;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=ISGxBV9L;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linbit.com;
+	spf=pass smtp.mailfrom=linbit.com;
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=RSBQSHZ2;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A8CA606A33B
-	for <kernel-tls-handshake@lists.linux.dev>; Tue,  8 Dec 2026 13:49:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A8CA606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hardrain980.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hardrain980.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 089EE606A681
+	for <kernel-tls-handshake@lists.linux.dev>; Tue,  8 Dec 2026 14:02:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 089EE606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hardrain980.com header.i=@hardrain980.com header.a=rsa-sha256 header.s=purelymail1 header.b=cfHifnM7;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=ISGxBV9L
-DKIM-Signature: a=rsa-sha256; b=cfHifnM7kTpykYqPi2/GzRRiyyd5v/GGq0LZRtSYSg0evWPwEowGoVKfGQstNTmIQp8sBiALYe9JHzfqeZL2iwhVKowrr2ejscMwEgpbgeeid6leEbq58Ew8XcuUmOplP0rGUh1lltyb6omzvZ7lpB4AMb/ktLUGXSKM/aNC8AW+W8oQms3hGccjWutS0vJUrYihNVQ4NeXHfL8UAEBOyqr9kRw7vWgFJF+MyH/bQP14cpOEN+YbGZWhHb3SDzg4oS3prQnvbXQmU5d6lnlKHWq+iQVAfJA5y+rtgANGpDpSDyr1bgxUm+8IURsme68izJsIlmWh7Gr8BHxnLwfcUQ==; s=purelymail1; d=hardrain980.com; v=1; bh=CRKTlarbU9qLZo2fvSMT4my/NJeGWAMTfvhfHRWkFb0=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=ISGxBV9LictW8NDfZ6TwWgH+OUiH2czSL5kW2Q945kuzRAL9FjsCIy5Qg2/+lyFt1iHEHsgpPaNuh7rWKAEmvkJscvtdR44kXl459l6dmzCZwZLZZT+x6wc/xWJxxF1g8U9IyndDRtUo04v2F+CD2fkn2gU5/JmLS2fO+9FK2oRtLN6IYSfWYrt5tvM5DnLghNsNrSTg+8D9khyyELPyYfdwGrDYF/yGd34OO3VPHAzuLtzARoB9rw5ZLcTqfabHDcN1C+DoIdnarJWhFHsYVyVkCcsw6mv7YzO1GghU/DmAeo+IlckRK61mAZZ2ojAUVxLdxOOgSjC/tNPcVW+5/g==; s=purelymail1; d=purelymail.com; v=1; bh=CRKTlarbU9qLZo2fvSMT4my/NJeGWAMTfvhfHRWkFb0=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1876888:70668:null:purelymail
-X-Pm-Original-To: kernel-tls-handshake@lists.linux.dev
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1338883906;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Tue, 08 Dec 2026 13:49:07 +0000 (UTC)
-From: Leo <i@hardrain980.com>
-To: kernel-tls-handshake@lists.linux.dev
-Cc: Leo <i@hardrain980.com>
-Subject: [PATCH] bugfix: src/tlshd/ktls.c miscategorized GNUTLS_CIPHER_CHACHA20_POLY1305 as sha384 which should be sha256, besides it lack of AES_128_CCM_8 cipher support
-Date: Tue,  8 Dec 2026 21:48:57 +0800
-Message-ID: <20261208134857.102401-1-i@hardrain980.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=RSBQSHZ2
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c54f99933e8so439197466b.0
+        for <kernel-tls-handshake@lists.linux.dev>; Tue, 08 Dec 2026 06:02:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linbit.com; s=google; t=1796738532; x=1797343332; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:mail-followup-to:message-id
+         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Bph1VHvxDF8idvEetBwx6pI6HYkhISQqgggzzNCdPbo=;
+        b=RSBQSHZ2i+C3fSF2sUdBYowTUsq0AGi1j1oiZv6+jY5w/5V2nBlPWS04QfQkAKztGA
+         R9Gxy2czkzJ8C3ayHUB65Nl46YLCalaGSMtqI9jBCoF5mfn9oCESbdrSSTJSQ8mj/fe0
+         Q+otG2F/CvARexJBd++V4icR/j+wUQ+19oe8viFpmbvC7Z5zPY3dT092f5Ap+J9eDV0U
+         0Akw3jJWAkMLgg80WC5qrcKpQKQhqhL2V9uex0uUUKGk1ejcQczNoHL2w+Hnr8N0rh56
+         KDG+kYAjKub/eUe1WueySkQFW9JDqIdRWIseYHZneVjB5XPtC1s4MCMGjmakrnOJ166j
+         cOdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796738532; x=1797343332;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:mail-followup-to:message-id
+         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Bph1VHvxDF8idvEetBwx6pI6HYkhISQqgggzzNCdPbo=;
+        b=z5c+/q/AMazEaeZKZBnzLcgHR4OcVFAX2Es6csfJDNCnqZSoFDdkVdwmmugCRsilf2
+         Tu18wFeGxC74Xv31djYhABXQRo7yc7SOs6Ch9y9UhWKqjIckI7jCUPEHLsG/LB1mFeZP
+         vQa3SBVLGWvrj0ARKMIIs0wcqq6Yx8OzHMbxCedfEtq3zgkM1U+jIBGNG8wZvep3fnNo
+         NCw20eF+ZXd17PbUkzsZg1DGu/2eNZXoHoUQB4lDIDgLOJez7oY4Tv+4AXqOXaevxlhV
+         SktMporpu4bJvpBz6Pj0lJzDrD5egSjAQ/ycHAYhH3a8iaEmaHZF45IerDU+tyELEt8k
+         Riuw==
+X-Forwarded-Encrypted: i=1; AL+hErEizxwzkqbs2su0Q8AICaleOvilQKjD48pbxzr+5I3XBpzQfTSaefhR/ixX1RIMT+XAbt9ET5wVr3ddU5fYtkQp/ne1xg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9CfejySpA/0BSmmmv92PIoszyeq/5wFOsbrlky6HZX25rrHReI
+	LXdr7v5dJpz2K/lay7rKicDpN0irN5DulVO6uWeHFhN91Ztojrw/8SzhbmbhXfOI1B8=
+X-Gm-Gg: AZFdTZcgAOy3W7KDUUVAqcUCTxztA0dH2tA+pmQeKqJlN54goK1EDytQvUJm0pgr5mL
+	AVe5sJfhlv/bgTBPtVb17+T0WyBgyx8bdTadkCV4T4gsJ2OLQxUkovNsm21W/VxvoLXS9S2HHHX
+	sITPBBidY8gU/7P6nAWsdkcbZkPZP/pgMIMxPYMEUwzGw2sASEgIurMzmYo/YlDufDPUx99s7Qj
+	kVG0jPVR43r+nQ93BjOHz5fkNXi+y4qUfUqZsgSFQmUmLGHvzheHbYqrJY+HqKJkzg1oPto4/vK
+	Odm/c9Q8LmzOVWrodTM1pk1exQzYHh2NK2OFqNIiq/OW7TN19yvP9ukaWEZEtj84mkF4SfHS8ks
+	OutsCCeeEKJVuFvUSnbbkh7tidJOEWhcfq6ZszAFnPwgh0AwJCjb9kwOk+jDrD4M8lXPSeK98J3
+	3iOBSZdFti2U6PW5UENKLt/beXol3Vp1EheaX12YjLx1+nldYYr9+ogS6yelJbwwFXMJuvEAChd
+	yc7/UUb9Dvihhb/GGZjP2esIBfxQF6JSCo9tKAvFGMYwN9AorUhtuHuWrpE6g5QySsLIU9Qpgaz
+	kfnBWyKjIwF2ELSL7R84hKQ5934lZ9j+4iG1XvtLt68q9PDev9VN8XkNkndFps/D2+g8M64=
+X-Received: by 2002:a17:907:3e20:b0:c55:8c17:377e with SMTP id a640c23a62f3a-c558c173d8dmr99183466b.6.1796738532157;
+        Tue, 08 Dec 2026 06:02:12 -0800 (PST)
+Received: from localhost (h082218129081.host.wavenet.at. [82.218.129.81])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17340187dsm31304520f8f.27.2026.12.08.06.02.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 06:02:11 -0800 (PST)
+Date: Tue, 8 Dec 2026 15:02:10 +0100
+From: Christoph =?utf-8?Q?B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>, 
+	Lars Ellenberg <lars.ellenberg@linbit.com>, Chuck Lever <cel@kernel.org>, 
+	kernel-tls-handshake@lists.linux.dev, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+	Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>, 
+	nvdimm@lists.linux.dev, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+	Donald Hunter <donald.hunter@gmail.com>
+Subject: Re: [PATCH v5 00/21] drbd: DRBD 9 rework
+Message-ID: <axgM71ja7qe_czQG@linbit.com>
+Mail-Followup-To: Jens Axboe <axboe@kernel.dk>, drbd-dev@lists.linux.dev, 
+	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Philipp Reisner <philipp.reisner@linbit.com>, Lars Ellenberg <lars.ellenberg@linbit.com>, 
+	Chuck Lever <cel@kernel.org>, kernel-tls-handshake@lists.linux.dev, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	netdev@vger.kernel.org, Dan Williams <djbw@kernel.org>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+	Alison Schofield <alison.schofield@intel.com>, nvdimm@lists.linux.dev, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+	Donald Hunter <donald.hunter@gmail.com>
+References: <20261206233942.344522-1-christoph.boehmwalder@linbit.com>
+ <179666322281.13885.3137418719651229732.b4-ty@b4>
 X-Mailing-List: kernel-tls-handshake@lists.linux.dev
 List-Id: <kernel-tls-handshake.lists.linux.dev>
 List-Post: <mailto:kernel-tls-handshake@lists.linux.dev>
@@ -60,67 +119,41 @@ List-Unsubscribe: <mailto:kernel-tls-handshake+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kernel-tls-handshake+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179666322281.13885.3137418719651229732.b4-ty@b4>
 
-with this bug made disabling AES-128 (per NSA suggested, dec 2026) impossib=
-le with such GNUTLS config override:
+On Mon, Dec 07, 2026 at 10:07:02AM -0700, Jens Axboe wrote:
+>
+>On Mon, 07 Dec 2026 00:39:20 +0100, Christoph Böhmwalder wrote:
+>> As discussed in [0], this is the DRBD 9 rework series, for
+>> for-7.x/drbd and linux-next, and later the block tree.
+>>
+>> The in-tree driver is DRBD 8.4. Development has continued out of tree
+>> as DRBD 9 [1] for more than ten years, and the two have diverged a long
+>> way. This series brings the in-tree driver up to DRBD 9: multi-peer
+>> replication, a transport abstraction with a TCP transport, the new
+>> state machine and meta-data format, and an optional DRBD 8.4
+>> compatibility layer. The patches are grouped by topic. Some of them are
+>> large, because they replace most of a file.
+>>
+>> [...]
+>
+>Applied, thanks!
+>
 
-```
-[overrides]
-default-priority-string =3D NORMAL:-VERS-ALL:+VERS-TLS1.3:-GROUP-ALL:+GROUP=
--X25519-MLKEM768:+GROUP-SECP256R1-MLKEM768:+GROUP-SECP384R1-MLKEM1024:-CIPH=
-ER-ALL:+AES-256-GCM:+CHACHA20-POLY1305:
-```
+Thanks Jens!
 
-which results in errors like:
+Just to make sure we're on the same page on how to proceed: can I infer
+from the naming scheme (for-7.5/drbd) that you plan to include this in
+the 7.5 merge window? Originally, I think the plan was to only let these
+patches sit in -next for a while so they could get some exposure, but
+I'm obviously also fine with it landing in 7.5 ;)
 
-```
-leo@b.oxlab.org:~
-$ journalctl -b -t tlshd | cat
-Dec 04 17:28:55 b.oxlab.org tlshd[278]: Built from ktls-utils 1.5.0 on Sep =
-24 2026 16:19:13
-Dec 04 17:28:55 b.oxlab.org tlshd[278]: Failed to find keyring '.nvme'
-Dec 04 17:28:55 b.oxlab.org tlshd[278]: x.509 priority string: -COMP-ALL:-V=
-ERS-ALL:+VERS-TLS1.3:%NO_TICKETS:+GROUP-X25519-MLKEM768:+GROUP-SECP256R1-ML=
-KEM768:+GROUP-SECP384R1-MLKEM1024:-CIPHER-ALL:+AES-256-GCM:+CHACHA20-POLY13=
-05
-Dec 04 17:28:55 b.oxlab.org tlshd[278]: PSK priority string: -COMP-ALL:-VER=
-S-ALL:+VERS-TLS1.3:%NO_TICKETS:+GROUP-X25519-MLKEM768:+GROUP-SECP256R1-MLKE=
-M768:+GROUP-SECP384R1-MLKEM1024:-CIPHER-ALL:+AES-256-GCM:+CHACHA20-POLY1305=
-:+PSK:+DHE-PSK:+ECDHE-PSK
-Dec 04 17:28:55 b.oxlab.org tlshd[278]: PSK SHA256 priority string: -COMP-A=
-LL:-VERS-ALL:+VERS-TLS1.3:%NO_TICKETS:+GROUP-X25519-MLKEM768:+GROUP-SECP256=
-R1-MLKEM768:+GROUP-SECP384R1-MLKEM1024:-CIPHER-ALL:+DHE-PSK:+ECDHE-PSK
-Dec 04 17:28:55 b.oxlab.org tlshd[278]: gnutls: No or insufficient prioriti=
-es were set. (-326)
-Dec 04 17:28:55 b.oxlab.org tlshd[278]: Shutting down.
-```
+Second question that ties into the first point: do you want fixes as 
+follow-up patches with Fixes: tags for the above, or should I continue 
+to send respins (v6+) if any findings show up?
 
-Signed-off-by: Leo <i@hardrain980.com>
----
- src/tlshd/ktls.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/src/tlshd/ktls.c b/src/tlshd/ktls.c
-index 92a5aa4..da0325e 100644
---- a/src/tlshd/ktls.c
-+++ b/src/tlshd/ktls.c
-@@ -571,8 +571,10 @@ static int tlshd_gnutls_priority_init_list(const unsig=
-ned int *ciphers,
- =09=09=09skip_sha384 =3D true;
- =09=09if (ciphers[i] =3D=3D GNUTLS_CIPHER_AES_128_CCM)
- =09=09=09skip_sha384 =3D true;
-+=09=09if (ciphers[i] =3D=3D GNUTLS_CIPHER_AES_128_CCM_8)
-+=09=09=09skip_sha384 =3D true;
- =09=09if (ciphers[i] =3D=3D GNUTLS_CIPHER_CHACHA20_POLY1305)
--=09=09=09skip_sha256 =3D true;
-+=09=09=09skip_sha384 =3D true;
- =09=09if (!skip_sha256) {
- =09=09=09pstring_sha256 =3D tlshd_cipher_string_emit(pstring_sha256, ciphe=
-rs[i]);
- =09=09=09if (!pstring_sha256) {
---=20
-2.56.1
-
+Thanks,
+Christoph

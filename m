@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941799;
-	b=2KAeYyHKj+jLVTO1nfwUYn2JLU5TWoLpqWkFpSlrMjEdMBVnHg6dPSCmb4PFnW6ssaxS
-	 F1p0Vi2MU1OOUB+QzuVZ0FMxBxT/V2aFZMOvTbE9fPqVIUFtUvi610L4FgCiXioZ2qY+H
-	 Gw9y0TBk9QaKT85jjCGtI5rNADqQ8eMTalioZLZtD7i6X5VoVz1U2Aeg5gIPUmTEq0Kr4
-	 NkEBJmlgO4ApxK7VM0NArzdiv4NsNBxUMWPVwt7ggYxjRQQCvHpkIGSov40PWrYXgQedv
-	 8YZswxnmwriTKBjipSEjMx46/aKgefdftsTXgDTSihraBwWI4K4pZ/yCGcv6v07C+jA==
+	t=1796941800;
+	b=XaQD4enNmitKu6Rz1wt4bgnM4YKdo2eigUC8BGHl4P+TTGJJ05PjdktslrEe+lr3Z7KJ
+	 flnineCbqEfLA5fD//BnieFBr4nN89G9ccQRRJVjxJ1/e+mJbJ1Ld2yIGDy1Oc9JkOARK
+	 VUoFttaGttDAsTUnEgwbsIkoKM/5PRddrfgU5NglLsLluHqOi7xw+9xITHDIpdUCj2afd
+	 TQ26W2SS88Lhy3iSZNYmxfnXyJhAZ5RV7dQ/QdfRvedN5BT1soQOPyiHRxI4Rv6sMp5fc
+	 CIIo5upSXhB0DFuy4CHvRmJJhb17WXLLCHbrEnLJ1B9q8bqZrvJo2QtiVz/XyIfteuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941799;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941800;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=kxWRJHZbStatrMIlFwZtxCie9jkR4vyzJj+ztK8jABE=;
-	b=SFQKmZmib5b+GV7oazHUFnKmyvPrWIOviuhDLL9mzmkmYRXk/xrNSviKkN80KGBdtKuV
-	 +9ZJUUL+AbW84BV6rVo9rmmZeHSkviIXmr31fzaI9T3nT/771Ixj99ZxSB+wGE9sLeAZd
-	 vxHtTAb/kWAC7RU9sSrwTVvSlDA/a/hl/fnEMBiwFNdKJloI5KIo2Gjwbuh6yyy2sMoWt
-	 OKH2Qc2/UpS3mxGsy3cK4y+DDViUEw2KOBeoZgOgtY3kSFDc02DsNE0gtiRnNdaAYXwQF
-	 HUbWbNI/aWqOJKSZ4ZJjZPqczNKWvuYg2lidFNVdoHBDIiMIYEaDaJJHHi7DonFXpTQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=6fgi5iqcweifcdifcu2TKTtB+kegemRqUZCFaTasGVs=;
+	b=F6d5AkIyXiCMTuWw1WQvdfAXaT7gRMkNfyUqiOlgE94ZU012ZgoFhMAEepyqdWt3STvW
+	 RDathRuldt1GSmoLMj0OVS8FAngNHQB0lgzl/xGJMQd8W8zGiV2SH61K19W25HUFDvPML
+	 fHzXHN1hdFJM0EdqGKvvz+gxdHbv8gmljr3v0sixUvWKrM9qZZE1spChUfTUbl695i4QJ
+	 siDWV/I1JpmP94w1Q/S9c3VugyS33vCGyKs1PalFgLf0A1AikMG8OE+K1gjnQ3JLIlI23
+	 /4flf2nNdpLXj4A+OJepWr/WRnymxEiocy2U/BnWsu0L1l+HnKTdMnuPsk1yfqQCLGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvoQRxSm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1TnVUPW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D1AA606A31A
-	for <kernel-tls-handshake@lists.linux.dev>; Thu, 10 Dec 2026 22:29:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D6C606A325
+	for <kernel-tls-handshake@lists.linux.dev>; Thu, 10 Dec 2026 22:30:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvoQRxSm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B27661F0092B;
-	Thu, 10 Dec 2026 22:29:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1TnVUPW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 840321F00A04;
+	Thu, 10 Dec 2026 22:29:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796941799;
-	bh=kxWRJHZbStatrMIlFwZtxCie9jkR4vyzJj+ztK8jABE=;
-	h=From:To:Cc:Subject:Date;
-	b=WvoQRxSm6ZZEHHB9CFR28ZdweztjwTnI2OU/8QslR1XSTmL0bxqIZm1ki8Nas9vHH
-	 iM+T8NOXZlLivaXsovftia9HFPyonECbb4ettZyYKPXzilP+nUBrmb7V90leHX5n9/
-	 A0Ojx1RGW3i+5ASq73BsgG88N1+jKuhpBJZxaBP7I6Gkaj5iY6v9iFjVYkJpmxp1fB
-	 IRi6+EJMMaDEnbZmLRyBgfNOVAW+onOwnM2urrAvx7i/vjfdX7H4LQzEj6gwxXemEa
-	 yxEh/cS6XF4bed3/JQ/QNeVKnE0o9s6AkKlgQ6liGiY2Hlki9epI4eXOIWLykPukAq
-	 bEx9zH25mOsJQ==
+	s=k20260515; t=1796941800;
+	bh=6fgi5iqcweifcdifcu2TKTtB+kegemRqUZCFaTasGVs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=S1TnVUPWcJRdrWays6L34iGuApJhba2KDE/lCEVxl6BSe09T4c27LaFYaptfIy+eC
+	 ge9FxAbuMjQ60wACUg2OT8NFv+QoKNl7Jcadr4rap0u903+x0G8FQWTqSmSHmpHQiU
+	 2IQSMZKmQu9+TmGNZJ3Cpp30/BfdDvlsBjKfX5x0wpexK2EjJ6j6r/BmDFxmVR68Xf
+	 kIGT6OyhSzv8evNmO54G80DCmAzCewC4apcCxVXq8bHtx5YRSLhyJJ8YAc3CEqh/BL
+	 2o30AilalWOrMMPsoA9/gZ2AVHJNOkdTDUgyBjeEtyKDqLatOgQErTkJtZp72FBlzL
+	 1W610P9NCiRUw==
 From: Chuck Lever <cel@kernel.org>
 To: Leo <i@hardrain980.com>,
 	Hannes Reinecke <hare@kernel.org>,
 	Alistair Francis <alistair.francis@wdc.com>
 Cc: kernel-tls-handshake@lists.linux.dev
-Subject: [PATCH v4 0/3] tlshd: Fix a startup failure and PSK cipher selection
-Date: Thu, 10 Dec 2026 17:29:54 -0500
-Message-ID: <20261210222957.983775-1-cel@kernel.org>
+Subject: [PATCH v4 1/3] tlshd: Select the PSK cipher list by hash, not key length
+Date: Thu, 10 Dec 2026 17:29:55 -0500
+Message-ID: <20261210222957.983775-2-cel@kernel.org>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261210222957.983775-1-cel@kernel.org>
+References: <20261210222957.983775-1-cel@kernel.org>
 X-Mailing-List: kernel-tls-handshake@lists.linux.dev
 List-Id: <kernel-tls-handshake.lists.linux.dev>
 List-Post: <mailto:kernel-tls-handshake@lists.linux.dev>
@@ -59,58 +61,144 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tlshd exits during startup when the system crypto policy leaves its
-SHA-256 or SHA-384 PSK cipher list empty. Leo hit the failure with a
-policy that disables AES-128. tlshd has CHACHA20-POLY1305 in the
-SHA-384 list, but TLS 1.3 uses that cipher only with SHA-256.
+TLS 1.3 associates each external PSK with one hash algorithm, which
+defaults to SHA-256 when the PSK does not define one (RFC 9846, Section
+4.3.11). The tlshd client follows that rule when it sets up the PSK
+credentials. It uses SHA-384 only when an NVMe identity specifies
+SHA-384.
 
-Correcting the classification alone breaks 48-byte PSKs that do not
-have an NVMe identity. tlshd uses SHA-256 with those keys but selects
-the SHA-384 cipher list because of the key length. CHACHA20-POLY1305 is
-the only SHA-256 cipher in the SHA-384 list, so tlshd has to select the
-list by hash before CHACHA20-POLY1305 moves (patches 1 and 2).
+tlshd_gnutls_priority_set() instead infers the hash from the key length.
+A 48-byte key without an NVMe identity has a SHA-256 credential but gets
+the SHA-384 cipher list. The handshake succeeds today only because
+CHACHA20-POLY1305, a SHA-256 cipher, is wrongly in the SHA-384 list. The
+handshake fails when the system policy disables CHACHA20-POLY1305.
 
-Each patch was tested with in-process GnuTLS handshakes that use
-tlshd's priority lists, under the default system policy and seven
-restricted cipher policies. The tests did not run the tlshd daemon, and
-they did not exercise kTLS or NVMe/TCP.
+Pass the credential's hash to tlshd_gnutls_priority_set() in place of the
+key length. Return an error when the selected priority cache does not
+exist, so that tlshd can leave a cache unbuilt when no enabled cipher
+uses its hash.
 
-Review and testing are welcome, especially with NVMe/TCP and PSKs. Leo,
-could you check that tlshd starts and completes handshakes with your
-AES-128-disabled policy?
-
+Fixes: c3923f76ec7b ("Rework priority string setting for PSK")
+Signed-off-by: Chuck Lever <cel@kernel.org>
 ---
-Changes in v4:
-- Select the PSK cipher list by hash instead of by key length
-- Return an error when no enabled cipher uses the PSK's hash
-- Fix a leak of the priority string when a cache is not built
-- Rewrite the subject and description of Leo's patch
-- Link to v3: https://lore.kernel.org/r/20261210171203.26008-1-i@hardrain980.com
+ src/tlshd/client.c |  8 +++-----
+ src/tlshd/ktls.c   | 11 +++++++----
+ src/tlshd/server.c |  4 ++--
+ src/tlshd/tlshd.h  |  2 +-
+ 4 files changed, 13 insertions(+), 12 deletions(-)
 
-Changes in v3:
-- Log a debug message when a per-hash priority cache is not built
-- Link to v2: https://lore.kernel.org/r/20261210165651.23248-1-i@hardrain980.com
-
-Changes in v2:
-- Build a per-hash priority cache only when a cipher uses that hash
-- Drop the AES-128-CCM-8 check
-- Link to v1: https://lore.kernel.org/r/20261208134857.102401-1-i@hardrain980.com
-
-Chuck Lever (2):
-  tlshd: Select the PSK cipher list by hash, not key length
-  tlshd: Free the priority string of an unused PSK hash
-
-Leo (1):
-  tlshd: Fix the hash classification of CHACHA20-POLY1305
-
- src/tlshd/client.c |   8 ++-
- src/tlshd/ktls.c   | 130 ++++++++++++++++++++++++++++-----------------
- src/tlshd/server.c |   4 +-
- src/tlshd/tlshd.h  |   2 +-
- 4 files changed, 87 insertions(+), 57 deletions(-)
-
-
-base-commit: acdb0d7ba6260a855ac27ca38cb52b48ba3f6e12
+diff --git a/src/tlshd/client.c b/src/tlshd/client.c
+index eb4f9eacdda0..0c3900421c6d 100644
+--- a/src/tlshd/client.c
++++ b/src/tlshd/client.c
+@@ -142,7 +142,7 @@ static void tlshd_tls13_client_anon_handshake(struct tlshd_handshake_parms *parm
+ 		goto out_free_creds;
+ 	}
+ 
+-	ret = tlshd_gnutls_priority_set(session, parms, 0);
++	ret = tlshd_gnutls_priority_set(session, parms, GNUTLS_MAC_UNKNOWN);
+ 	if (ret != GNUTLS_E_SUCCESS) {
+ 		tlshd_log_gnutls_error(ret);
+ 		goto out_free_creds;
+@@ -540,7 +540,7 @@ static void tlshd_tls13_client_x509_handshake(struct tlshd_handshake_parms *parm
+ 		tlshd_log_gnutls_error(ret);
+ 		goto out_free_certs;
+ 	}
+-	ret = tlshd_gnutls_priority_set(session, parms, 0);
++	ret = tlshd_gnutls_priority_set(session, parms, GNUTLS_MAC_UNKNOWN);
+ 	if (ret != GNUTLS_E_SUCCESS) {
+ 		tlshd_log_gnutls_error(ret);
+ 		goto out_free_certs;
+@@ -568,9 +568,7 @@ out_free_creds:
+ static void tlshd_tls13_client_psk_handshake_one(struct tlshd_handshake_parms *parms,
+ 						 key_serial_t peerid)
+ {
+-#ifdef HAVE_GNUTLS_PSK_ALLOCATE_CREDENTIALS2
+ 	gnutls_mac_algorithm_t mac = GNUTLS_MAC_SHA256;
+-#endif
+ 	gnutls_psk_client_credentials_t psk_cred;
+ 	gnutls_session_t session;
+ #ifdef HAVE_GNUTLS_PSK_ALLOCATE_CREDENTIALS2
+@@ -637,7 +635,7 @@ static void tlshd_tls13_client_psk_handshake_one(struct tlshd_handshake_parms *p
+ 	gnutls_session_set_ptr(session, parms);
+ 	gnutls_credentials_set(session, GNUTLS_CRD_PSK, psk_cred);
+ 
+-	ret = tlshd_gnutls_priority_set(session, parms, key.size);
++	ret = tlshd_gnutls_priority_set(session, parms, mac);
+ 	if (ret != GNUTLS_E_SUCCESS) {
+ 		tlshd_log_gnutls_error(ret);
+ 		goto out_free_creds;
+diff --git a/src/tlshd/ktls.c b/src/tlshd/ktls.c
+index 92a5aa4c21f6..8da84c7cc353 100644
+--- a/src/tlshd/ktls.c
++++ b/src/tlshd/ktls.c
+@@ -706,24 +706,27 @@ out:
+  * @brief Select GnuTLS priority cache to use for "session"
+  * @param[in]     session  Session to initialize
+  * @param[in]     parms    Handshake parameters
+- * @param[in]     psk_len  Size of pre-shared key in bytes, or zero
++ * @param[in]     psk_mac  Hash associated with the pre-shared key, or
++ *                         GNUTLS_MAC_UNKNOWN if not yet known
+  *
+  * @returns GNUTLS_E_SUCCESS on success, otherwise an error code.
+  */
+ int tlshd_gnutls_priority_set(gnutls_session_t session,
+ 			      const struct tlshd_handshake_parms *parms,
+-			      unsigned int psk_len)
++			      gnutls_mac_algorithm_t psk_mac)
+ {
+ 	gnutls_priority_t priority = tlshd_gnutls_priority_x509;
+ 
+ 	if (parms->auth_mode == HANDSHAKE_AUTH_PSK) {
+-		if (psk_len == 32)
++		if (psk_mac == GNUTLS_MAC_SHA256)
+ 			priority = tlshd_gnutls_priority_psk_sha256;
+-		else if (psk_len == 48)
++		else if (psk_mac == GNUTLS_MAC_SHA384)
+ 			priority = tlshd_gnutls_priority_psk_sha384;
+ 		else
+ 			priority = tlshd_gnutls_priority_psk;
+ 	}
++	if (!priority)
++		return GNUTLS_E_NO_PRIORITIES_WERE_SET;
+ 
+ 	return gnutls_priority_set(session, priority);
+ }
+diff --git a/src/tlshd/server.c b/src/tlshd/server.c
+index 19266054999c..752b9aa82d45 100644
+--- a/src/tlshd/server.c
++++ b/src/tlshd/server.c
+@@ -421,7 +421,7 @@ static void tlshd_tls13_server_x509_handshake(struct tlshd_handshake_parms *parm
+ 	gnutls_transport_set_int(session, parms->sockfd);
+ 	gnutls_session_set_ptr(session, parms);
+ 
+-	ret = tlshd_gnutls_priority_set(session, parms, 0);
++	ret = tlshd_gnutls_priority_set(session, parms, GNUTLS_MAC_UNKNOWN);
+ 	if (ret) {
+ 		tlshd_log_gnutls_error(ret);
+ 		gnutls_deinit(session);
+@@ -601,7 +601,7 @@ static void tlshd_tls13_server_psk_handshake(struct tlshd_handshake_parms *parms
+ 
+ 	gnutls_credentials_set(session, GNUTLS_CRD_PSK, psk_cred);
+ 
+-	ret = tlshd_gnutls_priority_set(session, parms, 0);
++	ret = tlshd_gnutls_priority_set(session, parms, GNUTLS_MAC_UNKNOWN);
+ 	if (ret) {
+ 		tlshd_log_gnutls_error(ret);
+ 		goto out_free_creds;
+diff --git a/src/tlshd/tlshd.h b/src/tlshd/tlshd.h
+index 28c0c44f3bf1..80677c67397a 100644
+--- a/src/tlshd/tlshd.h
++++ b/src/tlshd/tlshd.h
+@@ -118,7 +118,7 @@ extern unsigned int tlshd_initialize_ktls(gnutls_session_t session);
+ extern int tlshd_gnutls_priority_init(void);
+ extern int tlshd_gnutls_priority_set(gnutls_session_t session,
+ 				     const struct tlshd_handshake_parms *parms,
+-				     unsigned int psk_len);
++				     gnutls_mac_algorithm_t psk_mac);
+ extern bool tlshd_gnutls_priority_have_sign(unsigned int sign);
+ extern void tlshd_gnutls_priority_deinit(void);
+ 
 -- 
 2.56.0
 

@@ -1,58 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922735;
-	b=zazlq5N1zqim/f+Jx0ud0BXJjhmcPTxCX7116iZu6LP6cXcK9ueNbrmPZQ0wM/Lyws1O
-	 9mlBq2awHmzRFmawfd1nxpx8g6ELBvpCKjgOjFRHztAaKI2kcRbZG21vu3XeDL6LLFXd+
-	 k/eSXi05E+Pk5t4nOGohwh6eWBw66xGNyXCq9wf2NUk7+u2rUsVIbHUmfnsRawZGtt8Eo
-	 q57nE5x0xBCd91nN9qEIXLp0Dr3xb1QyZDa6OUjqL1YjMAnZUIo/sXeilNxI7Ro9wQosW
-	 PIaUd2JKT1/7CydD93hPusfvmTvZM4btNHvfCShrSBSd6agJCuGBTvFAfu73n6nxwGQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922735;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-MIME-Autoconverted:Content-Type;
-	bh=dJUq+5EYncTRCX9pH4lgjYIbTWck4Wca/9uVqwGFd0g=;
-	b=tPybaJrDSfhzpBKcxe5yxDBIrk6HWHDQBuHD4XvNz5PNtAZQkxbyfUFhD02IVhbX2QHW
-	 a1kkgcuF91XhznaJJGsHwZqO4kqYtrvrFrmWSYXummdARBG0zpVAq1d8oegsZlR2a3i/t
-	 Egy4In0XYNAs8iVjvyKXAh5u6t3rIdGc7oDeQqEz5zbkhGE/ABtzV5QtStQb4TXYfR3iJ
-	 8SEIAndQnOgxWS+Z19U3uzs0cluFeuzQYRK5r5TMAs9aLS0bn3F55LLM6x9T966fhEnux
-	 YQSJzMFRul615biOTDqSwStA2J1ty+aV6lt8AmCBTpb7npt+1hpymHzwZG90U5uR0qw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hardrain980.com;
-	spf=pass smtp.mailfrom=hardrain980.com;
-	dkim=pass header.d=hardrain980.com header.i=@hardrain980.com header.a=rsa-sha256 header.s=purelymail2 header.b=DszfQRYy;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=AUg94PIh;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796929891;
+	b=H5S0dwrF4MkXXlxpRVNecWhlr/AP8ZTzflJYIRQAd3BQbpyV5G02qsTZedslJV5KiKH4
+	 VYCeTVYu+szgm0tVC5kmMIyP6R1RG08lefaf/be9bmWjv0MBbJI4zl+Pf0CIg2gJ8n/BO
+	 oC5Sr1vYdfOe2MJOWOXrxWZr3oC/hvvSIKIdy6700wlJmQbXSakbwDDsulsNEMtTa0DYY
+	 rmapXIfoMUy9EL0Eko/za9u11Fwyz1J40gXqfrw1TPTR7MkeVbDmWEZSTnwdBgTTkMxw9
+	 qfCZTuMYWxbBJJ24Zd+49hEk82xzb/uoXZReubCG4TWFlRrGRp+/2977+cevbgeIbSQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929891;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=Rn8Cxfg4+/ASSniQ5S5gFjmhtRaHU7MwkNYN+ELtjLY=;
+	b=U+9cVbCtj7+EA7AoaooZB6wLswiVr8xGKsuGAAm/cd6mf2U2QhoKhls3qS5K/w6ogUZh
+	 6jkaFV2JUaiVyYJzKLtemcd5JtFF7cgcAdKGasHkRBIjSmjtDl3XAPgXkVS/M3G16v5sw
+	 ygs9UNDPB8WH4QjgHbWPT3AwUt257DqjMvJ7ucfwvzNd5VXu/48n8EPpfkyScoUMZ5KAz
+	 emfk/nA9bxxZ2NELF1Qyn/+4EFPAja4A028+ZwGOciZK0H570OwhQPCc5EMgR5vv+F6t2
+	 zJ23fggJjK1DhVJBRq2fVr95UlZTOcQoJhWO/Xqcl3c+EI4q3q71uNt4sS1KVL7BPjw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqfK19aG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85910606A31A;
+	Thu, 10 Dec 2026 19:11:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqfK19aG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796929891;
+	b=JdWNRCABceimdOSonyXXAUi1xvsCStdeP1LODwDq/Z6irPDR/JG3LRPShH3CLUjbbD1C
+	 Id83NAGptQ4irjQApZcmKMG47yJAkoin/dDUr7P+/k7thGL6Iduqbko79ft9mXoVN09F6
+	 qRsLCYd4e8DurmNeFLby9YrXnL26qpVs2eCsOxgX6Q/S49pY8PzhTQ34oWtiUeyrzZ3iY
+	 Xy8TR+s7WP275Hu2t2+HeiEUQrTNAjaz/YN1JUgtnrYMw+SVw/L8LI3r3P01gmUCVJZ8G
+	 JpFTSNPVnNjTymGFvu6gEOy78frlFPzWgHLUFvKyBi703TIwaqV3BAlB1gNP70fhnTg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796929891;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Rn8Cxfg4+/ASSniQ5S5gFjmhtRaHU7MwkNYN+ELtjLY=;
+	b=Iugslq9fz8NHTCrRJRUeg8VRB+bMivx/Lt8Kgh+UqT2yTPJZ31+4QuJlizmoHCd3EQ2E
+	 IEn4df+DWu20phpwu/1ojQ10ETO5tbyBhsy3vE0GWdUt9ploxWuT6+NBlfn8nkDBNDupP
+	 JBlQTPHuk8vBF8lftzJs3bB/KnOyHDKUzk0Kn9uxs27nI0zA3MWAQcUJBI6v5U3TlWZdP
+	 O/dtGFEo10a24QoREhMx8F/IsnrqrZvm9kYkn0eldp9Acv75Y04FB32kzdulP33pjboAq
+	 DZ6RXdgS2rLAGhe69a/IXMiFgwJG0kwfCA6RTZzBKk46t2ifCtPTR5QKi5zzslM0QlQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A257B606A31A
-	for <kernel-tls-handshake@lists.linux.dev>; Thu, 10 Dec 2026 17:12:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A257B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hardrain980.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hardrain980.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hardrain980.com header.i=@hardrain980.com header.a=rsa-sha256 header.s=purelymail2 header.b=DszfQRYy;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=AUg94PIh
-DKIM-Signature: a=rsa-sha256; b=DszfQRYywg4Wm08KRqvGY7veYeveH0YvOig33SvRyE8SgeR5w1mafWWbU9rxT+t+B/GbNZyIZzFefcpGKcgs+vNFSR3WneZqHNyv0/DL/9D27c7FSu0kJ9Z+flf68vN4U6XdncH45cmXT69X9ZIVUxtRClZCfYKeMqo0vfpFPGCcA7YV2OLtKFKDHjxoYnpoKknLccg4SszpoDI7BCkCgFMfY/UMgBYfEcMpuoDItkxnsuk66kMa3T0F25RmbjMM2qSSua3DISCsGIW9ZQ30J6457ipKbkYg9AvZ89+G5kbHuDHCLDLyM2tJ1KR5J1Z701lmAenTZJxpMdascB3Wyw==; s=purelymail2; d=hardrain980.com; v=1; bh=atMDJ5Iign45rVWE0LqI2hFrtfqAop35jSx62DUboxo=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=AUg94PIheAa8EzqhBrKKyiUKI7XXT1CInZFTOO03L0OmFV87r9iY3eGI7/t7f5q394T+hC+WhQVVg1ChTlc9GRGBhqgai0y1e7O8CKru7iXL9nlw9DjP9DLxiMAUPz0es/+ISXINXKr/OrvyQZ/CLsKqVFP+aDM79Cw5GjOObPcAs7JRAMGoPV4EZGf8pRkNxH24UhC1aw7Ntl64pmiXWCKaxwPfQeBF9KpstUlvs4RYvjrkvyl1J1oH9/MVKDKRnepw/M5t6T7iF2cm60dDt8CUVW9aqF4JKVs3lam4rPMe/w8iNzG40zeqj//CL8l+D8bZjEWUiNW4CnqHV0qwSA==; s=purelymail2; d=purelymail.com; v=1; bh=atMDJ5Iign45rVWE0LqI2hFrtfqAop35jSx62DUboxo=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1876888:70668:null:purelymail
-X-Pm-Original-To: kernel-tls-handshake@lists.linux.dev
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -2021106264;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Thu, 10 Dec 2026 17:12:09 +0000 (UTC)
-From: Leo <i@hardrain980.com>
-To: kernel-tls-handshake@lists.linux.dev
-Cc: Leo <i@hardrain980.com>
-Subject: [PATCH] bugfix: src/tlshd/ktls.c miscategorized GNUTLS_CIPHER_CHACHA20_POLY1305 as sha384 which should be sha256
-Date: Fri, 11 Dec 2026 01:12:03 +0800
-Message-ID: <20261210171203.26008-1-i@hardrain980.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <25810403-3810-41a3-aa8e-83ee6145633f@slotpi15m67>
-References: <25810403-3810-41a3-aa8e-83ee6145633f@slotpi15m67>
+	by smtp.kernel.org (Postfix) with ESMTPS id A68CA1F0092B;
+	Thu, 10 Dec 2026 19:11:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796929891;
+	bh=Rn8Cxfg4+/ASSniQ5S5gFjmhtRaHU7MwkNYN+ELtjLY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=nqfK19aGItfrfSLlZE2NjgD9CDypM1u2nCIwRd0EyhYns+rAmnrqljXbZu6q2+8Zc
+	 iVuytWJTVL49Cs+XSA74QCg++ROV+6tPt8bBzB+1l2YXN5wEIiNaam7hQD5acbj5kK
+	 +PKRccyjcGMb/S73kOdym/lc3HpXcrtjOrGqpvxTZW6ecDypF72Z2mKQQMZtrXP8hJ
+	 7YKs3MK4UtwWp2JLR1MjHSPniC3GCD+KZpU/RX8vI+v6cEYZ9AuOX4VValEJewDI4s
+	 AycNMUlKhxWxfkcttNXaqa9PMLCW82oNJFgrSCYeXhOAB31lWo4SzpnTTy4m6XRNbS
+	 XjnnVXt3bQ/Zw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0A0C552280;
+	Thu, 10 Dec 2026 19:11:30 +0000 (UTC)
+From: Martin Belanger via B4 Relay <devnull+martin.nvme.dev.gmail.com@kernel.org>
+Subject: [PATCH RFC net-next 0/4] tls, handshake: TLS 1.3 KeyUpdate for
+ kernel TLS consumers
+Date: Thu, 10 Dec 2026 14:11:27 -0500
+Message-Id: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
 X-Mailing-List: kernel-tls-handshake@lists.linux.dev
 List-Id: <kernel-tls-handshake.lists.linux.dev>
 List-Post: <mailto:kernel-tls-handshake@lists.linux.dev>
@@ -62,252 +84,184 @@ List-Unsubscribe: <mailto:kernel-tls-handshake+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kernel-tls-handshake+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBBFf6XM2oFmMIJuBT/ArbhIkxsbC7Ekq
+ VRK/91Ul+c+zkIZKSDTqVko4R1yeMUKateQ7U18gIOrTNLKQYlqecBnGp0p4Fq73JsBnLxlJ/t
+ OexF31Jrqe0zwYf6Zb3S9nLcsonDEXOj+H+Spe8KWzU/r+gXVaN2VjAAAAA==
+X-Change-ID: 20261210-keyupdate-handshake-rfc-d24b5f22d955
+To: Sabrina Dubroca <sd@queasysnail.net>, 
+ John Fastabend <john.fastabend@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
+ Chuck Lever <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>, 
+ Donald Hunter <donald.hunter@gmail.com>, 
+ =?utf-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>, 
+ Hannes Reinecke <hare@kernel.org>, 
+ =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
+ Eric Biggers <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
+ Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+ Alistair Francis <alistair.francis@wdc.com>, 
+ Martin Belanger <martin.nvme.dev@gmail.com>, netdev@vger.kernel.org, 
+ kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org, 
+ drbd-dev@lists.linbit.com, linux-crypto@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796929889; l=6805;
+ i=martin.nvme.dev@gmail.com; s=20261014; h=from:subject:message-id;
+ bh=uzGIRKqZq/c6IEt/fYfx7BZXTJZczckKWk3mDzwjf6s=;
+ b=ZFWXn4fgbulf+YY8U2aD+7eXkJpKr90eC3in1Cu0iSdkKSgMiToIxqLIC1MSyEPkscRUzE+a2
+ V0IbEBEkBRlApkG/d7iYUJ1Y8d1IObzj5K0xLdY/qNsie7uergIGV93
+X-Developer-Key: i=martin.nvme.dev@gmail.com; a=ed25519;
+ pk=4K+XXetGK35w2LzRRddd/bbHawZU222BN+YZRuSpN+k=
+X-Endpoint-Received: by B4 Relay for martin.nvme.dev@gmail.com/20261014
+ with auth_id=1176
+X-Original-From: Martin Belanger <martin.nvme.dev@gmail.com>
+Reply-To: martin.nvme.dev@gmail.com
 
-added `has_sha256` and `has_sha384` which defaults to false and set to true=
- when at least 1 sha256/sha384 cipher is populated,
-and only initialize per-hash priority cache when corresponding flag is set =
-to true.
-also include debug log outputs when PSK SHA cache is not configured due to =
-absent of such ciphers.
-fixes: https://lore.kernel.org/kernel-tls-handshake/25810403-3810-41a3-aa8e=
--83ee6145633f@slotpi15m67/
+kTLS does not handle TLS 1.3 KeyUpdate. It never sends one, and when it
+receives one it blocks the socket until user space installs the next
+key. Kernel consumers whose handshake runs through net/handshake
+(NVMe/TCP, NFS, and the DRBD 9 rework [1]) have no user space to do
+that, so a KeyUpdate from the peer stops their connection. RFC 9846
+section 5.5 also requires a key update before 2^24.5 records with
+AES-GCM. A busy NVMe/TCP queue can reach that in minutes.
 
-tested with this GNUTLS override with either of 5 `tls_disabled-cipher` com=
-mented out: (which made it enabled)
+An earlier series [2] added socket options to kTLS for the traffic
+secrets and did the KeyUpdate in net/tls. Following Sabrina's review
+[5], this RFC moves the KeyUpdate logic to net/handshake and serves
+kernel consumers only:
 
-```
-[overrides]
-tls-disabled-cipher =3D AES-256-GCM
-tls-disabled-cipher =3D CHACHA20-POLY1305
-tls-disabled-cipher =3D AES-128-GCM
-tls-disabled-cipher =3D AES-128-CCM
-tls-disabled-cipher =3D AES-128-CCM-8
-```
+- tlshd passes the TLS 1.3 application traffic secrets in the DONE
+  command. There are no new socket options. User space TLS libraries
+  get nothing new.
+- net/handshake keeps the secrets, parses and builds KeyUpdate
+  messages, and derives the next keys with HKDF-Expand-Label.
+- kTLS provides record-layer hooks (struct tls_handshake_ops).
+  net/handshake registers them on the consumer's socket with
+  tls_set_handshake_ops(). kTLS then hands received handshake records
+  to the handler, sends the handler's KeyUpdate before the next data
+  record, and installs the next key. Without a registered handler,
+  kTLS works as today: the new code costs one test per new TX record
+  and one per received handshake record.
 
-also tested and passed disabling all AES-CCM + AES-256-GCM which is the cas=
-e describe by Chuck Lever, a AES128 + CHACHA20 setup.
+Why some code stays in net/tls
+==============================
 
-with this bug made disabling AES-128 (per NSA suggested, dec 2026) impossib=
-le with such GNUTLS config override:
+The KeyUpdate must go out between two records, before the next data
+record, and the key must change right after it. That needs tx_lock,
+the socket lock and static kTLS functions (tls_sw_sendmsg_locked(),
+tls_encrypt_async_wait()). net/handshake is built in, and TLS can be a
+module. So kTLS keeps the code that sends the record and installs the
+key, and asks the handler only what to send and which key to use. kTLS
+checks the record limit inline, without a call per record.
 
-```
-[overrides]
-default-priority-string =3D NORMAL:-VERS-ALL:+VERS-TLS1.3:-GROUP-ALL:+GROUP=
--X25519-MLKEM768:+GROUP-SECP256R1-MLKEM768:+GROUP-SECP384R1-MLKEM1024:-CIPH=
-ER-ALL:+AES-256-GCM:+CHACHA20-POLY1305:
-```
+Device offload
+==============
 
-which results in errors like:
+Patch 1 moves the key install out of do_tls_setsockopt_conf(). A key
+from an in-kernel KeyUpdate then takes the same path as a key update
+set with TLS_TX or TLS_RX. When TLS 1.3 device offload with rekey [3]
+lands, it covers both. For now the handler attaches only to sockets
+that use software crypto in both directions, not device offload
+(encryption on the NIC).
 
-```
-leo@b.oxlab.org:~
-$ journalctl -b -t tlshd | cat
-Dec 04 17:28:55 b.oxlab.org tlshd[278]: Built from ktls-utils 1.5.0 on Sep =
-24 2026 16:19:13
-Dec 04 17:28:55 b.oxlab.org tlshd[278]: Failed to find keyring '.nvme'
-Dec 04 17:28:55 b.oxlab.org tlshd[278]: x.509 priority string: -COMP-ALL:-V=
-ERS-ALL:+VERS-TLS1.3:%NO_TICKETS:+GROUP-X25519-MLKEM768:+GROUP-SECP256R1-ML=
-KEM768:+GROUP-SECP384R1-MLKEM1024:-CIPHER-ALL:+AES-256-GCM:+CHACHA20-POLY13=
-05
-Dec 04 17:28:55 b.oxlab.org tlshd[278]: PSK priority string: -COMP-ALL:-VER=
-S-ALL:+VERS-TLS1.3:%NO_TICKETS:+GROUP-X25519-MLKEM768:+GROUP-SECP256R1-MLKE=
-M768:+GROUP-SECP384R1-MLKEM1024:-CIPHER-ALL:+AES-256-GCM:+CHACHA20-POLY1305=
-:+PSK:+DHE-PSK:+ECDHE-PSK
-Dec 04 17:28:55 b.oxlab.org tlshd[278]: PSK SHA256 priority string: -COMP-A=
-LL:-VERS-ALL:+VERS-TLS1.3:%NO_TICKETS:+GROUP-X25519-MLKEM768:+GROUP-SECP256=
-R1-MLKEM768:+GROUP-SECP384R1-MLKEM1024:-CIPHER-ALL:+DHE-PSK:+ECDHE-PSK
-Dec 04 17:28:55 b.oxlab.org tlshd[278]: gnutls: No or insufficient prioriti=
-es were set. (-326)
-Dec 04 17:28:55 b.oxlab.org tlshd[278]: Shutting down.
-```
+Patches
+=======
 
-Signed-off-by: Leo <i@hardrain980.com>
+1. tls: move the key install out of do_tls_setsockopt_conf()
+   No functional change.
+2. tls: let an in-kernel handler process post-handshake messages
+3. handshake: pass the traffic secrets in the DONE command
+   Attributes 5 and 6. Attribute 4 is left for the tag attribute of
+   the TLS session tags series [4], so the two series can merge in
+   either order.
+4. handshake: perform TLS 1.3 KeyUpdate
+
+The matching tlshd change (about 40 lines) reads the secrets from
+GnuTLS and adds them to the DONE command. I will post it to
+kernel-tls-handshake once the interface is settled. tlshd detects
+support from the policy of the DONE command. An older tlshd sends no
+secrets, and the socket works as today.
+
+Tool use
+========
+
+I developed this series with the help of an LLM coding assistant. It
+drafted code, tests and changelogs, and helped with analysis of the
+kTLS and net/handshake sources and of the RFCs. I reviewed, edited and
+tested all of it, and I am responsible for the content.
+
+Testing
+=======
+
+NVMe/TCP host and target in one VM (virtme-ng), with tlshd, with the
+record limit lowered to 200 for the test:
+
+- AES-128-GCM and AES-256-GCM, with and without update_requested: about
+  38 KeyUpdates sent and 36 received per run, data written and read
+  back with O_DIRECT matches.
+- ktls-utils 1.5.0 (no secrets): connects, no KeyUpdate, data matches.
+- Built with TLS=y and TLS=m, and W=1 for net/tls and net/handshake.
+
+Device offload is not tested: mainline offloads only TLS 1.2. With
+[3], the shared key install path of patch 1 is untested, as I have no
+TLS offload hardware.
+
+Open points
+===========
+
+1. No KUnit tests yet for net/handshake/keyupdate.c (message parsing,
+   HKDF test vectors). They will come with the first non-RFC version.
+2. Only the first message of a received handshake record is checked.
+   A KeyUpdate that follows another handshake message in the same
+   record is not detected. The next record from the peer then fails
+   to decrypt, kTLS sets a socket error (EBADMSG), and the consumer
+   ends the connection. NVMe/TCP then reconnects with a new
+   handshake, as it does today for any KeyUpdate. With this series,
+   kTLS sends a KeyUpdate in a record of its own. The only other
+   message a peer normally sends after the handshake is a
+   NewSessionTicket, right after the handshake, long before a
+   KeyUpdate is due. Mainline kTLS has the same limit in
+   tls_check_pending_rekey(). Walking the message headers to the last
+   message would remove it. I left this out of the RFC.
+3. keyupdate_records and keyupdate_request are module parameters of
+   net/handshake. keyupdate_request is for tests only.
+
+[1] https://lore.kernel.org/r/20261206233942.344522-1-christoph.boehmwalder@linbit.com
+[2] https://lore.kernel.org/r/20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com
+[3] https://lore.kernel.org/r/20260917224355.2288021-1-rjethwani@purestorage.com
+[4] https://lore.kernel.org/r/20261112-tls-session-tags-v2-0-a587a50de7fc@kernel.org
+[5] https://lore.kernel.org/r/aw6-EhjhIh5TuHIt@krikkit
+
+Signed-off-by: Martin Belanger <martin.belanger@dell.com>
 ---
- src/tlshd/ktls.c | 119 +++++++++++++++++++++++++++++------------------
- 1 file changed, 73 insertions(+), 46 deletions(-)
+Martin Belanger (4):
+      tls: move the key install out of do_tls_setsockopt_conf()
+      tls: let an in-kernel handler process post-handshake messages
+      handshake: pass the traffic secrets in the DONE command
+      handshake: perform TLS 1.3 KeyUpdate
 
-diff --git a/src/tlshd/ktls.c b/src/tlshd/ktls.c
-index 92a5aa4..f866014 100644
---- a/src/tlshd/ktls.c
-+++ b/src/tlshd/ktls.c
-@@ -499,9 +499,12 @@ static int tlshd_gnutls_priority_init_list(const unsig=
-ned int *ciphers,
- =09=09=09=09=09   int cipher_count)
- {
- =09char *pstring, *pstring_sha256, *pstring_sha384;
-+=09bool has_sha256, has_sha384;
- =09const char *errpos;
- =09int ret, i;
-=20
-+=09has_sha256 =3D false;
-+=09has_sha384 =3D false;
- =09pstring =3D strdup("-COMP-ALL");
- =09if (!pstring)
- =09=09return -ENOMEM;
-@@ -565,14 +568,22 @@ static int tlshd_gnutls_priority_init_list(const unsi=
-gned int *ciphers,
- =09=09=09free(pstring_sha384);
- =09=09=09return -ENOMEM;
- =09=09}
--=09=09if (ciphers[i] =3D=3D GNUTLS_CIPHER_AES_256_GCM)
-+=09=09if (ciphers[i] =3D=3D GNUTLS_CIPHER_AES_256_GCM) {
- =09=09=09skip_sha256 =3D true;
--=09=09if (ciphers[i] =3D=3D GNUTLS_CIPHER_AES_128_GCM)
-+=09=09=09has_sha384 =3D true;
-+=09=09}
-+=09=09if (ciphers[i] =3D=3D GNUTLS_CIPHER_AES_128_GCM) {
- =09=09=09skip_sha384 =3D true;
--=09=09if (ciphers[i] =3D=3D GNUTLS_CIPHER_AES_128_CCM)
-+=09=09=09has_sha256 =3D true;
-+=09=09}
-+=09=09if (ciphers[i] =3D=3D GNUTLS_CIPHER_AES_128_CCM) {
- =09=09=09skip_sha384 =3D true;
--=09=09if (ciphers[i] =3D=3D GNUTLS_CIPHER_CHACHA20_POLY1305)
--=09=09=09skip_sha256 =3D true;
-+=09=09=09has_sha256 =3D true;
-+=09=09}
-+=09=09if (ciphers[i] =3D=3D GNUTLS_CIPHER_CHACHA20_POLY1305) {
-+=09=09=09skip_sha384 =3D true;
-+=09=09=09has_sha256 =3D true;
-+=09=09}
- =09=09if (!skip_sha256) {
- =09=09=09pstring_sha256 =3D tlshd_cipher_string_emit(pstring_sha256, ciphe=
-rs[i]);
- =09=09=09if (!pstring_sha256) {
-@@ -621,49 +632,63 @@ static int tlshd_gnutls_priority_init_list(const unsi=
-gned int *ciphers,
- =09=09return -EIO;
- =09}
- =09free(pstring);
--=09pstring =3D tlshd_string_concat(pstring_sha256, ":+DHE-PSK:+ECDHE-PSK")=
-;
--=09if (!pstring) {
--=09=09free(pstring_sha384);
--=09=09gnutls_priority_deinit(tlshd_gnutls_priority_psk);
--=09=09gnutls_priority_deinit(tlshd_gnutls_priority_x509);
--=09=09return -ENOMEM;
--=09}
-=20
--=09tlshd_log_debug("PSK SHA256 priority string: %s\n", pstring);
--=09ret =3D gnutls_priority_init2(&tlshd_gnutls_priority_psk_sha256,
--=09=09=09=09   pstring, &errpos,
--=09=09=09=09   GNUTLS_PRIORITY_INIT_DEF_APPEND);
--=09if (ret !=3D GNUTLS_E_SUCCESS) {
-+=09if (has_sha256) {
-+=09=09pstring =3D tlshd_string_concat(pstring_sha256, ":+DHE-PSK:+ECDHE-PS=
-K");
-+=09=09if (!pstring) {
-+=09=09=09free(pstring_sha384);
-+=09=09=09gnutls_priority_deinit(tlshd_gnutls_priority_psk);
-+=09=09=09gnutls_priority_deinit(tlshd_gnutls_priority_x509);
-+=09=09=09return -ENOMEM;
-+=09=09}
-+
-+=09=09tlshd_log_debug("PSK SHA256 priority string: %s\n", pstring);
-+=09=09ret =3D gnutls_priority_init2(&tlshd_gnutls_priority_psk_sha256,
-+=09=09=09=09=09   pstring, &errpos,
-+=09=09=09=09=09   GNUTLS_PRIORITY_INIT_DEF_APPEND);
-+=09=09if (ret !=3D GNUTLS_E_SUCCESS) {
-+=09=09=09free(pstring);
-+=09=09=09free(pstring_sha384);
-+=09=09=09gnutls_priority_deinit(tlshd_gnutls_priority_psk);
-+=09=09=09gnutls_priority_deinit(tlshd_gnutls_priority_x509);
-+=09=09=09tlshd_log_gnutls_error(ret);
-+=09=09=09return -EIO;
-+=09=09}
- =09=09free(pstring);
--=09=09free(pstring_sha384);
--=09=09gnutls_priority_deinit(tlshd_gnutls_priority_psk);
--=09=09gnutls_priority_deinit(tlshd_gnutls_priority_x509);
--=09=09tlshd_log_gnutls_error(ret);
--=09=09return -EIO;
--=09}
--=09free(pstring);
--=09pstring =3D tlshd_string_concat(pstring_sha384, ":+DHE-PSK:+ECDHE-PSK")=
-;
--=09if (!pstring) {
--=09=09gnutls_priority_deinit(tlshd_gnutls_priority_psk_sha256);
--=09=09gnutls_priority_deinit(tlshd_gnutls_priority_psk);
--=09=09gnutls_priority_deinit(tlshd_gnutls_priority_x509);
--=09=09tlshd_log_gnutls_error(ret);
--=09=09return -EIO;
-+=09} else {
-+=09=09tlshd_log_debug("PSK SHA256 priority string not configured, no such =
-ciphers specified\n");
-+=09=09tlshd_gnutls_priority_psk_sha256 =3D NULL;
- =09}
-=20
--=09tlshd_log_debug("PSK SHA384 priority string: %s\n", pstring);
--=09ret =3D gnutls_priority_init2(&tlshd_gnutls_priority_psk_sha384,
--=09=09=09=09   pstring, &errpos,
--=09=09=09=09   GNUTLS_PRIORITY_INIT_DEF_APPEND);
--=09if (ret !=3D GNUTLS_E_SUCCESS) {
-+=09if (has_sha384) {
-+=09=09pstring =3D tlshd_string_concat(pstring_sha384, ":+DHE-PSK:+ECDHE-PS=
-K");
-+=09=09if (!pstring) {
-+=09=09=09if (tlshd_gnutls_priority_psk_sha256)
-+=09=09=09=09gnutls_priority_deinit(tlshd_gnutls_priority_psk_sha256);
-+=09=09=09gnutls_priority_deinit(tlshd_gnutls_priority_psk);
-+=09=09=09gnutls_priority_deinit(tlshd_gnutls_priority_x509);
-+=09=09=09tlshd_log_gnutls_error(ret);
-+=09=09=09return -EIO;
-+=09=09}
-+
-+=09=09tlshd_log_debug("PSK SHA384 priority string: %s\n", pstring);
-+=09=09ret =3D gnutls_priority_init2(&tlshd_gnutls_priority_psk_sha384,
-+=09=09=09=09=09   pstring, &errpos,
-+=09=09=09=09=09   GNUTLS_PRIORITY_INIT_DEF_APPEND);
-+=09=09if (ret !=3D GNUTLS_E_SUCCESS) {
-+=09=09=09free(pstring);
-+=09=09=09if (tlshd_gnutls_priority_psk_sha256)
-+=09=09=09=09gnutls_priority_deinit(tlshd_gnutls_priority_psk_sha256);
-+=09=09=09gnutls_priority_deinit(tlshd_gnutls_priority_psk);
-+=09=09=09gnutls_priority_deinit(tlshd_gnutls_priority_x509);
-+=09=09=09tlshd_log_gnutls_error(ret);
-+=09=09=09return -EIO;
-+=09=09}
- =09=09free(pstring);
--=09=09gnutls_priority_deinit(tlshd_gnutls_priority_psk_sha256);
--=09=09gnutls_priority_deinit(tlshd_gnutls_priority_psk);
--=09=09gnutls_priority_deinit(tlshd_gnutls_priority_x509);
--=09=09tlshd_log_gnutls_error(ret);
--=09=09return -EIO;
-+=09} else {
-+=09=09tlshd_log_debug("PSK SHA384 priority string not configured, no such =
-ciphers specified\n");
-+=09=09tlshd_gnutls_priority_psk_sha384 =3D NULL;
- =09}
--=09free(pstring);
-=20
- =09return 0;
- }
-@@ -717,9 +742,9 @@ int tlshd_gnutls_priority_set(gnutls_session_t session,
- =09gnutls_priority_t priority =3D tlshd_gnutls_priority_x509;
-=20
- =09if (parms->auth_mode =3D=3D HANDSHAKE_AUTH_PSK) {
--=09=09if (psk_len =3D=3D 32)
-+=09=09if (psk_len =3D=3D 32 && tlshd_gnutls_priority_psk_sha256)
- =09=09=09priority =3D tlshd_gnutls_priority_psk_sha256;
--=09=09else if (psk_len =3D=3D 48)
-+=09=09else if (psk_len =3D=3D 48 && tlshd_gnutls_priority_psk_sha384)
- =09=09=09priority =3D tlshd_gnutls_priority_psk_sha384;
- =09=09else
- =09=09=09priority =3D tlshd_gnutls_priority_psk;
-@@ -753,6 +778,8 @@ void tlshd_gnutls_priority_deinit(void)
- {
- =09gnutls_priority_deinit(tlshd_gnutls_priority_x509);
- =09gnutls_priority_deinit(tlshd_gnutls_priority_psk);
--=09gnutls_priority_deinit(tlshd_gnutls_priority_psk_sha256);
--=09gnutls_priority_deinit(tlshd_gnutls_priority_psk_sha384);
-+=09if (tlshd_gnutls_priority_psk_sha256)
-+=09=09gnutls_priority_deinit(tlshd_gnutls_priority_psk_sha256);
-+=09if (tlshd_gnutls_priority_psk_sha384)
-+=09=09gnutls_priority_deinit(tlshd_gnutls_priority_psk_sha384);
- }
---=20
-2.56.1
+ Documentation/netlink/specs/handshake.yaml |  13 ++
+ include/net/tls.h                          |  89 ++++++++++
+ include/uapi/linux/handshake.h             |   2 +
+ net/Kconfig                                |   2 +
+ net/handshake/Makefile                     |   2 +-
+ net/handshake/genl.c                       |   6 +-
+ net/handshake/handshake.h                  |   2 +
+ net/handshake/keyupdate.c                  | 263 +++++++++++++++++++++++++++++
+ net/handshake/tlshd.c                      |  29 +++-
+ net/tls/tls.h                              |   3 +
+ net/tls/tls_main.c                         | 134 +++++++++------
+ net/tls/tls_sw.c                           | 217 +++++++++++++++++++++++-
+ 12 files changed, 706 insertions(+), 56 deletions(-)
+---
+base-commit: 71a58f7ebc7cdd7a9aa4de60749280058e1044a7
+change-id: 20261210-keyupdate-handshake-rfc-d24b5f22d955
+
+Best regards,
+--  
+Martin Belanger <martin.nvme.dev@gmail.com>
+
 

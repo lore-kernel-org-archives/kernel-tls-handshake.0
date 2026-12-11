@@ -1,88 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002809;
-	b=0ifsxDuye68TPD/jnYpn8ZWGcZsDYNXlNmO1Hy8LP4zK/Bgugo1O4lDifJaw2KxmXZIp
-	 oGRyCQ1QzHcauQdwECeg0pL7YNqEInxoG7v3kDCE+bzL1KSxO1swMg2Hael87h11mEWRR
-	 Fc/X1g1W0uwbb5L79mkE4eT2lItJKEc49FmEz7dqX+XPyYn5WN16eBHF+1nb+sD5HoBzS
-	 Ch/hibLgByvt+6nhm3UxRAgG00DCvxCEav68aReTZLSxjpqPUxYSShhpOAcVUevENeHzC
-	 WzclHt4iX7drNH5/R/XJm4R9Zr3hGoyUSqYSNR84DBDvphFTUKdxpoQLcQ71cc8Y4Hg==
+	t=1797006201;
+	b=Vqqe1WUopNqcKhPOGclwHVoU79rzIKqpbuFiUVfYrnnSKiTq1OLYOOA1xVEpyJ6cWBnP
+	 zWZ1yfwEBdtANwJ8E/k98WYmWepKFOO3XGklzBYvVatZLOb9g490zSq/0rQVWVXAVsaju
+	 sE14SLBxt8n5TbjPjAL/y2UGHS30wPtCOwsUNsZuADmxTxOeGKvMwcOhcJ+fwB0ax3bsK
+	 TqNAaP7FHOr/ju37jZWz3lpqCMu/ZCIuP8BmAjENOt4SoI0eVhQM7npWsQd6aA8lmngKx
+	 vt1sHDC23sAWeB4JdDDibsByp/4QfdGqtnglY+Wd7RAyPgCg3lveUYU7Gp06tOOuRJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002809;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KSP+b59VCuorABah59H4NVR3l+bGPQGwVzhry7TQADQ=;
-	b=P2h/iGTwZJIs0xaoLfHfV1Fkhgo2bPXJq8Pfk2vw6Z/7AXpZKJWpQNK3iEBhJeFyYtZ7
-	 nCGyoAFz+OlyuM0yunKX8tAxXOPGjdkUjusmfL3blcPgruraWiqYmT7BpK6+Y76QfP/Hj
-	 jRXulxMPvEs9x98b1Q29vk6Dd1zZXV72joxFXp6R1GDV6P4Ol1SoJMrUzHWNGvutYwh1z
-	 1eOp+bZm1l+xGZAnYqCsVdZQBo3Ch19asZ33T7lRjClPV3pWJFoZ3F71BpUk7Xr0l2uFu
-	 Eeh+T4DellAiux7OAs5Fpin2P2qSln4ZId9DYPG22PXYAvZz1JpaLV85LG2S+HiSzvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006201;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=d8J8+t65eecGoPN1OgfGiuypnaNaRQkmRDJAUdTPo8U=;
+	b=ebuTB5fblYCA4RD5JWLp7cUnsFSdHJuW8RgDzR1xD6jZYBQbvZ9kLPDSifTWrR5tA5s0
+	 zZZjxHjX7X5Ub+jcz2GaP1UaeH2Q4DSU6lcUcsrJ4aDLwPdxsFKYaL+ej2ALJUQHYcBbk
+	 03USGWPIIK9f1RiYocxZVIDLamFOVSqtexiUff6xtauBqcjzOEYjgwNhy27d3EZFSxjom
+	 z33SNxzO8nijjDIAQiS+/pxV9rht+uMMhaeqn5RLB0jMTR3yQCPKf+GpAPIDcJ1rLLPit
+	 g3IfUTN07wex+Srl5VUYjTWmcnvbc8169o2g9gDXR7XYdPYNEKO4DvHrpoOIRP4mXrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YxQzPkxf;
-	arc=none smtp.remote-ip=74.125.224.131
-Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNH9AGqa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 075D0606A31D
-	for <kernel-tls-handshake@lists.linux.dev>; Fri, 11 Dec 2026 15:26:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 075D0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 874CB606A327
+	for <kernel-tls-handshake@lists.linux.dev>; Fri, 11 Dec 2026 16:23:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YxQzPkxf
-Received: by mail-yx2-f3.google.com with SMTP id 956f58d0204a3-67de22b31edso428721d50.0
-        for <kernel-tls-handshake@lists.linux.dev>; Fri, 11 Dec 2026 07:26:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797002808; x=1797607608; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KSP+b59VCuorABah59H4NVR3l+bGPQGwVzhry7TQADQ=;
-        b=YxQzPkxfzwW00gFlu+9x604+cpn27+1yyny3sD1vk+SnMan8NLxUbCyxXFvYHwdDrH
-         VMpZr0k5imAex9dpTyA6zj/TayOmML83S3Zw2XMPW8P57WyXg6VIG/Xm0dousOsMy3Q2
-         GrPgMJp2haW0EgwAzIyqfN/5w7gL5EF73ILyH98TjsyxmBjSJ9gP9WIb8L4FCUfPJu00
-         vu+iYQI2XYsRJzZut/wcWqHNHNcLnWUlPTmyMKbPp898euyUBuK6wL0jTsjdwYPM7GuH
-         Nx7Caf6RoX/4ebmiR1Q9jSlqMkCJGj6yek005vssgfImaYc7DnwgM0LqgxDB9kff4SGN
-         gnbQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797002808; x=1797607608;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KSP+b59VCuorABah59H4NVR3l+bGPQGwVzhry7TQADQ=;
-        b=VlweZC45UKkO7Xndmeck4PNXFwSHlxdPUclMEVNZJR5HGKypIftij5PXAw+5PJqyVG
-         D/E5GeYdE1L/S3/375W1pVOIMy39TG9v4G1H8vy/z6YZZ2e7W/JqWcVeMLdVRxP0T3Uo
-         9zI1siI1zMxfZAmQh4qrp9o5VFanovxuYwqGbATJyDN4WBRQDdH/8UIrV4f9dL4pa5li
-         Cj1yo5weRBm1P7v9iQpyp2l7gi4SMpym2KT7VNJWnk1Wm7xz0lv8d5F3G5iRsuLbLOGZ
-         YOGQ3NDOGdv+xvzAqtQi+znvFOOkry7XoOFRmLmcYzayh64H9l+l5ME5Jwxf9KOGoGci
-         /Cnw==
-X-Forwarded-Encrypted: i=1; AL+hErFFgraIM9pFmkv+TVDsPQOYvSmZyfBL6n85SSxhOusI0nHzjnB6okyFyrC77IbAPwBLhkdHk2YqP6u11OOZp6qjm5z59w==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGTv3wxFwHsN5or3sQILScLYw9iisdTl9CqICC6rggwBK77qNil
-	u8Cyup58JRjg/lkulyguV0z9bwG5d7etItGqpSPdUxI11WWmAQXJ613y
-X-Gm-Gg: AZFdTZc0dudQXg7I0YU920wxBJgqsvqrIUeI0FcE6hVa5oASzeucer2Zw4Yr0szlyZ+
-	5otPa4wBCrP/P4wBbg6i0sY3w6UJTyzPP7bwEb9UEsKaQfuETvjiB3xLubdxUersYgHV9+Bm5lA
-	zCUsy1mFuydpF+wgbzQC0rqhk0YdwYXBjt49y9Nx0BS3p0h7Vut34a6kUL8FG7BsRJfK1ShOnfn
-	OV9uQUpR0sVRiUKp4n1EVi9ATdhudVCquFBmuvG/P95GxCP4+eoiAnfkD8Mo389SfRN0Klbv6nX
-	JdEW3jZMwpffi1HH5O/MCk6kxWHxnMl3+rcMsa1huqRiP70OQKoQEEXuVwZ/hk9DFtwjCGlR9CF
-	tCKjfZJaweOVZepveYstzcOy4m880iWrbsHTNdstce8aMYuRS8l3Y0Qmlncr/XevHcGrDXErWLl
-	3rpNoleXUbAhDyswjMV76JdTzAJQK1njtUMhRX08kpA4BZVktEHoDC4viEWbNswYujaVeooHTL2
-	8JnFm8FufLDyXuwRFYHbe38tRJfaCnd1vpnxJiN+nZ9SMNRL848Q04cGEZCO/DkZtFL5cfB+hSJ
-	XsLegP5wBv9bB3245z4D7XSq953YkhIL9SCN+GXsXoOOiw6n9PimhuxW
-X-Received: by 2002:a05:690e:4797:10b0:679:f97f:fdf6 with SMTP id 956f58d0204a3-680501036f7mr1163989d50.66.1797002808031;
-        Fri, 11 Dec 2026 07:26:48 -0800 (PST)
-Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ebd31fbsm11847187b3.30.2026.12.11.07.26.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 07:26:47 -0800 (PST)
-Message-ID: <d66f2e9e-e29c-4238-8e96-b9be01ded28a@gmail.com>
-Date: Fri, 11 Dec 2026 10:26:46 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNH9AGqa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D46FE1F0156A;
+	Fri, 11 Dec 2026 16:23:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797006201;
+	bh=d8J8+t65eecGoPN1OgfGiuypnaNaRQkmRDJAUdTPo8U=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=hNH9AGqaF3FMnVS/OvjzifSpcvPfP87SJPWJcQcgO4E2fiIKIg/ftVAPPyUlcp3US
+	 EZh5NlrZcz3TeYNlRikQmvl9dladHTwdc+QwRUpJXkTe4EbQLPHyxGk+x69g+/MgEA
+	 +BV1zFNyHvelXdmFz5jIPuFGJ76eFU8lrDTb5bwUJzPbjJXKadq1DGsgCzYHP32Am8
+	 qF0DQHvmwkb63tSxOC53VTkT+Zq8U/GEfl2OAJShzQdkLrIuSUDsA0dMkzqvtBbhMY
+	 x7hv6xknMtgl/TrQOtA/Tzy5PHiYIVSN79tSAqJH54+jCY9kh7iKCsNyjMWozV6k6R
+	 Z4IOTNhLU/ekg==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 3F2F3F40066;
+	Fri, 11 Dec 2026 11:23:20 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Fri, 11 Dec 2026 11:23:20 -0500
+X-ME-Sender: <xms:eCMca7ff_bPktr7i3pEIdNdst8Zf_sl2wZN0id2PuYg4tNDQy5CAWA>
+    <xme:eCMca8B-WYQgeCkTua9wMRJFytwCv2TAJlDGEw6tE0K_wzaLJqaF6atxXBh19l05C
+    YvBf1PKMXpD43qE8KtfYLJ_k7n5P1-sIuvIeJyY5MKxwuswCLNWEm0B>
+X-ME-Proxy-Cause: dmFkZTGNUtryFHcPkfbQB5WzeEDoFFRJewlNVGyrIb7VMRpvVt2DbyZlGonDphX1DpJ3RD
+    O+MKUNiWrd/2QnmoMoJaVCG+QJqBxsRt3HSPzZNqqcL9vOdxM3Y2zoKMqvL2NVFLijclSh
+    HDCa436o4utuKV/lI5BP+4oZENWgjdZeh3CPb59ZfbN15BqgnouBOoD9KoT+dOcgHj6KpB
+    jr/oHsYhouDke2+rhyNWC6lpIubYqWecNZTjOw+7gq01hXRz/8n44ZrRZnhCBKy/sHQ8qt
+    TqYgdboFl6GaN9quP8yIY79bdkJ4RY+GZj8w8D8PH8ovechQsxDa1oRc/l4FXpf8NjfafI
+    A0FEenzRdlPx8eNyPA+VP5h82BYdWIW6IG1o0OEz8Kwwzp7sIhZgoYt1c07TyZ++Om39pg
+    9rQSgNs4mePK02LO8AqByGlzPOHn5w1YVNsxDhkTdRwd7TdvLTuPkQGVE2bBWn4k8V01w3
+    CMhikp840/tNNpZ8/g+SHa+RxlvKaQaMhuaAn3KN52cPF4xy7Mjbfi5Yhj0ahlewvmJjhQ
+    rCCvYe7ivOwHVoAYGqmt3Dm35IXcBWUghkHukIMZs6dekAIV69JbsS0svfm9IOCi9Fyx4Z
+    uOhuGeRZ6E37tu1QYTkarmmETgJV286VRuMCiFvRHBB8gT0TVvJAeQymDLyA
+X-ME-Proxy: <xmx:eCMca3HnuFPSzkyQ1XhvA13QCGoJIi7IGx-gozspRA_9p1wJdzSW8w>
+    <xmx:eCMcayIf9viu7dS5CqOjDoLQMrLjWhpx1WVMP5yo85a-pQASmNYM6A>
+    <xmx:eCMcazkDXf2HK8c1TjJteqzLkpWNIe6IhZmMNRB8RPFqVruii-HoKA>
+    <xmx:eCMcayTjoSY2qISlwiZ0V5YXTOO8Ss3YL3OYWMH_AYuvAfwQY5hAow>
+    <xmx:eCMca9IhGwoAKai9UprUh8x6enOVJdNh5Av-ed8g7wV1In3EE3hH-5ew>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 1DDCB780070; Fri, 11 Dec 2026 11:23:20 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: kernel-tls-handshake@lists.linux.dev
 List-Id: <kernel-tls-handshake.lists.linux.dev>
 List-Post: <mailto:kernel-tls-handshake@lists.linux.dev>
@@ -92,60 +77,81 @@ List-Unsubscribe: <mailto:kernel-tls-handshake+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kernel-tls-handshake+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net-next 1/4] tls: move the key install out of
- do_tls_setsockopt_conf()
-To: David Laight <david.laight.linux@gmail.com>,
- Martin Belanger via B4 Relay <devnull+martin.nvme.dev.gmail.com@kernel.org>
-Cc: Sabrina Dubroca <sd@queasysnail.net>,
- John Fastabend <john.fastabend@gmail.com>, Jakub Kicinski <kuba@kernel.org>,
- Chuck Lever <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
- Donald Hunter <donald.hunter@gmail.com>,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Hannes Reinecke <hare@kernel.org>,
- =?UTF-8?Q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
- Eric Biggers <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>,
- Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>,
- Alistair Francis <alistair.francis@wdc.com>, netdev@vger.kernel.org,
- kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org,
- drbd-dev@lists.linbit.com, linux-crypto@vger.kernel.org,
- linux-kernel@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>
-References: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
- <20261210-keyupdate-handshake-rfc-v1-1-42c927f5b26c@gmail.com>
- <20261211151111.4f0c9007@pumpkin>
-Content-Language: en-US
-From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <20261211151111.4f0c9007@pumpkin>
-Content-Type: text/plain; charset=UTF-8
+X-ThreadId: AXbWIPJgzrk7
+Date: Fri, 11 Dec 2026 11:22:58 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: Leo <i@hardrain980.com>, "Hannes Reinecke" <hare@kernel.org>,
+ "Alistair Francis" <alistair.francis@wdc.com>
+Cc: kernel-tls-handshake@lists.linux.dev
+Message-Id: <7a543133-693f-4ff2-ae2a-e0a2379fe253@app.fastmail.com>
+In-Reply-To: <20261210222957.983775-1-cel@kernel.org>
+References: <20261210222957.983775-1-cel@kernel.org>
+Subject: Re: [PATCH v4 0/3] tlshd: Fix a startup failure and PSK cipher selection
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
 
+On Thu, Dec 10, 2026, at 5:29 PM, Chuck Lever wrote:
+> tlshd exits during startup when the system crypto policy leaves its
+> SHA-256 or SHA-384 PSK cipher list empty. Leo hit the failure with a
+> policy that disables AES-128. tlshd has CHACHA20-POLY1305 in the
+> SHA-384 list, but TLS 1.3 uses that cipher only with SHA-256.
+>
+> Correcting the classification alone breaks 48-byte PSKs that do not
+> have an NVMe identity. tlshd uses SHA-256 with those keys but selects
+> the SHA-384 cipher list because of the key length. CHACHA20-POLY1305 is
+> the only SHA-256 cipher in the SHA-384 list, so tlshd has to select the
+> list by hash before CHACHA20-POLY1305 moves (patches 1 and 2).
+>
+> Each patch was tested with in-process GnuTLS handshakes that use
+> tlshd's priority lists, under the default system policy and seven
+> restricted cipher policies. The tests did not run the tlshd daemon, and
+> they did not exercise kTLS or NVMe/TCP.
+>
+> Review and testing are welcome, especially with NVMe/TCP and PSKs. Leo,
+> could you check that tlshd starts and completes handshakes with your
+> AES-128-disabled policy?
+>
+> ---
+> Changes in v4:
+> - Select the PSK cipher list by hash instead of by key length
+> - Return an error when no enabled cipher uses the PSK's hash
+> - Fix a leak of the priority string when a cache is not built
+> - Rewrite the subject and description of Leo's patch
+> - Link to v3: https://lore.kernel.org/r/20261210171203.26008-1-i@hardrain980.com
+>
+> Changes in v3:
+> - Log a debug message when a per-hash priority cache is not built
+> - Link to v2: https://lore.kernel.org/r/20261210165651.23248-1-i@hardrain980.com
+>
+> Changes in v2:
+> - Build a per-hash priority cache only when a cipher uses that hash
+> - Drop the AES-128-CCM-8 check
+> - Link to v1: 
+> https://lore.kernel.org/r/20261208134857.102401-1-i@hardrain980.com
+>
+> Chuck Lever (2):
+>   tlshd: Select the PSK cipher list by hash, not key length
+>   tlshd: Free the priority string of an unused PSK hash
+>
+> Leo (1):
+>   tlshd: Fix the hash classification of CHACHA20-POLY1305
+>
+>  src/tlshd/client.c |   8 ++-
+>  src/tlshd/ktls.c   | 130 ++++++++++++++++++++++++++++-----------------
+>  src/tlshd/server.c |   4 +-
+>  src/tlshd/tlshd.h  |   2 +-
+>  4 files changed, 87 insertions(+), 57 deletions(-)
+>
+>
+> base-commit: acdb0d7ba6260a855ac27ca38cb52b48ba3f6e12
+> -- 
+> 2.56.0
 
-On 12/11/26 10:11, David Laight wrote:
-Hi David,
+I've created PR #67 for these patches to kick off CI. Please post
+Tested-by and Reviewed-by to this list and I will update the PR
+accordingly.
 
-Thank you for the review.
 
-> I also think you could kill the 'update' flag by making the caller pass
-> crypto_info == NULL (or have I misread the code?).
-
-You read it correctly. The helper uses crypto_info only for
-tls_set_sw_offload(), which already takes NULL for the first install.
-RFC v2 will drop the 'update' argument: the caller passes NULL for the
-first install and the new key for an update. This also removes the
-int/bool mix.
-
-> This line isn't long enough to need splitting.
-
-On one line it is 84 columns. The block moved unchanged from
-do_tls_setsockopt_conf(). Without 'update ? :' it will fit on one line
-in RFC v2.
-
-> That code could go inside the other 'if'.
-
-Agreed. RFC v2 will set tx_conf and rx_conf inside the tx and rx
-branches.
-
-Martin
+-- 
+Chuck Lever

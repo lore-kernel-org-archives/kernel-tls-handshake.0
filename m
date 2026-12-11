@@ -1,107 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011528;
-	b=S8ubTgwMXTF+IZj4t7LXaXhRKVslUVNYVw3AEp3/+GAJXdMVh4gUCaKgg2JGv40hN5Nu
-	 ntl46P18PIJqcTv0L4eJJ0wtSEAzWNWj4vG9lOPuL2twvMHMuhCmrC/qshwn3ZqQfrWPn
-	 2F3nl7Quc4x3SqqNgr8eCrs7UzpZBA0w+FjbAFCetsYnw3uy9zLHRSfK6Etb0zItT7nh+
-	 LzA4BaCVEfaxaGCKeOzxwu1icFDuoN7kKXvEDFswz+8BAlImP44QZfnxKzEZ4m7ySv0Nu
-	 b/0UWFYGK3rQ4nSwld51cyjMjNO30F1rCenMY4dVWd6gU2gz3HFczLcsl6eRDo7EVfA==
+	t=1797013109;
+	b=CSsGNuAWKiF6VexORr2YwUz92PPenkt22PQwq5InjhEFrecSJVxtjWYqQcgj0VBNcALZ
+	 XnmUGm/titKQ513T/eFh3jFff5n+EDZpIbV4fYa+TIkgAPFKB6XCKhDi5zo9WwqH65Q2d
+	 S3knkL0i2c5GQZT1ymHXJ+vPeLFgZcQzvSyRQoCKCANHrUhpbtNx7H+pS3L3D5ysYhNQ5
+	 iyy44sIjmbyPoNic+h2/K+WO0eU+S0A01rz+STbJxV/4DmEjNrDMrqJBJpQSGQ2eQrbbs
+	 fwitjIRgjih8iko0qMbRjEkyPO2VP7+xZBnjXW48NYdnzWJ9ZJOdRApvCzPUdyOyDWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011528;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013109;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=akvgUybXAuyxBOr10jirbqrTdR3Bu5UDiv5Jmaxn8l0=;
-	b=baBkNsRDSqPzsYXouRbuNRn0mQeYjiad1cmxrEvji9NTJkGF0iKek7mhBp1qMZTjpm7z
-	 07/L2haelG9HlWMTfGmSstUFo+Epz6aT7qVI1+XQyNPTrGutNosdt/zvmBBcm2d9iVp7I
-	 MELg01/ClAJG/ZDEX5tG8n/OLwLkLM2e+yJWkg7O22xwxhyBM30rzM7Q+MaHJs1g6d1nb
-	 6GO9BQbn0oEgPm56AHl3l8QcoP6OOHotEcNEtdj8Cm6WyD7bUcCchoXkwl9gzm3OlzkoC
-	 NYAuOcxng3eOvwUNxYKz5rFjuO/0Q85QWQn1ePKeQQczIzgzlhyfOLXPcyqNHoxm0Vw==
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=VEwj9q5i4bIc0UHkxPuVF1fYWnx5z8Krbu8zdNTWQhw=;
+	b=gxJosIeWuZy3y4ZpWXGbnQ1WdqZ5CtwLooxVe/LNR2tn/QpHUXNNH1PtQ0guj2BthMz7
+	 wJKyMOlfC34yt9pPshDO8s7bVzyZpQXRUAMZ5z1Turdn0tYhj4qSn+tGy73gUY42esH9V
+	 kBf9U7gvDhQA0X/IRBvIhMQqLqQ3q8WfMBfxOQXUnsIuD5l/eIUgmUehJwfGFJbIptCsO
+	 KRcjAG9N2GZA7uQz0u8Yi/mdGKMcpeEC13g8CrLukGN7ou1VLXLPkJ1Nevc/Z1c1yAsle
+	 dNkM674Y7tRVO0BOr5qPf92EqMpv/hiGmaB3VCwQOZe2HA8yA+wGzCO9uPDOzpf21Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linbit.com;
-	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=vTOTLApa;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=hw6PnwCr;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE4160A2624
-	for <kernel-tls-handshake@lists.linux.dev>; Fri, 11 Dec 2026 17:52:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFE4160A2624
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE057606A31A
+	for <kernel-tls-handshake@lists.linux.dev>; Fri, 11 Dec 2026 18:18:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE057606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=vTOTLApa
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc20334795so11415735e9.3
-        for <kernel-tls-handshake@lists.linux.dev>; Fri, 11 Dec 2026 09:52:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=hw6PnwCr
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e62bd929acso551627b3a.1
+        for <kernel-tls-handshake@lists.linux.dev>; Fri, 11 Dec 2026 10:18:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1797011526; x=1797616326; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=akvgUybXAuyxBOr10jirbqrTdR3Bu5UDiv5Jmaxn8l0=;
-        b=vTOTLApa34TQZfhgGacs1jV1DMhbIxG8pjN2SSM2CmQAIGEs2bD/glaQomIL50B5Gc
-         1ZF9aQLUJlKEoKrPAFLaknVDBPrQp682jHTPYIjrhruMlrJ/+lP5EA6P+oH00zsSSHHN
-         yN41ETLTMkdugX1A7SCTtXWaS1dcCsMjk09EjUEHN8MT/qaoB/P/ezfhq6toxFgEUxRz
-         x0SobMk7InrIKICDXXd9cVqJQEo1AyXKTUwThsRJUhWm7dJXCi6Lpo/2W5f8LqIzE35h
-         3q9jcMOeGEO7MSqlLJYPJO30+XbJC2UjMrJk4HjMeNV0duyVAGAj1P+785VjcsQ44uNF
-         7sFA==
+        d=kernel.dk; s=google; t=1797013107; x=1797617907; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VEwj9q5i4bIc0UHkxPuVF1fYWnx5z8Krbu8zdNTWQhw=;
+        b=hw6PnwCrh+Guwe3pK70Cyccu0e3+2WnhYlwr15mugZbjh2KGljKJk+lwN0Jrn53+ao
+         NdgtWPqorhpWQyr2h2JVgk6imPaDJjXbc28HhSnsappp1z+eOaDZLYDQ4HIvKYdaOUmN
+         4op5pz2366gVy9qPjh6UMA7NzJ6e6hJMtdapZQGBJ5mvPl8ttcxQUqIXcqs8iitqiy9U
+         pZTA2yt7Mzg8pimtW2jQKQHw7wQU9Qp3VObaLE6/yi4eeC69S8gwot+wkGbHhUzMkBOE
+         DDXifRdLQalDk4pI4RmHlJnwOQFxDeg6sL/oHB5vLwYftZK8PXTsKtutM0ba5+QDWoJf
+         LT1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797011526; x=1797616326;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797013107; x=1797617907;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=akvgUybXAuyxBOr10jirbqrTdR3Bu5UDiv5Jmaxn8l0=;
-        b=ofmQorspLdYePibz8mWg5z1eAJF7q3MORn9IjOmAvORlJwmta0CTJryQ0JKoQMuTAv
-         L9mR5TFIY8RUPMEDgEa94cUmGvv5fHSje+e85IUo3sDkMYRQTXkN0QPWpf526fZLVVji
-         7cCWwFgFh+T9A8TEYXZZEx6E40dj0vVUPchHpF5lMvpzTwaB1hEB6fB9+ooL8yLZygDO
-         XY4rr2FHNNXhyCm5t6f2IdLdezxoOlRmf2/5uvLDG6YsEd/znFAJ8OecAgHCWfTz6pp+
-         QS+j3A03A1V8ktiYZICODY+CZGip/SKC1xUIv/88ndiW6UFOF9f0DcZvSTw3QpyF5cqL
-         CyTQ==
-X-Forwarded-Encrypted: i=1; AL+hErGDkhNkybqhtOudTMHc8PdiyYAJOMwrfTXTGbgf1QmcqyHrxsmeKMfrLy5R0zpmiX6kVa/joro13vZmN+84/gp99Lf/zw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8UNs6crPfz8p+HuyxeJbSUJ8Y8wlLh9WZqlFPbdBCJzf25WIR/
-	v+xX9FnLNx/Fe57UrAGyddH9FVMcs6UbDP0SQ5SZEWmTy7Y5KuKuoEMsjsgqBGNu2j0=
-X-Gm-Gg: AZFdTZcaemUFZcxVkjD64QttC4T5yxxS99AJVXUonOQg955QcxQC/1f7hjLuRk1kqg5
-	J6sX/vjtsMNLc74L5hS7DQxTSQtohR2Y+Qv1/MHCAKJUESr8h93BRlUiJM2XkRFw82FdMLsgyR4
-	U7jbYCBM1T/VXXH3/Tay1f2kUnm3OzSp94EyRg1fbJbZPOELCkzQ3hFWHBizTN0Z1U/LyLmMaWu
-	Rwk/Wq+MNKqpkOV/I/yJUGCMyiFLgSC8t/2DITu1nwHyFBfm716ntF1hvwvBDgFUPy5sVmxaA6c
-	4Oc1GwSc8Fe6IySZkMPRm+R//gAngxa0XH3BR6Ncjmc1fNvezOTcZTH85HIyiCuvKPSCHWozFCC
-	1lYp02FAMW+Hb05uCVJ3LxMnUO6GvZ05mnMibeU9Ut5Ro02uaRE/zx8m2WmSYV9+VgLe7Z/co5z
-	P0CPVri0MB6PN5BKGLXbGFp8ZSPt/leFWAKF2qMWFDqYtxkX0oZqfSRVoQDlHJ3YVlx2ecolCn2
-	Cj9WojM1gLieTyiHjK8wMyc9xFiiTvRa4LsVL+fLbi+cP0x0uDjjSgTf4EVAPLDv2IahFOdJJ5q
-	OLpXxfJGwwxWfCGdR+07z/5LUKnkpP5BZJ3Si2MgQWYQtkUeimJpLj5H1cN6d3QymeJwKtsFJQ=
-	=
-X-Received: by 2002:a05:600c:34c3:b0:4bc:696:ee71 with SMTP id 5b1f17b1804b1-4bc27b82c12mr63695795e9.23.1797011526178;
-        Fri, 11 Dec 2026 09:52:06 -0800 (PST)
-Received: from linbit.com (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a781f4asm64871345e9.6.2026.12.11.09.52.03
+        bh=VEwj9q5i4bIc0UHkxPuVF1fYWnx5z8Krbu8zdNTWQhw=;
+        b=DU8qPyDkdNkl1WNJhmjQMsxS0EHmuFFfzCcd7eT0nMGqtVgUB29bpgEFrFVlbQRtQ/
+         NbdoqpjDCurbRSNwKyzFa3FN9DojIyeKGDbVrX4EuZ9rpdKYPDzvCrT+/CnRnhBu0ckN
+         55hi8mehz4ZrEwhy7CfQLSt6am0R6iQtBnSggAhURzhMe2+mYJ0TJxnGmv1zJcZVdwsI
+         t59LAOrvqFhqfXyhekLo/Z9ToCBAxlIcHvfzQQAJoI9Ioq6nuVMkDqFRJlulKc7P3VRK
+         Yu3HkB0F/Zt+v/5RPckIrCLPQ2UAeEG5GSGLZyWS0NdLsGISViFRY5oOnPjZNl5UR+yv
+         Drow==
+X-Forwarded-Encrypted: i=1; AL+hErHI0o07fvwyn/BM77MkWVYvSiroefoIkS6tM4ju0Vrb2ckV+RLOZDdt8wzWdRamfR6+mHaLxQtKEw4ZKbh6trOmkOiv0g==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHLeuWaszbbGIn3PnVCQMg10QfCeAWKZgOB0CVAae2N5WBHXq1i
+	rISjbdDCFa37eYg5f50e/4bMgwJXY9n6mrDfjVTbr2Q0SvPSjIogsEA8qzK6C9MrFO4=
+X-Gm-Gg: AZFdTZfAZXT37GTi4fh33qGTcv+5/bicKyqcZcwUcxCtKBHCPr4UJaL+LdqJj2NTz35
+	xKFbgH/cXyKnWdPIuJRJ0Xdtis7zShq4oKHJa0M9Gw7iu9/K00bizQCbJBUZUwpyOrHlHbobeaH
+	4MHIvdt6II9ZopigLkKrWQrHxQDK0/D0DlQ8XrNnKJFjkRcFEc1d7a4n6Z3D61GIeWZicQ3Y8dq
+	HKsw2bMU7QGXp66lLKiHA3zW3URSpoVPyWY8i+pJX8sGeU8K9xOkrVf1oCsvz40n7BnOaSzs/Xk
+	Qvg8tVqiYlrIOYACyh+O9HLD9xJrQL89tQgFKe4kjlAmXuL6vf698rHHCrTIZ9ppBNA6HSMtNT/
+	6c56pR1tEvqb165XFvQ5cK2SNdDx1546CDAvrc04cFkbfmEa1YdyupnMw+TmVgN5hPMK1bs84eU
+	WOmD7gpitbC96gitqxIGTrpb4UOqby8AioCV26kdB2w5kCsw7oe1bPZtXGoJa9jLFhE5YOBu6lG
+	8CJ8v5y+U5mwohgK7LBFleab/qqTgCpxTh5GtxPXyIBBmYlqtx2RGsVVRXFFE+T/9AcozsbT34J
+	WGIBw92mLCm0a1WaiHjbTgJPaRLJC76yNz/5sOSLjbWGkDqrUlRvVVy7/Mmd67y7SerUQHDEGOA
+	iWt6ErSUWvvpuC0bgdZzgeLq/zqce+AGU4QB9foUSscDsYP7J
+X-Received: by 2002:a17:90b:2d07:b0:3b0:a9de:9884 with SMTP id 98e67ed59e1d1-3b8ba834a49mr3024328a91.40.1797013107081;
+        Fri, 11 Dec 2026 10:18:27 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3ba213sm2983203a91.2.2026.12.11.10.18.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 09:52:05 -0800 (PST)
-From: =?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: drbd-dev@lists.linux.dev,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Philipp Reisner <philipp.reisner@linbit.com>,
-	Lars Ellenberg <lars.ellenberg@linbit.com>,
-	=?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
-	Chuck Lever <cel@kernel.org>,
-	kernel-tls-handshake@lists.linux.dev,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org
-Subject: [PATCH v6 06/21] net/handshake: allow the DRBD TCP transport to enable NET_HANDSHAKE
-Date: Fri, 11 Dec 2026 18:51:31 +0100
-Message-ID: <20261211175147.688458-7-christoph.boehmwalder@linbit.com>
-X-Mailer: git-send-email 2.56.0
+        Fri, 11 Dec 2026 10:18:26 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
+Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>, 
+ Lars Ellenberg <lars.ellenberg@linbit.com>, Chuck Lever <cel@kernel.org>, 
+ kernel-tls-handshake@lists.linux.dev, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+ Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
+ Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, nvdimm@lists.linux.dev, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+ Donald Hunter <donald.hunter@gmail.com>
 In-Reply-To: <20261211175147.688458-1-christoph.boehmwalder@linbit.com>
 References: <20261211175147.688458-1-christoph.boehmwalder@linbit.com>
+Subject: Re: [PATCH v6 00/21] drbd: DRBD 9 rework
+Message-Id: <179701310545.224513.4553994912975101578.b4-ty@b4>
+Date: Fri, 11 Dec 2026 11:18:25 -0700
 X-Mailing-List: kernel-tls-handshake@lists.linux.dev
 List-Id: <kernel-tls-handshake.lists.linux.dev>
 List-Post: <mailto:kernel-tls-handshake@lists.linux.dev>
@@ -111,38 +109,73 @@ List-Unsubscribe: <mailto:kernel-tls-handshake+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kernel-tls-handshake+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.15.2
 
-NET_HANDSHAKE is available only to the subsystems it lists: the SUNRPC
-client and the NVMe/TCP host and target. The DRBD TCP transport uses
-the handshake API for TLS-encrypted replication in the same way as
-NVMe/TCP: its BLK_DEV_DRBD_TCP_TLS option selects NET_HANDSHAKE.
 
-Add BLK_DEV_DRBD_TCP to the list, as NVME_TCP is there for
-NVME_TCP_TLS. Otherwise that select would enable NET_HANDSHAKE with
-an unmet dependency.
+On Fri, 11 Dec 2026 18:51:25 +0100, Christoph Böhmwalder wrote:
+> As discussed in [0], this is the DRBD 9 rework series, for
+> for-7.x/drbd and linux-next, and later the block tree.
+> 
+> The in-tree driver is DRBD 8.4. Development has continued out of tree
+> as DRBD 9 [1] for more than ten years, and the two have diverged a long
+> way. This series brings the in-tree driver up to DRBD 9: multi-peer
+> replication, a transport abstraction with a TCP transport, the new
+> state machine and meta-data format, and an optional DRBD 8.4
+> compatibility layer. The patches are grouped by topic. Some of them are
+> large, because they replace most of a file.
+> 
+> [...]
 
-Signed-off-by: Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
-Link: https://patch.msgid.link/20261206233942.344522-7-christoph.boehmwalder@linbit.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
----
- net/Kconfig | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Applied, thanks!
 
-diff --git a/net/Kconfig b/net/Kconfig
-index 76ab44aa439a..db53f7474b7f 100644
---- a/net/Kconfig
-+++ b/net/Kconfig
-@@ -92,7 +92,7 @@ source "net/xdp/Kconfig"
- 
- config NET_HANDSHAKE
- 	bool
--	depends on SUNRPC || NVME_TARGET_TCP || NVME_TCP
-+	depends on SUNRPC || NVME_TARGET_TCP || NVME_TCP || BLK_DEV_DRBD_TCP
- 	default y
- 
- config NET_HANDSHAKE_KUNIT_TEST
+[01/21] drbd: mark as BROKEN during DRBD 9 rework
+        commit: 894be69a45c91af298f126c713b9f61ba8ef3505
+[02/21] drbd: extend wire protocol definitions for DRBD 9
+        commit: 35ebcc2cdce61b940fb54a178f055fbdfe79a174
+[03/21] drbd: introduce DRBD 9 on-disk metadata format
+        commit: 6a6d50ffb66833017ba5cf7daad2977b7bb6841a
+[04/21] drbd: add transport layer abstraction
+        commit: b45a1a6de49aad806dbf91d81f74e89e13677dc1
+[05/21] drbd: add TCP transport implementation
+        commit: 51f6f616c5e0815adaf80949d063c9c62e63b984
+[06/21] net/handshake: allow the DRBD TCP transport to enable NET_HANDSHAKE
+        commit: a2a3e16f2b4298d2b33aa4ca64e30e3be84d82ca
+[07/21] drbd: add DAX/PMEM support for metadata access
+        commit: 4a24085dd66565ebdf65887cfb7e2486630eed4a
+[08/21] drbd: add optional compatibility layer for DRBD 8.4
+        commit: 1004a2b661ad003fadcae1578c3ecd988369043b
+[09/21] drbd: add application/resync IO synchronization documentation
+        commit: 3bca0312a83ba03c85b0a6e723d9a15047008be7
+[10/21] drbd: rework sender for DRBD 9 multi-peer
+        commit: 4412307386aeae6fdcc2f8246bad8021e9039a58
+[11/21] drbd: replace per-device state model with multi-peer data structures
+        commit: cd4fd315fbfa1b3918ab6e8aa4573a1cec9d646a
+[12/21] drbd: rewrite state machine for DRBD 9 multi-peer clusters
+        commit: 398e6c7c2c0ef7cd3a0afe3400ff43ceeb35e287
+[13/21] drbd: rework activity log and bitmap for multi-peer replication
+        commit: 466cdf600e8f687250cf0f0839839fa59f4528a3
+[14/21] drbd: rework request processing for DRBD 9 multi-peer IO
+        commit: 84026f05c0515223f161d20891e8a655e3f223f4
+[15/21] drbd: rework module core for DRBD 9 transport and multi-peer
+        commit: 0375d719bbc305ec56da236a3673dc6719f1b0a0
+[16/21] drbd: rework receiver for DRBD 9 transport and multi-peer protocol
+        commit: 51f1a95480b8f08c0f887bf02cef4a4be9d786cc
+[17/21] drbd: rework the netlink core for DRBD 9
+        commit: 4e54202c982ab38e927d14a2592dff07d364a2c8
+[18/21] drbd: serve the "drbd" genl family at version 1 for existing userspace
+        commit: d4a205c7379a7da8af6571c5f62a5b6b6e7bbf0b
+[19/21] drbd: add the "drbd2" genl family
+        commit: 1af33f80c430fa50587dc9bd885a5f8ac49bfea2
+[20/21] drbd: update monitoring interfaces for multi-peer topology
+        commit: b973b4ece519a2754767d53ffbb288dd1ac30fbc
+[21/21] drbd: remove BROKEN for DRBD
+        commit: 28528f9c58dca69b99afa308e9e0f5b64693d7a2
+
+Best regards,
 -- 
-2.56.0
+Jens Axboe
+
+
 

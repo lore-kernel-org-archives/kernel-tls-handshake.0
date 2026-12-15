@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347113;
-	b=F5kZSXtOO1o3WQi/xwU/clpHJ/+3L0bLK7Oln1i8JKpvyHBo2xnl8VKj4JkcUd69m+Xp
-	 UX/9o0w0RUmsCs66BlOqvkgHDkMrUt8Z50RlqRlDaFklUK3ucLpT01JN2tV259K0gTeUb
-	 M/xjyDLlSLokdWTysOnA0sgr/zBPSWKb/JSpTvrt5cS1OVXnKpw6AOkOZIRyuiqBtGxth
-	 fMdYDAfXI1ffU01hvKMx33v7J6roo3LH61+tX5y0nDUgvAd/EkA+AzQoDUkkdbfCf8sj6
-	 07CM5m5OGP+7NmkGzmpZZ2qiSeYqbhF1+MBKjYwsE39jd7qQVPBlNoGG0pQx2Ba/wPg==
+	t=1797347116;
+	b=TLvLRWKmoWnL9krxHeMBLXUvYHEiCjzXBfMjIrCz8etjUc60VVud6VK/gym1PNwEdLd9
+	 4tanS9q1Gl25BDxbTDXuegK1f2bI3UATw7RC/MATFqQo1QhNOveqfOX1WdBcowepDka5j
+	 kUhd/usxvAmpP7C6UJ63p/ok9KlT1P8FsO+spPKHouLiLD2oekSnF2UjUe/dbZ1Yy2xyh
+	 nmZlF4OBrhDlvKkBZsQyPvBIL0RzI4IiKCjhlm90HznooXF3d/8A1x1LIZKEK89EA9gY/
+	 //J7aUcAHScwh1QxdCboYeSrfZVYVrB75Zh60HAHJwfc/RW1L+qfQFiKB/m0SgGQAkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347116;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=B1651zNPn1nESdG7CODYwTWSusT/n1WnD/PXOa61HII=;
-	b=5VC+Mb8eycdJRxs+pKrWP2jnfE2f06Wvp3BMryHH5opiiRg3e/Y8x0eAovrSPfHC3xMx
-	 kssCc6kteEFcTUlKp6W8A/0KhLpOKOApVYR5TNg+30oOv7jEMXmn8HW2qR1jW24eAch9m
-	 p6+ItLlm/GBiMBwQmAPWuTmQPL4ZemLC5O9DWqpZqU3yerxUQwLOZhdAtjGuZRpB7Rt3i
-	 xeJRtVLpdjNSsdRDXlpnNsJTiLg6z0uLRM/+EGkDbGbakGermtx0HKCFQLb5Wx7pIDjbn
-	 0ICzguxOitGDe1BmgBTjWAH+Y/AhFiXFFux0KD8eK5QeNWJocjalyzmNrt4ztJlu/Kw==
+	bh=tOcD8XADXlXrU0v7+rYzD8gszeBn2+gVnfDWOBMkoZA=;
+	b=gQMfXFyja2++NCLAILK837XmfjkvRfj/y+6UKMgC0sfuDd2EFUzJO8ZjNRskziWcNpxe
+	 mTD/pUbwd8I9Sdjz8NlI468K6TzcwGdd2PDxDkdI48KmDoXuBYpg9mFyLQ236/E4H9oDj
+	 cvsCAGo1pLDvKCSvroBxSiTnxWclV2xb2+yDJsBtpgBPHoRM54SaHF/PpuyaX/Iptrg67
+	 868iM9aBkLtbOR+djtQaHGU4ync963TQmrXPp+XSS728NQZ+5XU+dzqG3EtRS8n/ZN+eN
+	 3ism/HuFnofgPAPNCa6MsXTWUBp/sMxLXeZrR7SddJX1iZBngo5ZCHNbKzDlB90HQdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jh22pED8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NmzQHo+F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A7F1606A684;
-	Tue, 15 Dec 2026 15:05:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A091F606A697;
+	Tue, 15 Dec 2026 15:05:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jh22pED8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A39591F01564;
-	Tue, 15 Dec 2026 15:05:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NmzQHo+F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5A6D1F01567;
+	Tue, 15 Dec 2026 15:05:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797347113;
-	bh=B1651zNPn1nESdG7CODYwTWSusT/n1WnD/PXOa61HII=;
+	s=k20260515; t=1797347116;
+	bh=tOcD8XADXlXrU0v7+rYzD8gszeBn2+gVnfDWOBMkoZA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jh22pED86eekQdz3KUjvwSyLbJnUvsnBQaIX06oBo4TTSLp0+CU4VWQ0ZenLBBVc6
-	 rm8DCQeqc1zC50MmdX8KzihhesNW6rmZV6pA0agx3CP//Xej1OAgc+cCIKRxfBk/jt
-	 WvCedYwYGflPJJRliMM+0V8Ivia0BWNeXMxdt2ZXEdyoVEhg3fQ8IQeKGuI+VdYE27
-	 WE++HFrWkIK/PpHpfqoLQdcUlAzlenkKwCMyE+Tc3HrOpEM758eC9rqyc9RkLb8dDQ
-	 unyQz2yAl5yt87ywdwdDTBVdPzbHVQblqWFTfoCQnkHgI1SmYj4YVH5ew+jYHNqLrt
-	 07cDPL7ZrpUdg==
-Subject:
- Re: [PATCH net-next 09/15] quic: support bind/listen/connect/accept/close()
+	b=NmzQHo+FysbB77UfEY/DUeDwk9e8ACeXUfqATlf5SeSHI8/oP69vQ79UaB/15/haQ
+	 p+CYgleJHYLFZEIv1lvQCZslyXTKIxDO1b62IgbvsBJOfKExIR/98vEkmz57F9hWlD
+	 yfFK4TIBxxavWcyV/6p7qH1l/X3YKYVNGEBGob1fMHvRFPcuNEWBLzIuqJJoQSnekT
+	 s4+irRl7LOPkaQIxZu5AQWB9cgTR7gLgFUQS+ywneI88zzFL7Ix2+6fI/jbfCoYEbq
+	 3FRUzznpva6kfjGY3xFWRDRpqUNWvusVmdUCJ/8U2Vm5G+/DJb6zfFILfIxTBFh0w7
+	 v8d6Nz5GRX01g==
+Subject: Re: [PATCH net-next 10/15] quic: support sendmsg() and recvmsg()
 From: netdev-bot+sashiko@kernel.org
 To: lucien.xin@gmail.com
 Cc: netdev@vger.kernel.org, quic@lists.linux.dev, davem@davemloft.net,
@@ -59,10 +58,10 @@ Cc: netdev@vger.kernel.org, quic@lists.linux.dev, davem@davemloft.net,
  sd@queasysnail.net, marcelo.leitner@gmail.com, daniel@haxx.se,
  andrew.gospodarek@broadcom.com, mef@scarletmail.rutgers.edu, paul@jakma.org,
  kuniyu@google.com, hangbin.liu@linux.dev
-Date: Tue, 15 Dec 2026 15:05:10 +0000
-Message-ID: <179734711020.3136.11255411261973837395@kernel.org>
-In-Reply-To: <2669ef6a72ee8334b3066519943062c8f3ab1e15.1797120240.git.lucien.xin@gmail.com>
-References: <2669ef6a72ee8334b3066519943062c8f3ab1e15.1797120240.git.lucien.xin@gmail.com>
+Date: Tue, 15 Dec 2026 15:05:13 +0000
+Message-ID: <179734711345.3136.8086115384232246041@kernel.org>
+In-Reply-To: <5001703e3cd0f5fbea7970b1aa83e23a89d3e1c3.1797120240.git.lucien.xin@gmail.com>
+References: <5001703e3cd0f5fbea7970b1aa83e23a89d3e1c3.1797120240.git.lucien.xin@gmail.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -76,10 +75,10 @@ List-Owner: <mailto:kernel-tls-handshake+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 12 potential
+Thank you for your contribution! Sashiko AI review found 13 potential
 issue(s) to consider.
 
-Critical: 0 · High: 2 · Medium: 10 · Low: 0
+Critical: 0 · High: 2 · Medium: 7 · Low: 4
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -87,784 +86,1252 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] quic_accept() can return an accepted socket whose refcount is
-  one lower than the number of real holders.
-- [High] quic: unreset packet->path on listen(0) corrupts connect()
-  routing and unhashing
-- [Medium] The new exemption in quic_flow_route() lets an AF_INET6 ::
-  source route to an IPv4 destination.
-- [Medium] The commit message says: "If no ALPNs are set before listen(),
-  the listening socket will only be able to accept client connections…
-- [Medium] quic_listen_sock_lookup() skips the hlist_nulls restart check,
-  with the comment "a listen sk can not rehashed".
-- [Medium] The quic_accept() error path tears down a socket that is
-  already visible to lookups, without holding its lock.
-- [Medium] connect() on an IPv4 (or dual-stack IPv6) QUIC socket accepts
-  a limited broadcast address (255.255.255.255) or a subnet-directed…
-- [Medium] quic_accept() creates the accepted socket with sk_clone() and
-  never calls a connection-request or child-clone LSM hook, such as…
-- [Medium] quic: missing sk_family and ipv6_only_sock checks for
-  SO_REUSEPORT in quic_hash()
-- [Medium] quic: missing sk_dev_equal_l3scope() check in
-  quic_v6_get_user_addr()
-- [Medium] quic: lockless u64 and state/err reads in quic_inet_poll() and
-  quic_outq_wspace()
-- [Medium] quic: incomplete address, route, and timer rollback on
-  quic_connect() error paths
+- [High] quic: zero-length datagram sends bypass memory accounting in
+  quic_sendmsg()
+- [High] quic: quic_outq_stream_append() exposes O(M^2) flist walk under
+  lock_sock()
+- [Medium] In quic_sendmsg(), the handshake (QUIC_HANDSHAKE_INFO) send
+  path checks crypto->send_ready for the requested level only once,…
+- [Medium] quic_wait_for_send() and quic_wait_for_stream_send() call
+  prepare_to_wait(sk_sleep(sk), &wait, TASK_INTERRUPTIBLE) and then…
+- [Medium] quic: unconditional quic_write_space() wakes DEFINE_WAIT
+  sleepers on every ACK
+- [Medium] quic: quic_sendmsg() opens streams before rejecting zero-byte
+  non-FIN sends
+- [Medium] quic: early -EPIPE in quic_msghdr_parse() triggers SIGPIPE on
+  handshakes
+- [Medium] quic: signed underflow hangs explicit stream waits in
+  quic_wait_for_stream()
+- [Medium] net/quic: missing sk_write_space() wakeup in
+  quic_frame_reset_stream_process()
+- [Low] On each frame-creating send path, quic_sendmsg() reserves
+  forward-alloc memory with sk_wmem_schedule(sk, len), where len is…
+- [Low] The new UAPI struct quic_stream_info (include/uapi/linux/quic.h)
+  has a `__u32 reserved` field.
+- [Low] The commit message is the only detailed description of the new
+  sendmsg() UAPI; the later Documentation/networking/quic.rst patch has…
+- [Low] quic: quic_sendmsg() leaks msg_flags stream flags over
+  QUIC_STREAM_INFO
 
 --
 
-quic: support bind/listen/connect/accept/close()
+quic: support sendmsg() and recvmsg()
 
-This patch adds bind(), listen(), connect(), accept(), poll(), close()
-and shutdown() for QUIC sockets. It adds user address parsing, hashing
-for listen and regular sockets with SO_REUSEPORT support, and creation
-of accepted sockets via sk_clone() sharing the listener's UDP tunnel
-socket.
+This patch implements quic_sendmsg() and quic_recvmsg() for QUIC sockets.
+sendmsg() handles handshake (CRYPTO), datagram and stream messages. It
+parses the QUIC_HANDSHAKE_INFO and QUIC_STREAM_INFO cmsgs and waits for
+stream credit and send buffer space. recvmsg() delivers handshake,
+datagram, stream and event frames from the receive list, along with the
+matching cmsg or msg_flags.
 
-> The ALPNs for sockets are configured via a socket option (added later)
-> prior to calling listen(). If no ALPNs are set before listen(), the
-> listening socket will only be able to accept client connections that
-> do not specify any ALPN.
+> sendmsg() returns the number of bytes accepted by kernel or -1 in case of
+> an error.
+
+[Severity: Low]
+The commit message is the only detailed description of the new sendmsg()
+semantics. The quic.rst added later in the series doesn't cover errno or
+signal behaviour. Could the following user-visible behaviours be
+documented?
+
+- quic_wait_for_stream_send() returns -ENOSPC when the stream's own
+  flow-control quota is exhausted. quic_sendmsg() converts it to -EAGAIN
+  when no QUIC_STREAM_INFO cmsg was supplied, so the same state produces
+  a different errno depending on whether the cmsg is attached.
+
+- quic_sock_send_stream() returns -EINVAL immediately when a stream open
+  goes beyond the peer's limit while the app send keys are not ready
+  (0-RTT). That is indistinguishable from a malformed stream ID, and
+  MSG_QUIC_STREAM_DONTWAIT has no effect there.
+
+- A zero-length handshake send, or a zero-length stream send without
+  MSG_QUIC_STREAM_FIN, returns -EMSGSIZE.
+
+- sk_stream_error() is only called when
+  !has_hinfo && !(flags & MSG_QUIC_DATAGRAM). On a closed socket,
+  handshake and datagram sends return -EPIPE without SIGPIPE, while
+  stream sends raise SIGPIPE unless MSG_NOSIGNAL is set.
+
+> diff --git a/net/quic/socket.c b/net/quic/socket.c
+> index 439608b0eed44..98ad8b9e942d8 100644
+> --- a/net/quic/socket.c
+> +++ b/net/quic/socket.c
+> @@ -755,15 +755,765 @@ static void quic_unhash(struct sock *sk)
+
+[ ... ]
+
+> +		case QUIC_STREAM_INFO:
+> +			quic_copy_common(sinfo, sizeof(*sinfo), CMSG_DATA(cmsg),
+> +					 cmsg->cmsg_len - CMSG_LEN(0));
+> +			if (sinfo->stream_flags & ~QUIC_MSG_STREAM_FLAGS)
+> +				return -EINVAL;
+> +			*has_sinfo = true;
+> +			break;
+
+[Severity: Low]
+The new struct quic_stream_info has a __u32 reserved field, but
+quic_msghdr_parse() only validates stream_flags. Should a non-zero
+sinfo->reserved be rejected with -EINVAL?
+
+As written, current kernels accept any value there. The field then can't
+be given a meaning later without changing behaviour for binaries that
+never zeroed it.
+
+[ ... ]
+
+> +/* Wait until send buffer has enough space for sending. */
+> +static int quic_wait_for_send(struct sock *sk, long *timeo, int len)
+> +{
+> +	DEFINE_WAIT(wait);
+> +	long vm_wait;
+> +	bool wspace;
+> +	int err = 0;
+> +
+> +	for (;;) {
+> +		prepare_to_wait(sk_sleep(sk), &wait, TASK_INTERRUPTIBLE);
 
 [Severity: Medium]
-Is this description accurate?
+All four new wait loops (quic_wait_for_packet(),
+quic_wait_for_stream(), quic_wait_for_send() and
+quic_wait_for_stream_send()) sleep on sk_sleep(sk) with a plain
+DEFINE_WAIT(), so autoremove_wake_function() wakes them for any key.
 
-In quic_packet_get_sock(), the final listener lookup uses an empty
-alpns:
+On every newly acked packet, quic_outq_psent_sack_frames() calls
+quic_outq_data_wfree(), which does:
 
-    sk = quic_listen_sock_lookup(skb, &daddr, &saddr, usk, &alpns);
+	if (sk_stream_wspace(sk) > 0)
+		sk->sk_write_space(sk);
 
-In quic_listen_sock_lookup(), that makes every listener on the address
-and port match:
+quic_write_space() then calls wake_up_interruptible_sync_poll() with
+EPOLLOUT whenever skwq_has_sleeper() is true. Nothing checks
+SOCK_NOSPACE, and none of the new loops sets it.
 
-    alpn_match = (!alpns->data || !quic_alpn(tmp)->len);
+Doesn't this mean a thread sleeping here in quic_recvmsg() on a
+full-duplex connection is woken on every ACK, takes lock_sock(), finds
+recv_list still empty and goes back to sleep?
 
-ALPN is only checked again in quic_packet_listen_process(), and only
-when quic_alpn_demux_key is enabled. quic_hash() enables that key only
-when some listener has ALPNs configured.
+A sender blocked on stream or connection flow control in
+quic_wait_for_stream_send() is also woken on every ACK, even when
+quic_outq_wspace() hasn't changed. The same goes for
+quic_wait_for_stream(). With several threads on one socket, that is a
+steady stream of wakeups and lock_sock() contention on the ACK path.
 
-Even then, quic_listen_sock_switch() returns false when no listener
-matches the client's ALPN, so the packet stays on the listener that was
-picked first.
+TCP only reaches sk_write_space() from tcp_check_space() when
+SOCK_NOSPACE is set. __skb_wait_for_more_packets() uses
+receiver_wake_function() to ignore wakeups without EPOLLIN.
 
-So an ALPN-less listener seems to accept clients that offer an ALPN. The
-kernel ALPN matching works as a steering hint, not a filter. Should the
-commit message be reworded, or is filtering intended here?
+Would it make sense to set SOCK_NOSPACE before sleeping in the send
+waits and gate quic_write_space() on it? And to filter on the poll key
+in quic_wait_for_packet()?
 
-> diff --git a/net/quic/family.c b/net/quic/family.c
-> index 61fc730d2a415..9e118da14df59 100644
-> --- a/net/quic/family.c
-> +++ b/net/quic/family.c
-> @@ -266,6 +266,125 @@ static u8 quic_v6_get_msg_ecn(struct sk_buff *skb)
->  	return (ipv6_get_dsfield(ipv6_hdr(skb)) & INET_ECN_MASK);
+[ ... ]
+
+> +		wspace = (len <= sk_stream_wspace(sk));
+> +		if (wspace && sk_wmem_schedule(sk, len))
+> +			break;
+
+[Severity: Medium]
+Is it safe to call sk_wmem_schedule() here, after prepare_to_wait() has
+set TASK_INTERRUPTIBLE? It can end up in a memcg charge:
+
+sk_wmem_schedule()
+  __sk_mem_schedule()
+    __sk_mem_raise_allocated()
+      mem_cgroup_sk_charge(sk, amt, gfp_memcg_charge())
+
+gfp_memcg_charge() returns GFP_KERNEL in process context. When the
+socket's memcg is over its limit, the charge can enter memcg reclaim or
+OOM handling and sleep while the task state is not TASK_RUNNING.
+
+These loops are entered right after an sk_wmem_schedule() failure, which
+is when memcg reclaim is most likely. On CONFIG_DEBUG_ATOMIC_SLEEP
+kernels, wouldn't this trigger the "do not call blocking ops when
+!TASK_RUNNING" warning? It would also reset the task to TASK_RUNNING, so
+the following schedule_timeout() returns at once.
+
+quic_wait_for_stream_send() has the same pattern. TCP only checks
+sk_stream_memory_free() in its wait condition. sctp_wait_for_sndbuf()
+does the same as this code, so the pattern seems to come from SCTP rather
+than being safe by design.
+
+[ ... ]
+
+> +		crypto = quic_crypto(sk, level);
+> +		if (!crypto->send_ready) {
+> +			/* Cannot send until crypto keys are ready. */
+> +			err = -EINVAL;
+> +			goto err;
+> +		}
+
+[Severity: Medium]
+quic_sock_send_stream() runs before the !msg_len check below. Take a
+zero-length sendmsg() with MSG_QUIC_STREAM_NEW set and
+MSG_QUIC_STREAM_FIN clear. It can block in quic_wait_for_stream() and
+send STREAMS_BLOCKED. It then goes through quic_stream_get() ->
+quic_stream_create().
+
+That allocates and hashes the new stream, and for an explicit ID also
+all lower IDs of the same type. It advances next_*_stream_id, counts
+the streams against the peer's MAX_STREAMS limit and overwrites
+streams->active_stream_id.
+
+The !msg_len check then fails the call with -EMSGSIZE, and none of this
+is undone. The stream stays in QUIC_STREAM_SEND_STATE_READY and keeps
+its concurrency slot for the life of the connection. For an
+automatically assigned ID, the caller is never told which stream was
+opened.
+
+The handshake path rejects !msg_len before touching any state. Could
+the zero-length check for the stream path be moved above
+quic_sock_send_stream()? It only depends on msg_len and
+sinfo.stream_flags, and both are known once quic_msghdr_parse()
+returns.
+
+[ ... ]
+
+> +		while (iov_iter_count(&msg->msg_iter) > 0) {
+> +			if (sk_stream_wspace(sk) < len ||
+> +			    !sk_wmem_schedule(sk, len)) {
+> +				if (outq->force_delay) {
+> +					/* Push buffered data if MSG_MORE was
+> +					 * used.
+> +					 */
+> +					outq->force_delay = 0;
+> +					quic_outq_transmit(sk, gfp);
+> +				}
+> +				err = quic_wait_for_send(sk, &timeo, len);
+> +				if (err) {
+> +					/* Return error only if nothing sent. */
+> +					if (!bytes)
+> +						goto err;
+> +					goto out;
+> +				}
+> +			}
+
+[Severity: Medium]
+Can the keys for this level be discarded while quic_wait_for_send() has
+the socket lock dropped?
+
+send_ready is only checked once, before the loop. While the sender
+sleeps, the user does not own the socket, so incoming packets are
+processed directly. On the client, a HANDSHAKE_DONE frame leads to:
+
+quic_frame_handshake_done_process()
+  quic_outq_space_discard(sk, QUIC_CRYPTO_HANDSHAKE, gfp)
+    quic_outq_control_list_purge(sk, level)
+    quic_crypto_discard(quic_crypto(sk, level))
+
+A Handshake packet that discards the Initial space does the same for
+QUIC_CRYPTO_INITIAL. On the server, a setsockopt() from another thread
+that completes the handshake can do it too.
+
+After lock_sock() returns, the loop keeps creating CRYPTO frames at this
+level. It advances crypto->send_offset and queues the frames with
+quic_outq_ctrl_tail(). However, quic_outq_transmit_ctrl() skips a level
+with no send keys:
+
+	if (!quic_crypto(sk, level)->send_ready)
+		return;
+
+The purge for this level has already run. Would these frames then stay on
+control_list, charged against the send buffer, until quic_outq_free() at
+close? sendmsg() would also return a byte count for data that is never
+sent.
+
+Should send_ready be rechecked after quic_wait_for_send() returns?
+
+[ ... ]
+
+> +		frame = quic_frame_create(sk, QUIC_FRAME_STREAM, &msginfo, gfp);
+> +		if (IS_ERR(frame)) {
+> +			if (!bytes) {
+> +				err = PTR_ERR(frame);
+> +				goto err;
+> +			}
+> +			goto out;
+> +		}
+> +		len = frame->bytes;
+> +		if (!sk_wmem_schedule(sk, len)) {
+> +			iov_iter_revert(msginfo.msg, len);
+> +			quic_frame_put(frame);
+> +			continue;
+> +		}
+> +		bytes += frame->bytes;
+> +		outq->force_delay = delay;
+> +		quic_outq_stream_tail(sk, frame, delay);
+
+[Severity: Low]
+The reservation here covers frame->bytes, but
+quic_outq_stream_tail()->quic_outq_wcharge() charges
+quic_frame_size(frame):
+
+static inline int quic_frame_size(struct quic_frame *frame)
+{
+	if (!frame->bytes && !frame->stream_fin)
+		return 0;
+	return frame->bytes + sizeof(*frame);
+}
+
+Can sk_forward_alloc go negative by up to sizeof(struct quic_frame) for
+each enqueue? That memory would not be counted in the protocol's
+memory_allocated or in the memcg.
+
+For a FIN-only send, len is 0. sk_wmem_schedule(sk, 0) reserves nothing,
+yet sizeof(struct quic_frame) is still charged.
+
+The handshake path has the same mismatch: it calls
+sk_wmem_schedule(sk, frame->bytes) before quic_outq_ctrl_tail(). So does
+the datagram path, which schedules msg_len before
+quic_outq_dgram_tail().
+
+The deficit appears bounded, since later sk_wmem_schedule() calls restore
+it and the uncharge on free is symmetric. Would it still make sense to
+schedule quic_frame_size(frame) here instead?
+
+[ ... ]
+
+> @@ -755,15 +755,765 @@ static void quic_unhash(struct sock *sk)
+>  	spin_unlock_bh(&head->lock);
 >  }
 >  
-> +static int quic_v4_get_user_addr(struct sock *sk, union quic_addr *a,
-> +				 struct sockaddr *addr, int addr_len, bool bind,
-> +				 bool any)
+> +static inline void quic_copy_common(void *dst, size_t dlen, const void *src,
+> +				    size_t slen)
 > +{
-> +	struct net *net = sock_net(sk);
-> +	__be32 s_addr;
-> +	bool is_any;
-> +	int tb_id;
+> +	size_t len = min_t(size_t, dlen, slen);
 > +
-> +	if (addr_len < sizeof(struct sockaddr_in) || addr->sa_family != AF_INET)
+> +	if (!len)
+> +		return;
+> +	memcpy(dst, src, len);
+> +}
+> +
+> +#define QUIC_MSG_STREAM_FLAGS \
+> +	(MSG_QUIC_STREAM_NEW | MSG_QUIC_STREAM_FIN | MSG_QUIC_STREAM_UNI | \
+> +	 MSG_QUIC_STREAM_DONTWAIT | MSG_QUIC_STREAM_SNDBLOCK)
+> +
+> +#define QUIC_MSG_FLAGS \
+> +	(QUIC_MSG_STREAM_FLAGS | MSG_BATCH | MSG_MORE | MSG_DONTWAIT | \
+> +	 MSG_NOSIGNAL | MSG_WAITALL | MSG_QUIC_DATAGRAM | MSG_CMSG_COMPAT | \
+> +	 MSG_SPLICE_PAGES)
+> +
+> +/* Parse control messages for stream or handshake metadata from msghdr. */
+> +static int quic_msghdr_parse(struct sock *sk, struct msghdr *msg,
+> +			     struct quic_handshake_info *hinfo,
+> +			     struct quic_stream_info *sinfo,
+> +			     bool *has_hinfo, bool *has_sinfo)
+> +{
+> +	struct quic_stream_table *streams;
+> +	struct cmsghdr *cmsg;
+> +	s64 active;
+> +
+> +	if (msg->msg_flags & ~QUIC_MSG_FLAGS) /* Reject unsupported flags. */
 > +		return -EINVAL;
-> +	s_addr = quic_addr(addr)->v4.sin_addr.s_addr;
-> +	if (ipv4_is_multicast(s_addr))
-> +		return -EINVAL;
-> +	is_any = (s_addr == htonl(INADDR_ANY));
-> +	if (is_any && !any)
-> +		return -EINVAL;
-
-[Severity: Medium]
-Should connect() destinations also be checked for broadcast here?
-
-For connect() (bind == false), only multicast and INADDR_ANY are
-rejected. That means 255.255.255.255 or a subnet-directed broadcast
-address gets through.
-
-quic_v4_flow_route() then accepts the route from ip_route_output_flow()
-without checking rt->rt_flags for RTCF_BROADCAST or RTCF_MULTICAST.
-
-The other protocols check this:
-
-- tcp_v4_connect() rejects such routes with -ENETUNREACH.
-- udp_sendmsg() requires SO_BROADCAST.
-- SCTP rejects lbcast.
-
-Later in this series, quic_v4_get_pref_addr() also rejects
-ipv4_is_lbcast() for peer-supplied preferred addresses.
-
-Without a check, can an unprivileged user make the kernel send padded
-Initial packets, plus their retransmissions, to a broadcast domain
-without setting SO_BROADCAST?
-
-[ ... ]
-
-> @@ -397,7 +516,12 @@ void quic_udp_conf_init(struct sock *sk, struct udp_port_cfg *conf,
->  int quic_flow_route(struct sock *sk, union quic_addr *da, union quic_addr *sa,
->  		    struct flowi *fl)
->  {
-> -	if (sa->sa.sa_family && da->sa.sa_family != sa->sa.sa_family)
-> +	/* Exempt only an IPv6 wildcard source: its dual-stack tunnel socket
-> +	 * can reach either family. An IPv4 wildcard stays tied to its AF_INET
-> +	 * socket and must not serve an IPv6 destination.
+> +
+> +	if (quic_is_closed(sk) || quic_is_listen(sk))
+> +		return -EPIPE;
+> +
+> +	sinfo->stream_id = -1;
+> +	/* Iterate over control messages and parse QUIC-level metadata. */
+> +	for_each_cmsghdr(cmsg, msg) {
+> +		if (!CMSG_OK(msg, cmsg))
+> +			return -EINVAL;
+> +
+> +		if (cmsg->cmsg_level != SOL_QUIC)
+> +			continue;
+> +
+> +		switch (cmsg->cmsg_type) {
+> +		case QUIC_HANDSHAKE_INFO:
+> +			quic_copy_common(hinfo, sizeof(*hinfo), CMSG_DATA(cmsg),
+> +					 cmsg->cmsg_len - CMSG_LEN(0));
+> +			*has_hinfo = true;
+> +			break;
+> +		case QUIC_STREAM_INFO:
+> +			quic_copy_common(sinfo, sizeof(*sinfo), CMSG_DATA(cmsg),
+> +					 cmsg->cmsg_len - CMSG_LEN(0));
+> +			if (sinfo->stream_flags & ~QUIC_MSG_STREAM_FLAGS)
+> +				return -EINVAL;
+> +			*has_sinfo = true;
+> +			break;
+> +		default:
+> +			return -EINVAL;
+> +		}
+> +	}
+> +
+> +	if (*has_hinfo) /* Handshake metadata present; skip stream handling. */
+> +		return 0;
+> +
+> +	if (!*has_sinfo) /* No stream info; inherit flags from msg_flags. */
+> +		sinfo->stream_flags |= (msg->msg_flags & QUIC_MSG_STREAM_FLAGS);
+> +
+> +	if (msg->msg_flags & MSG_DONTWAIT)
+> +		sinfo->stream_flags |= MSG_QUIC_STREAM_DONTWAIT;
+> +
+> +	if (sinfo->stream_id != -1)
+> +		return 0;
+> +
+> +	/* No explicit stream; use the most recently opened stream. */
+> +	streams = quic_streams(sk);
+> +	active = streams->active_stream_id;
+> +	if (active != -1) {
+> +		sinfo->stream_id = active;
+> +		return 0;
+> +	}
+> +	/* No active stream; leave stream_id as -1 so quic_sock_send_stream()
+> +	 * resolves it to the next available ID under the lock.
 > +	 */
-> +	if (sa->sa.sa_family && da->sa.sa_family != sa->sa.sa_family &&
-> +	    !(sa->sa.sa_family == AF_INET6 && quic_v6_is_any_addr(sa)))
->  		return -EINVAL;
+> +	return 0;
+> +}
+> +
+> +/* Returns true if stream_id is within allowed limits or false otherwise.
+> + * If MSG_QUIC_STREAM_SNDBLOCK is set, may send a STREAMS_BLOCKED frame.
+> + */
+> +static bool quic_sock_stream_available(struct sock *sk, s64 stream_id,
+> +				       u32 flags, gfp_t gfp)
+> +{
+> +	struct quic_stream_table *streams = quic_streams(sk);
+> +	u8 type, blocked;
+> +
+> +	if (!quic_stream_id_exceeds(streams, stream_id, true))
+> +		return true;
+> +
+> +	if (!(flags & MSG_QUIC_STREAM_SNDBLOCK))
+> +		return false;
+> +
+> +	blocked = streams->send.bidi_blocked;
+> +	type = QUIC_FRAME_STREAMS_BLOCKED_BIDI;
+> +	if (stream_id & QUIC_STREAM_TYPE_UNI_MASK) {
+> +		blocked = streams->send.uni_blocked;
+> +		type = QUIC_FRAME_STREAMS_BLOCKED_UNI;
+> +	}
+> +
+> +	if (!blocked)
+> +		quic_outq_transmit_frame(sk, type, NULL, 0, false, gfp);
+> +	return false;
+> +}
+> +
+> +/* Wait until the requested send stream becomes available. */
+> +static int quic_wait_for_stream(struct sock *sk, struct quic_stream_info *sinfo,
+> +				bool auto_id, long *timeo)
+> +{
+> +	struct quic_stream_table *streams = quic_streams(sk);
+> +	DEFINE_WAIT(wait);
+> +	int err = 0;
+> +
+> +	for (;;) {
+> +		prepare_to_wait(sk_sleep(sk), &wait, TASK_INTERRUPTIBLE);
+> +		if (quic_is_closed(sk)) {
+> +			err = -EPIPE;
+> +			pr_debug("%s: sk closed\n", __func__);
+> +			break;
+> +		}
+> +		if (sk->sk_err) {
+> +			err = sock_error(sk);
+> +			pr_debug("%s: sk_err: %d\n", __func__, err);
+> +			break;
+> +		}
+> +		if (signal_pending(current)) {
+> +			err = sock_intr_errno(*timeo);
+> +			break;
+> +		}
+> +		if (!*timeo) {
+> +			err = -EAGAIN;
+> +			break;
+> +		}
+> +		/* Re-resolve an automatic ID each pass: another thread may
+> +		 * advance next_*_stream_id while we sleep, leaving it stale.
+> +		 */
+> +		if (auto_id) {
+> +			sinfo->stream_id = streams->send.next_bidi_stream_id;
+> +			if (sinfo->stream_flags & MSG_QUIC_STREAM_UNI)
+> +				sinfo->stream_id =
+> +					streams->send.next_uni_stream_id;
+> +		}
+> +		if (quic_sock_stream_available(sk, sinfo->stream_id,
 
 [Severity: Medium]
-Is the tunnel socket actually guaranteed to be dual-stack here?
+When auto_id is false, sinfo->stream_id is not re-resolved after
+lock_sock(). It goes straight to quic_sock_stream_available() and on to
+quic_stream_id_exceeds(), which assumes
+stream_id >= next_*_stream_id:
 
-quic_v6_udp_conf_init() never sets udp_port_cfg.ipv6_v6only, and it
-does not copy the QUIC socket's IPV6_V6ONLY state.
-udp_sock_create6() goes through sock_create_kern(), so inet6_create()
-takes the tunnel socket's flag from the sysctl:
+	stream_id -= streams->send.next_bidi_stream_id;
+	nstreams = quic_stream_id_to_streams(stream_id);
 
-    sk->sk_ipv6only = READ_ONCE(net->ipv6.sysctl.bindv6only);
+quic_stream_get() guarantees that, since it only gets there after
+quic_stream_find() and quic_stream_id_closed() have both failed. The
+call in this loop has no such guarantee.
 
-Here is a sequence that fails with net.ipv6.bindv6only=1:
+Suppose this thread waits on an explicit ID. While it sleeps, another
+thread opens a higher stream of the same type. That creates our stream
+too and moves next_bidi_stream_id past it, so the subtraction goes
+negative. quic_stream_id_to_streams() turns, say, -8 into
+(u64)-2 + 1, which is close to U64_MAX.
 
-1. The user clears IPV6_V6ONLY on the QUIC socket.
-2. The user binds to [::]:port.
-3. The user calls connect() with an IPv4 or IPv4-mapped address.
+The sum with streams_bidi only wraps back to a small value while enough
+of those new streams are still open. Once some have been closed, the
+comparison against max_streams_bidi is true.
 
-quic_v6_get_user_addr() only checks ipv6_only_sock() on the QUIC socket.
-This exemption then lets the route through, and connect() returns 0.
+The loop then keeps reporting the stream as unavailable, and sends
+STREAMS_BLOCKED each pass if MSG_QUIC_STREAM_SNDBLOCK is set. With the
+default SO_SNDTIMEO it sleeps until a signal, although the stream
+already exists or is closed. Since next_*_stream_id only grows, this
+never resolves itself.
 
-The IPv4 replies never arrive, because the IPv4 UDP lookup skips
-v6-only sockets, so the handshake silently times out.
+Should quic_wait_for_stream() break out to the quic_stream_get() retry
+once stream_id < next_*_stream_id? Or should quic_stream_id_exceeds()
+return false for IDs below next_*_stream_id?
 
-Should quic_v6_udp_conf_init() set cfg->ipv6_v6only from the QUIC
-socket, or otherwise make sure the tunnel socket is dual-stack?
+> +					       sinfo->stream_flags, GFP_ATOMIC))
+> +			break;
+> +
+> +		release_sock(sk);
+> +		*timeo = schedule_timeout(*timeo);
 
-> diff --git a/net/quic/protocol.c b/net/quic/protocol.c
-> index a510f2ad26635..1643dcb12d2b9 100644
-> --- a/net/quic/protocol.c
-> +++ b/net/quic/protocol.c
-> @@ -44,7 +44,91 @@ static int quic_inet_connect(struct socket *sock, struct sockaddr_unsized *addr,
->  
->  static int quic_inet_listen(struct socket *sock, int backlog)
+[Severity: Medium]
+quic_wait_for_stream() relies on sk->sk_write_space(sk) to be woken
+when a stream slot frees up. For a local bidirectional stream,
+quic_stream_put() only decrements streams->send.streams_bidi once both
+directions are finished.
+
+Suppose the send side finishes first (FIN or RESET_STREAM acked).
+quic_frame_stream_ack() and quic_frame_reset_stream_ack() call
+quic_stream_put(), which returns early because the receive side is
+still open. They then call sk->sk_write_space(sk), but no slot has been
+released at that point.
+
+The slot is released later, when the peer's RESET_STREAM arrives and
+quic_frame_reset_stream_process() calls quic_stream_put(..., false).
+That decrements streams_bidi and deletes the stream, but this path
+never calls sk->sk_write_space(sk).
+
+QUIC_EVENT_STREAM_UPDATE is not subscribed by default, and then
+quic_inq_event_recv() doesn't call sk_data_ready() either. Unless
+control frames for the stream get purged from the outqueue, nothing
+else wakes sk_sleep(sk).
+
+A sender blocked here at the stream concurrency limit is then not woken
+when the slot opens. With the default SO_SNDTIMEO it sleeps until a
+signal or some unrelated wakeup.
+
+Should quic_frame_reset_stream_process() call sk->sk_write_space(sk)
+after quic_stream_put(), as the ACK paths do?
+
+> +		lock_sock(sk);
+> +	}
+> +	finish_wait(sk_sleep(sk), &wait);
+> +	return err;
+> +}
+> +
+> +/* Get the send stream object for the given stream ID.  May wait if the stream
+> + * isn't immediately available.
+> + */
+> +static struct quic_stream *quic_sock_send_stream(struct sock *sk,
+> +						 struct quic_stream_info *sinfo)
+> +{
+> +	bool nonblock = sinfo->stream_flags & MSG_QUIC_STREAM_DONTWAIT;
+> +	struct quic_crypto *crypto = quic_crypto(sk, QUIC_CRYPTO_APP);
+> +	struct quic_stream_table *streams = quic_streams(sk);
+> +	long timeo = sock_sndtimeo(sk, nonblock);
+> +	bool auto_id = (sinfo->stream_id == -1);
+> +	bool is_serv = quic_is_serv(sk);
+> +	struct quic_stream *stream;
+> +	gfp_t gfp = GFP_KERNEL;
+> +	int err;
+> +
+> +retry:
+> +	if (auto_id) {
+> +		sinfo->stream_id = streams->send.next_bidi_stream_id;
+> +		if (sinfo->stream_flags & MSG_QUIC_STREAM_UNI)
+> +			sinfo->stream_id = streams->send.next_uni_stream_id;
+> +	}
+> +
+> +	stream = quic_stream_get(streams, sinfo->stream_id, sinfo->stream_flags,
+> +				 is_serv, true, true, sock_net(sk), gfp);
+> +	if (!IS_ERR(stream))
+> +		goto out;
+> +	if (PTR_ERR(stream) != -EAGAIN)
+> +		return stream;
+> +
+> +	/* App send keys are not ready yet, likely sending 0-RTT data.  Do not
+> +	 * wait for stream availability if it's beyond the current limit;
+> +	 * return an error immediately instead.
+> +	 */
+> +	if (!crypto->send_ready)
+> +		return ERR_PTR(-EINVAL);
+> +
+> +	if (!quic_sock_stream_available(sk, sinfo->stream_id,
+> +					sinfo->stream_flags, GFP_KERNEL)) {
+> +		err = quic_wait_for_stream(sk, sinfo, auto_id, &timeo);
+> +		if (err)
+> +			return ERR_PTR(err);
+> +	}
+> +
+> +	/* After sleeping, another thread may have consumed the ID we waited on.
+> +	 * Re-resolve and retry so the new ID also goes through the availability
+> +	 * check.
+> +	 */
+> +	goto retry;
+> +out:
+> +	if ((sinfo->stream_flags & MSG_QUIC_STREAM_NEW) &&
+> +	    stream->send.state != QUIC_STREAM_SEND_STATE_READY)
+> +		return ERR_PTR(-EINVAL);
+> +	if (stream->send.state >= QUIC_STREAM_SEND_STATE_SENT)
+> +		return ERR_PTR(-EINVAL); /* Closed/finished stream. */
+> +	return stream;
+> +}
+> +
+> +/* Wait until send buffer has enough space for sending. */
+> +static int quic_wait_for_send(struct sock *sk, long *timeo, int len)
+> +{
+> +	DEFINE_WAIT(wait);
+> +	long vm_wait;
+> +	bool wspace;
+> +	int err = 0;
+> +
+> +	for (;;) {
+> +		prepare_to_wait(sk_sleep(sk), &wait, TASK_INTERRUPTIBLE);
+> +		if (quic_is_closed(sk)) {
+> +			err = -EPIPE;
+> +			pr_debug("%s: sk closed\n", __func__);
+> +			break;
+> +		}
+> +		if (sk->sk_err) {
+> +			err = sock_error(sk);
+> +			pr_debug("%s: sk_err: %d\n", __func__, err);
+> +			break;
+> +		}
+> +		if (signal_pending(current)) {
+> +			err = sock_intr_errno(*timeo);
+> +			break;
+> +		}
+> +		if (!*timeo) {
+> +			err = -EAGAIN;
+> +			break;
+> +		}
+> +		wspace = (len <= sk_stream_wspace(sk));
+> +		if (wspace && sk_wmem_schedule(sk, len))
+> +			break;
+> +
+> +		release_sock(sk);
+> +		if (wspace) {
+> +			/* Memory pressure, not lack of buffer space: no wakeup
+> +			 * is coming, so poll with a bounded timeout.
+> +			 */
+> +			vm_wait = get_random_u32_below(HZ / 5) + 2;
+> +			if (vm_wait > *timeo)
+> +				vm_wait = *timeo;
+> +			vm_wait -= schedule_timeout(vm_wait);
+> +			if (*timeo != MAX_SCHEDULE_TIMEOUT)
+> +				*timeo -= vm_wait;
+> +		} else {
+> +			*timeo = schedule_timeout(*timeo);
+> +		}
+> +		lock_sock(sk);
+> +	}
+> +	finish_wait(sk_sleep(sk), &wait);
+> +	return err;
+> +}
+> +
+> +/* Check if a QUIC stream is writable. */
+> +static bool quic_sock_stream_writable(struct sock *sk,
+> +				      struct quic_stream *stream,
+> +				      u32 flags, int len, gfp_t gfp)
+> +{
+> +	/* Check if flow control limits allow sending 'len' bytes. */
+> +	if (quic_outq_flow_control(sk, stream, len,
+> +				   flags & MSG_QUIC_STREAM_SNDBLOCK, gfp))
+> +		return false;
+> +	/* Check socket send buffer space and memory scheduling capacity. */
+> +	if (sk_stream_wspace(sk) < len || !sk_wmem_schedule(sk, len))
+> +		return false;
+> +	return true;
+> +}
+> +
+> +/* Wait until a QUIC stream is writable for sending data. */
+> +static int quic_wait_for_stream_send(struct sock *sk,
+> +				     struct quic_stream *stream,
+> +				     u32 flags, long *timeo, int len)
+> +{
+> +	struct quic_stream_table *streams = quic_streams(sk);
+> +	s64 stream_id = stream->id;
+> +	DEFINE_WAIT(wait);
+> +	long vm_wait;
+> +	bool wspace;
+> +	int err = 0;
+> +
+> +	for (;;) {
+> +		prepare_to_wait(sk_sleep(sk), &wait, TASK_INTERRUPTIBLE);
+> +		if (quic_is_closed(sk)) {
+> +			err = -EPIPE;
+> +			pr_debug("%s: sk closed\n", __func__);
+> +			break;
+> +		}
+> +		if (sk->sk_err) {
+> +			err = sock_error(sk);
+> +			pr_debug("%s: sk_err: %d\n", __func__, err);
+> +			break;
+> +		}
+> +		if (signal_pending(current)) {
+> +			err = sock_intr_errno(*timeo);
+> +			break;
+> +		}
+> +		if (!*timeo) {
+> +			err = -EAGAIN;
+> +			/* Return ENOSPC when the stream's own flow-control
+> +			 * quota is exhausted, so apps know switching streams
+> +			 * may help.
+> +			 */
+> +			if (stream->send.bytes + len > stream->send.max_bytes)
+> +				err = -ENOSPC;
+> +			break;
+> +		}
+> +		wspace = (len <= quic_outq_wspace(sk, stream));
+> +		if (wspace && sk_wmem_schedule(sk, len))
+> +			break;
+> +
+> +		release_sock(sk);
+> +		if (wspace) {
+> +			/* Buffer space and flow control allow the send, so the
+> +			 * block is memory pressure: no wakeup is coming, poll
+> +			 * with a bounded timeout.
+> +			 */
+> +			vm_wait = get_random_u32_below(HZ / 5) + 2;
+> +			if (vm_wait > *timeo)
+> +				vm_wait = *timeo;
+> +			vm_wait -= schedule_timeout(vm_wait);
+> +			if (*timeo != MAX_SCHEDULE_TIMEOUT)
+> +				*timeo -= vm_wait;
+> +		} else {
+> +			*timeo = schedule_timeout(*timeo);
+> +		}
+> +		lock_sock(sk);
+> +
+> +		/* Re-fetch the stream after sleeping. It may have been closed,
+> +		 * reset, or freed while the socket lock was released.
+> +		 */
+> +		stream = quic_stream_find(streams, stream_id, sock_net(sk));
+> +		if (!stream ||
+> +		    stream->send.state >= QUIC_STREAM_SEND_STATE_SENT) {
+> +			err = -EINVAL;
+> +			break;
+> +		}
+> +	}
+> +	finish_wait(sk_sleep(sk), &wait);
+> +	return err;
+> +}
+> +
+>  static int quic_sendmsg(struct sock *sk, struct msghdr *msg, size_t msg_len)
 >  {
-
-[ ... ]
-
-> +	if (!backlog) {
-> +		if (quic_is_listen(sk)) {
-> +			/* Exit listen state if backlog is zero. */
-> +			err = 0;
-> +			goto free;
+> -	return -EOPNOTSUPP;
+> +	bool delay, has_hinfo = false, has_sinfo = false;
+> +	struct quic_outqueue *outq = quic_outq(sk);
+> +	struct quic_handshake_info hinfo = {};
+> +	struct quic_stream_info sinfo = {};
+> +	struct quic_msginfo msginfo = {};
+> +	int err = 0, bytes = 0, len = 1;
+> +	struct quic_crypto *crypto;
+> +	struct quic_stream *stream;
+> +	u32 flags = msg->msg_flags;
+> +	struct quic_frame *frame;
+> +	gfp_t gfp = GFP_KERNEL;
+> +	long timeo;
+> +	u8 level;
+> +
+> +	lock_sock(sk);
+> +	err = quic_msghdr_parse(sk, msg, &hinfo, &sinfo, &has_hinfo,
+> +				&has_sinfo);
+> +	if (err)
+> +		goto err;
+> +
+> +	timeo = sock_sndtimeo(sk, msg->msg_flags & MSG_DONTWAIT);
+> +
+> +	delay = !!(flags & MSG_MORE); /* Determine if this is a delayed send. */
+> +	if (has_hinfo) { /* Handshake Messages Send Path. */
+> +		level = hinfo.crypto_level;
+> +		/* Initial, Handshake and App (TLS NewSessionTicket) only. */
+> +		if (level >= QUIC_CRYPTO_EARLY) {
+> +			err = -EINVAL;
+> +			goto err;
+> +		}
+> +		crypto = quic_crypto(sk, level);
+> +		if (!crypto->send_ready) {
+> +			/* Cannot send until crypto keys are ready. */
+> +			err = -EINVAL;
+> +			goto err;
+> +		}
+> +		if (!msg_len) {
+> +			err = -EMSGSIZE;
+> +			goto err;
+> +		}
+> +
+> +		/* Prepare the message info used by the frame creator. */
+> +		msginfo.level = level;
+> +		msginfo.msg = &msg->msg_iter;
+> +		/* Send until all data from the message iterator is consumed. */
+> +		while (iov_iter_count(&msg->msg_iter) > 0) {
+> +			if (sk_stream_wspace(sk) < len ||
+> +			    !sk_wmem_schedule(sk, len)) {
+> +				if (outq->force_delay) {
+> +					/* Push buffered data if MSG_MORE was
+> +					 * used.
+> +					 */
+> +					outq->force_delay = 0;
+> +					quic_outq_transmit(sk, gfp);
+> +				}
+> +				err = quic_wait_for_send(sk, &timeo, len);
+> +				if (err) {
+> +					/* Return error only if nothing sent. */
+> +					if (!bytes)
+> +						goto err;
+> +					goto out;
+> +				}
+> +			}
+> +			/* Set packet context (overhead, MSS, etc.) before
+> +			 * fragmentation.
+> +			 */
+> +			if (quic_packet_update(sk, level, !bytes)) {
+> +				if (!bytes) {
+> +					err = -ENETUNREACH;
+> +					goto err;
+> +				}
+> +				goto out;
+> +			}
+> +			frame = quic_frame_create(sk, QUIC_FRAME_CRYPTO,
+> +						  &msginfo, gfp);
+> +			if (IS_ERR(frame)) {
+> +				if (!bytes) {
+> +					/* Return error only if nothing sent. */
+> +					err = PTR_ERR(frame);
+> +					goto err;
+> +				}
+> +				goto out;
+> +			}
+> +			len = frame->bytes;
+> +			if (!sk_wmem_schedule(sk, len)) {
+> +				/* Memory pressure: roll back the iterator and
+> +				 * discard the frame.
+> +				 */
+> +				iov_iter_revert(msginfo.msg, len);
+> +				quic_frame_put(frame);
+> +				/* Retry next frame with len = frame->bytes. */
+> +				continue;
+> +			}
+> +			bytes += frame->bytes;
+> +			/* Pass the delay flag to outqueue. */
+> +			outq->force_delay = delay;
+> +			/* Advance crypto offset. */
+> +			crypto->send_offset += frame->bytes;
+> +			quic_outq_ctrl_tail(sk, frame, delay, gfp);
+> +			len = 1; /* Reset minimal len guess for next frame. */
 > +		}
 > +		goto out;
 > +	}
-
-[ ... ]
-
-> +free:
-> +	sk->sk_prot->unhash(sk);
-> +	quic_set_state(sk, QUIC_SS_CLOSED);
-> +	sk->sk_max_ack_backlog = 0;
-> +	paths->validated = 0;
 > +
-> +	quic_conn_id_set_free(source);
-> +	quic_conn_id_set_free(dest);
-> +	quic_crypto_free(crypto);
-> +	goto out;
->  }
+> +	level = quic_is_established(sk) ? QUIC_CRYPTO_APP : QUIC_CRYPTO_EARLY;
+> +	if (flags & MSG_QUIC_DATAGRAM) { /* Datagram Messages Send Path. */
+> +		if (!outq->max_datagram_frame_size) {
+> +			/* Peer doesn't allow datagrams. */
+> +			err = -EINVAL;
+> +			goto err;
+> +		}
+> +		if (msg_len > sk->sk_sndbuf) {
 
 [Severity: High]
-Does exiting the listen state here leave the listener's per-path
-state behind?
+The handshake path and the stream path without FIN both reject
+msg_len == 0, but the datagram path has no such check. With
+msg_len == 0, len is 0, so the sk_stream_wspace() and
+sk_wmem_schedule() checks pass trivially.
 
-While listening, quic_packet_refuse_close_create_and_xmit() stores the
-refused client's addresses in paths->path[1] and sends the
-CONNECTION_CLOSE on path 1. Along the way, quic_packet_config() sets
-packet->path to 1 and quic_packet_route() arms QUIC_TIMER_PMTU.
+quic_frame_datagram_create() still allocates a struct quic_frame and a
+small data buffer. However, frame->bytes and frame->stream_fin are both
+0, so quic_frame_size() returns 0:
 
-The listen(fd, 0) path resets the state, backlog, validated flag, CIDs
-and crypto, but not packet->path, paths->path[1], outq->close_errcode
-or the PMTU timer.
+	if (!frame->bytes && !frame->stream_fin)
+		return 0;
 
-The socket is unhashed but still bound afterwards, so connect() is
-allowed:
+quic_outq_dgram_tail() -> quic_outq_wcharge() then ends in
+quic_outq_data_wcharge(0, sk). That returns without touching
+sk_wmem_alloc, sk_wmem_queued or sk_forward_alloc. The allocations are
+not __GFP_ACCOUNT either.
 
-1. quic_connect() sets path[0] daddr and calls quic_packet_route(),
-   which uses packet->path and so routes the stale path 1. A wildcard
-   path[0] saddr is left unresolved.
-2. quic_hash() hashes the socket with that wildcard saddr.
-3. The first transmit on path 0 goes through quic_packet_config(sk,
-   level, 0), which reroutes and rewrites path[0] saddr in place to a
-   concrete address. The socket is not rehashed.
-4. On close(), quic_unhash() computes quic_sock_hash() from the new
-   saddr, takes that bucket's lock, and unlinks the socket from the
-   original bucket.
+Consider an unprivileged loop of empty MSG_QUIC_DATAGRAM sends with
+MSG_MORE, or sends made while quic_outq_transmit_dgram() can't transmit
+yet. Each one adds a frame to outq->datagram_list. Nothing bounds this:
+not SO_SNDBUF, not the QUIC memory limits, not the memcg. That looks
+like a way to exhaust kernel memory.
 
-The last step edits a hash chain without holding its lock, which can
-corrupt the regular socket table if another socket is added to or
-removed from that bucket at the same time.
+On the receive side, quic_frame_datagram_process() drops zero-length
+datagrams anyway. Should the datagram path reject !msg_len with
+-EMSGSIZE like the other paths? Or should these frames at least be
+charged sizeof(*frame)?
 
-Should listen(fd, 0) reset packet->path and clear path[1], the close
-error and the PMTU timer? Or should connect() be refused on a socket
-that has been listening?
-
-[Severity: Medium]
-Does this path break the assumption in quic_listen_sock_lookup() that a
-listen socket cannot be rehashed?
-
-    /* No need to check get_nulls_value(node) != hash for !sk, as
-     * hashtable size is fixed and a listen sk can not rehashed.
-     */
-
-After listen(fd, 0), the socket is unhashed via
-__sk_nulls_del_node_init_rcu(), which keeps n->next. The socket stays
-bound, since saddr and the UDP tunnel socket are kept.
-
-quic_connect() only checks sk_unhashed(sk). So a later connect()
-succeeds, and quic_hash() adds the same sk_nulls_node to the regular
-socket table.
-
-An RCU reader in quic_listen_sock_lookup() that is currently on this
-socket can then follow ->next into a chain of the regular table. Two
-things can go wrong:
-
-- It can miss real listeners later in the original bucket.
-- It can return a non-listening socket as the match, such as this former
-  listener, which has the same saddr and usock.
-
-The listen lookup never checks the nulls value, so the Client Initial
-would be misrouted or dropped without notice.
-
-Should quic_listen_sock_lookup() do a nulls restart like
-quic_sock_lookup() does, or should connect() be refused on a former
-listener?
-
-> diff --git a/net/quic/socket.c b/net/quic/socket.c
-> index a19157204070a..439608b0eed44 100644
-> --- a/net/quic/socket.c
-> +++ b/net/quic/socket.c
-
-[ ... ]
-
-> @@ -519,16 +766,280 @@ static int quic_recvmsg(struct sock *sk, struct msghdr *msg, size_t len,
-
-[ ... ]
-
-> +/* Finalize setup for an accept QUIC socket. */
-> +static int quic_accept_sock_setup(struct sock *sk,
-> +				  struct quic_request_sock *req)
-> +{
-
-[ ... ]
-
-> +	/* Generate and add destination and source connection IDs. */
-> +	quic_conn_id_generate(&conn_id);
-> +	err = quic_conn_id_add(quic_source(sk), &conn_id, 0, sk, gfp);
-> +	if (err)
+> +			err = -EMSGSIZE;
+> +			goto err;
+> +		}
+> +		len = msg_len;
+> +		if (sk_stream_wspace(sk) < len || !sk_wmem_schedule(sk, len)) {
+> +			if (outq->force_delay) {
+> +				outq->force_delay = 0;
+> +				quic_outq_transmit(sk, gfp);
+> +			}
+> +			err = quic_wait_for_send(sk, &timeo, len);
+> +			if (err)
+> +				goto err;
+> +		}
+> +		if (quic_packet_update(sk, level, true)) {
+> +			err = -ENETUNREACH;
+> +			goto err;
+> +		}
+> +		frame = quic_frame_create(sk, QUIC_FRAME_DATAGRAM,
+> +					  &msg->msg_iter, gfp);
+> +		if (IS_ERR(frame)) {
+> +			err = PTR_ERR(frame);
+> +			goto err;
+> +		}
+> +		bytes += frame->bytes;
+> +		outq->force_delay = delay;
+> +		quic_outq_dgram_tail(sk, frame, delay);
 > +		goto out;
-> +	err = quic_conn_id_add(quic_dest(sk), &req->scid, 0, NULL, gfp);
-> +	if (err)
-> +		goto out;
+> +	}
 > +
-> +	/* Install initial encryption keys for handshake. */
-> +	err = quic_crypto_set_cipher(crypto, TLS_CIPHER_AES_GCM_128);
-> +	if (err)
-> +		goto out;
+> +	/* Stream Messages Send Path. */
+> +	stream = quic_sock_send_stream(sk, &sinfo);
+> +	if (IS_ERR(stream)) {
+> +		err = PTR_ERR(stream);
+> +		goto err;
+> +	}
+> +
+> +	/* Logic is similar to handshake messages send path. */
+> +	msginfo.stream = stream;
+> +	msginfo.msg = &msg->msg_iter;
+> +	msginfo.flags = sinfo.stream_flags;
+> +	flags |= sinfo.stream_flags;
 
-[ ... ]
+[Severity: Low]
+quic_msghdr_parse() takes stream flags from msg->msg_flags only when no
+QUIC_STREAM_INFO cmsg is present. quic_sock_send_stream() and
+msginfo.flags follow that and use sinfo.stream_flags only.
 
+flags, however, starts out as msg->msg_flags, and sinfo.stream_flags is
+ORed into it. Stream bits from msg_flags therefore survive even when
+the cmsg is present. flags is then passed to
+quic_sock_stream_writable(), which tests MSG_QUIC_STREAM_SNDBLOCK when
+calling quic_outq_flow_control().
+
+Suppose a caller passes QUIC_STREAM_INFO with stream_flags == 0 and
+MSG_QUIC_STREAM_SNDBLOCK in msg_flags. The stream-open path sends no
+STREAMS_BLOCKED, but the send path does emit DATA_BLOCKED and
+STREAM_DATA_BLOCKED frames.
+
+The only effect is extra advisory frames. Still, the send path doesn't
+follow the flag precedence that the commit message documents.
+
+Could quic_sock_stream_writable() be given sinfo.stream_flags instead?
+sk_stream_error() only needs MSG_NOSIGNAL, which flags already carries
+from msg_flags.
+
+> +
+> +	if (!msg_len) { /* Allow stream FIN without data. */
+> +		if (!(sinfo.stream_flags & MSG_QUIC_STREAM_FIN)) {
+> +			err = -EMSGSIZE;
+> +			goto err;
+> +		}
+> +		len = 0;
+> +	}
+> +
+> +	do {
+> +		if (!quic_sock_stream_writable(sk, stream, flags, len, gfp)) {
+> +			if (outq->force_delay) {
+> +				outq->force_delay = 0;
+> +				quic_outq_transmit(sk, gfp);
+> +			}
+> +			err = quic_wait_for_stream_send(sk, stream, flags,
+> +							&timeo, len);
+> +			if (err) {
+> +				/* Return -ENOSPC (flow control limit hit) only
+> +				 * if stream info cmsg was set; otherwise treat
+> +				 * it as -EAGAIN.
+> +				 */
+> +				if (err == -ENOSPC && !has_sinfo)
+> +					err = -EAGAIN;
+> +				if (!bytes)
+> +					goto err;
+> +				goto out;
+> +			}
+> +		}
+> +
+> +		if (quic_packet_update(sk, level, !bytes)) {
+> +			if (!bytes) {
+> +				err = -ENETUNREACH;
+> +				goto err;
+> +			}
+> +			goto out;
+> +		}
+> +
+> +		/* Reuse the last queued frame before committing any data. */
+> +		if (!bytes) {
+> +			/* Probe appendable size. */
+> +			len = quic_outq_stream_append(sk, &msginfo, false);
+> +			if (len >= 0) {
+> +				if (!sk_wmem_schedule(sk, len))
+> +					continue;
+> +				len = quic_outq_stream_append(sk, &msginfo,
+
+[Severity: High]
+This is the first place quic_outq_stream_append() is reachable from
+userspace. Each append with pack == true goes through
+quic_frame_stream_append(). That kmallocs a new struct quic_frame_frag
+and walks frame->flist from the head to find the tail:
+
+	pos = frame->flist;
+	while (pos->next)
+		pos = pos->next;
+	pos->next = frag;
+
+The last frame in stream_list stays appendable while it is unsent and
+not nodelay, for instance under MSG_MORE or while waiting on cwnd or
+pacing. During that time a run of 1-byte sends keeps appending to that
+one frame.
+
+The frame can grow to packet->mss bytes. On loopback with the default
+max_udp_payload_size that is about 65500. That means up to ~65000
+fragments and on the order of 2 * 10^9 pointer hops for one frame, all
+under lock_sock(). Incoming packets for the socket sit in the backlog
+meanwhile. Even at a 1500-byte MTU it is several hundred thousand hops
+per frame.
+
+Separately, quic_outq_stream_append() charges only the payload bytes,
+via quic_outq_data_wcharge(bytes, sk). The per-fragment kmalloc
+overhead is not counted in sk_wmem_queued or the memcg. With 1-byte
+writes, that overhead is many times the charged size.
+
+Would it be better to keep a tail pointer for flist, cap the number of
+fragments per frame, or copy small appends into an existing buffer?
+Should the fragment overhead be included in the charge as well?
+
+> +							      true);
+> +				if (len >= 0) { /* Appended. */
+> +					bytes += len;
+> +					outq->force_delay = delay;
+> +					if (!delay)
+> +						quic_outq_transmit(sk, gfp);
+> +					len = 1;
+> +					continue;
+> +				}
+> +			}
+> +		}
+> +
+> +		frame = quic_frame_create(sk, QUIC_FRAME_STREAM, &msginfo, gfp);
+> +		if (IS_ERR(frame)) {
+> +			if (!bytes) {
+> +				err = PTR_ERR(frame);
+> +				goto err;
+> +			}
+> +			goto out;
+> +		}
+> +		len = frame->bytes;
+> +		if (!sk_wmem_schedule(sk, len)) {
+> +			iov_iter_revert(msginfo.msg, len);
+> +			quic_frame_put(frame);
+> +			continue;
+> +		}
+> +		bytes += frame->bytes;
+> +		outq->force_delay = delay;
+> +		quic_outq_stream_tail(sk, frame, delay);
+> +		len = 1;
+> +		/* Allow FIN-only frame by checking iov_iter_count() after send
+> +		 * with do-while.
+> +		 */
+> +	} while (iov_iter_count(msginfo.msg) > 0);
 > +out:
+> +	err = bytes; /* Return total bytes sent. */
+> +err:
+> +	/* Handle error and possibly send SIGPIPE. */
+> +	if (err < 0 && !has_hinfo && !(flags & MSG_QUIC_DATAGRAM))
+> +		err = sk_stream_error(sk, flags, err);
 > +	release_sock(sk);
 > +	return err;
 > +}
 > +
->  static struct sock *quic_accept(struct sock *sk, struct proto_accept_arg *arg)
->  {
-> -	arg->err = -EOPNOTSUPP;
-> -	return NULL;
-> +	struct quic_request_sock *req;
-
-[ ... ]
-
-> +	nsk = sk_clone(sk, GFP_KERNEL, false);
-> +	if (!nsk) {
-> +		err = -ENOMEM;
-> +		goto out;
+> +/* Wait for an incoming QUIC packet. */
+> +static int quic_wait_for_packet(struct sock *sk, struct list_head *head,
+> +				u32 flags)
+> +{
+> +	long timeo = sock_rcvtimeo(sk, flags & MSG_DONTWAIT);
+> +	DEFINE_WAIT(wait);
+> +	int err = 0;
+> +
+> +	if (quic_is_listen(sk))
+> +		return -ENOTCONN;
+> +
+> +	for (;;) {
+> +		if (!list_empty(head))
+> +			break;
+> +		prepare_to_wait(sk_sleep(sk), &wait, TASK_INTERRUPTIBLE);
+> +		if (quic_is_closed(sk)) {
+> +			err = -ENOTCONN;
+> +			pr_debug("%s: sk closed\n", __func__);
+> +			break;
+> +		}
+> +		if (sk->sk_err) {
+> +			err = sock_error(sk);
+> +			pr_debug("%s: sk_err: %d\n", __func__, err);
+> +			break;
+> +		}
+> +		if (signal_pending(current)) {
+> +			err = sock_intr_errno(timeo);
+> +			break;
+> +		}
+> +		if (!timeo) {
+> +			err = -EAGAIN;
+> +			break;
+> +		}
+> +
+> +		release_sock(sk);
+> +		timeo = schedule_timeout(timeo);
+> +		lock_sock(sk);
 > +	}
-
-[Severity: Medium]
-Should accepted sockets get connection-request and clone LSM hooks
-here? TCP uses security_inet_conn_request() and
-security_inet_csk_clone(), and SCTP uses security_sctp_assoc_request()
-and security_sctp_sk_clone().
-
-Incoming Initial packets arrive on the kernel-owned UDP tunnel socket.
-Per-socket receive checks therefore run against that socket, not the
-QUIC listener.
-
-sk_clone() only calls security_sk_clone(), which copies the listener's
-labels. Nothing derives a peer label from the request skb, and nothing
-lets the LSM refuse the connection.
-
-Even at the end of the series, the only LSM call under net/quic seems to
-be security_sk_classify_flow().
-
-On systems with SELinux, Smack or labeled networking, can peer-based
-policy and SO_PEERSEC be enforced for QUIC connections?
-
-> +
-> +	/* Clear QUIC-specific fields only (between inet_sock and ipv6_pinfo).
-> +	 * For IPv6 sockets, ipv6_pinfo was copied by sk_clone() and must be
-> +	 * preserved, though some pointers need special handling.
-> +	 */
-> +	memset((void *)nsk + sizeof(struct inet_sock), 0,
-> +	       sizeof(struct quic_sock) - sizeof(struct inet_sock));
-> +
-> +	/* sk_clone() increments sockets_allocated. quic_init_sock() will
-> +	 * account it again, so undo the extra increment.
-> +	 */
-> +	sk_sockets_allocated_dec(nsk);
-> +	sock_put(nsk); /* sk_clone() increments refcnt to 2; drop the extra. */
-
-[Severity: High]
-Can nsk inherit deferred-work bits in sk_tsq_flags from the listener
-here?
-
-sk_clone() copies the listener with sock_copy() and does not reset
-sk_tsq_flags. The memset above only covers the area after struct
-inet_sock.
-
-quic_timer_timeout(), quic_packet_encrypt_done(),
-quic_packet_decrypt_done() and quic_packet_rcv_err() all defer work on
-an owned socket like this:
-
-    if (sock_owned_by_user(sk)) {
-        if (!test_and_set_bit(defer_bit, &sk->sk_tsq_flags))
-            sock_hold(sk);
-
-quic_accept() owns the listener up to sk_clone(). A bit set in that
-window is copied to nsk without a matching sock_hold(nsk).
-
-The first release_sock(nsk) in quic_accept_sock_setup() then runs
-quic_release_cb(nsk), which drops a reference nsk never took:
-
-    if (flags & QUIC_F_PMTU_DEFERRED) {
-        quic_timer_pmtu_handler(sk);
-        __sock_put(sk);
-    }
-
-Once the idle timer has taken its reference, the refcount ends up one
-lower than the number of holders (the file and the timer). When either
-one drops its reference, the socket is freed while the other still uses
-it.
-
-A remote peer can cause these bits to be set on the listener. For
-example, quic_packet_refuse_close_create_and_xmit() routes, which can
-arm the PMTU timer, and encrypts, possibly asynchronously, while
-quic_accept() holds the lock.
-
-Should the QUIC deferred bits be cleared on nsk after sk_clone()?
-
-> +
-> +	req = list_first_entry(quic_reqs(sk), struct quic_request_sock, list);
-> +
-> +	err = quic_accept_sock_init(nsk, sk);
-> +	if (err)
-> +		goto free;
-> +
-> +	err = quic_accept_sock_setup(nsk, req);
-> +	if (err) {
-> +		quic_request_sock_free(sk, req);
-> +		goto free;
-> +	}
-
-[ ... ]
-
-> +free:
-> +	quic_set_state(nsk, QUIC_SS_CLOSED);
-> +	sk_common_release(nsk);
-> +	nsk = NULL;
-> +	goto out;
->  }
-
-[Severity: Medium]
-Is this teardown safe against the receive path?
-
-When quic_accept_sock_setup() fails, nsk may already be published in
-the global source CID hashtable. Any of the later steps can fail: the
-dest CID add, quic_crypto_set_cipher(),
-quic_crypto_initial_keys_install() or quic_crypto_set_token_secret().
-
-At that point nsk->sk_state is still QUIC_SS_LISTENING, copied from the
-listener, and quic_accept_sock_setup() has already called
-release_sock(nsk).
-
-quic_set_state() and sk_common_release() here then run without nsk's
-socket lock. quic_destroy_sock() frees outq, inq, pnspace, streams and
-paths before the CID is removed from the hashtable.
-
-Could a softirq quic_packet_rcv() find nsk by that CID, take
-bh_lock_sock(nsk), see it is not owned, and process the packet while
-these structures are being freed?
-
-The CID is freshly random and has not been sent to the peer yet, so
-hitting this needs a guess. Still, the teardown does not seem to be
-serialized against the receive path.
-
-[ ... ]
-
-> @@ -490,22 +523,236 @@ static void quic_destroy_sock(struct sock *sk)
->  static int quic_bind(struct sock *sk, struct sockaddr_unsized *addr,
->  		     int addr_len)
->  {
-> -	return -EOPNOTSUPP;
-> +	struct quic_path_group *paths = quic_paths(sk);
-> +	union quic_addr *sa, a;
-> +	int err = -EINVAL;
-> +
-> +	lock_sock(sk);
-> +
-> +	if (quic_path_saddr(paths, 0)->v4.sin_port)
-> +		goto out;
-> +	err = quic_get_user_addr(sk, &a, (struct sockaddr *)addr, addr_len,
-> +				 true, true);
-> +	if (err)
-> +		goto out;
-> +
-> +	sa = quic_path_saddr(paths, 0);
-> +
-> +	quic_path_set_saddr(paths, 0, &a);
-> +	err = quic_path_bind(sk, paths, 0);
-> +	if (err) {
-> +		memset(sa, 0, sizeof(*sa));
-> +		goto out;
-> +	}
-> +	quic_set_sk_addr(sk, sa, true);
-> +
-> +out:
-> +	release_sock(sk);
+> +	finish_wait(sk_sleep(sk), &wait);
 > +	return err;
 >  }
 >  
->  static int quic_connect(struct sock *sk, struct sockaddr_unsized *addr,
->  			int addr_len)
+> -static int quic_recvmsg(struct sock *sk, struct msghdr *msg, size_t len,
+> +static int quic_recvmsg(struct sock *sk, struct msghdr *msg, size_t msg_len,
+>  			int flags)
 >  {
 > -	return -EOPNOTSUPP;
-> +	struct quic_crypto *crypto = quic_crypto(sk, QUIC_CRYPTO_INITIAL);
-> +	struct quic_conn_id_set *source = quic_source(sk);
-> +	struct quic_path_group *paths = quic_paths(sk);
-> +	struct quic_conn_id_set *dest = quic_dest(sk);
-> +	struct quic_packet *packet = quic_packet(sk);
-> +	struct quic_outqueue *outq = quic_outq(sk);
-> +	struct quic_conn_id conn_id = {}, *active;
+> +	u32 copy, copied = 0, freed = 0, len = 0, bytes = 0;
 > +	struct quic_inqueue *inq = quic_inq(sk);
-> +	gfp_t gfp = GFP_KERNEL;
-> +	union quic_addr *sa, a;
-> +	int err = -EINVAL;
+> +	struct quic_handshake_info hinfo = {};
+> +	struct quic_stream_info sinfo = {};
+> +	struct quic_stream *stream = NULL;
+> +	struct quic_frame *frame, *next;
+> +	struct list_head *head;
+> +	s64 stream_id = -1;
+> +	int err, fin;
+> +
+> +	if (unlikely(flags & MSG_ERRQUEUE))
+> +		return inet_recv_error(sk, msg, msg_len);
 > +
 > +	lock_sock(sk);
-> +	if (!sk_unhashed(sk))
-> +		goto out;
-> +	err = quic_get_user_addr(sk, &a, (struct sockaddr *)addr, addr_len,
-> +				 false, false);
+> +
+> +	head = &inq->recv_list;
+> +
+> +	err = quic_wait_for_packet(sk, head, flags);
 > +	if (err)
 > +		goto out;
 > +
-> +	/* Set destination address and resolve route (may also auto-set source
-> +	 * address).
-> +	 */
-> +	quic_path_set_daddr(paths, 0, &a);
-> +	__sk_dst_reset(sk);
-> +	err = quic_packet_route(sk);
-> +	if (err)
-> +		goto out;
-> +	quic_set_sk_addr(sk, &a, false);
-
-[Severity: Medium]
-What state does a failed connect() leave behind?
-
-Before quic_path_bind() and the CID and crypto setup run, the socket
-has already been changed:
-
-- path[0] daddr is set to the target.
-- quic_packet_route() may rewrite a zero or wildcard path[0] saddr in
-  place. quic_v4_flow_route() can even turn an AF_INET6 [::] saddr
-  into AF_INET with a concrete IPv4 address.
-- sk_dst_cache is set, and quic_timer_reset() arms QUIC_TIMER_PMTU,
-  which holds a socket reference.
-- quic_set_sk_addr() has written the peer and local addresses into sk.
-
-None of this is undone at the out or free labels. Some consequences:
-
-- On a socket bound to [::]:port, a failed IPv4 connect() leaves
-  path[0] saddr as AF_INET. A later IPv6 connect() then fails with
-  -EINVAL in quic_flow_route(), and getsockname() reports a stale
-  address.
-- If quic_path_bind() fails on an unbound socket, a later listen()
-  auto-binds to the stale specific address rather than the wildcard,
-  since quic_inet_listen() only fills in sa_family when it is zero.
-- The PMTU timer stays armed with its reference held, and may fire
-  later, for example after the socket has become a listener.
-
-Should the error paths restore path[0] saddr and daddr, reset the
-socket addresses and the cached dst, and stop QUIC_TIMER_PMTU?
-
+> +	/* Iterate over each received frame in the list. */
+> +	list_for_each_entry_safe(frame, next, head, list) {
+> +		/* Determine how much data to copy: the minimum of the
+> +		 * remaining data in the frame and the remaining user buffer
+> +		 * space.
+> +		 */
+> +		copy = min_t(u32, frame->bytes - frame->read_offset,
+> +			     msg_len - copied);
+> +		if (copy) { /* Copy data from frame to user message iterator. */
+> +			copy = copy_to_iter(frame->data + frame->read_offset,
+> +					    copy, &msg->msg_iter);
+> +			if (!copy) {
+> +				if (!copied) {
+> +					/* Return err only if nothing copied. */
+> +					err = -EFAULT;
+> +					goto out;
+> +				}
+> +				break;
+> +			}
+> +			copied += copy; /* Accumulate total copied bytes. */
+> +		}
+> +		fin = frame->stream_fin;
+> +		stream = frame->stream;
+> +		stream_id = frame->stream_id;
+> +		if (frame->event) { /* An Event received. */
+> +			msg->msg_flags |= MSG_QUIC_NOTIFICATION;
+> +		} else if (frame->level) {
+> +			/* Attach handshake info if crypto level present. */
+> +			hinfo.crypto_level = frame->level;
+> +			put_cmsg(msg, SOL_QUIC, QUIC_HANDSHAKE_INFO,
+> +				 sizeof(hinfo), &hinfo);
+> +		} else if (frame->dgram) { /* A Datagram Message received. */
+> +			msg->msg_flags |= MSG_QUIC_DATAGRAM;
+> +		}
+> +		if (copy != frame->bytes - frame->read_offset) {
+> +			/* Partial copy: update read_offset and exit loop. */
+> +			if (!(flags & MSG_PEEK)) {
+> +				frame->read_offset += copy;
+> +				inq->unread_bytes -= copy;
+> +			}
+> +			break;
+> +		}
+> +		if (!(flags & MSG_PEEK)) {
+> +			if (stream_id != -1) /* Stream frame. */
+> +				freed += frame->bytes;
 > +
-> +	sa = quic_path_saddr(paths, 0);
-> +	if (!sa->v4.sin_port) { /* Auto-bind if not already bound. */
-> +		err = quic_path_bind(sk, paths, 0);
-> +		if (err)
-> +			goto out;
+> +			len += quic_frame_size(frame);
+> +			bytes += frame->bytes - frame->read_offset;
+> +			list_del(&frame->list);
+> +			quic_frame_put(frame);
+> +		}
+> +		if (stream_id == -1) { /* Non-stream frame. */
+> +			msg->msg_flags |= MSG_EOR;
+> +			break;
+> +		}
+> +		if (fin) {
+> +			sinfo.stream_flags |= MSG_QUIC_STREAM_FIN;
+> +			break;
+> +		}
+> +
+> +		/* Stop if next frame is not part of this stream or no more
+> +		 * data to copy.
+> +		 */
+> +		if (list_entry_is_head(next, head, list) || copied >= msg_len)
+> +			break;
+> +		if (next->stream_id == -1 || next->stream_id != stream_id)
+> +			break;
 > +	}
-> +	quic_set_sk_addr(sk, sa, true);
 > +
-> +	/* Generate and add destination and source connection IDs. */
-> +	quic_conn_id_generate(&conn_id);
-> +	err = quic_conn_id_add(dest, &conn_id, 0, NULL, gfp);
-> +	if (err)
-> +		goto out;
-> +	/* Save original DCID for validating server's transport parameters. */
-> +	paths->orig_dcid = conn_id;
-> +	quic_conn_id_generate(&conn_id);
-> +	err = quic_conn_id_add(source, &conn_id, 0, sk, gfp);
-> +	if (err)
-> +		goto free;
-> +	active = quic_conn_id_active(dest);
+> +	if (stream_id != -1) {
+> +		/* Attach stream info if stream data was processed. */
+> +		sinfo.stream_id = stream_id;
+> +		put_cmsg(msg, SOL_QUIC, QUIC_STREAM_INFO, sizeof(sinfo),
+> +			 &sinfo);
+> +		if (msg->msg_flags & MSG_CTRUNC)
+> +			msg->msg_flags |= sinfo.stream_flags;
 > +
-> +	/* Install initial encryption keys for handshake. */
-> +	err = quic_crypto_set_cipher(crypto, TLS_CIPHER_AES_GCM_128);
-> +	if (err)
-> +		goto free;
-> +	if (outq->version)
-> +		packet->version = outq->version;
-> +	inq->version = packet->version;
-> +	err = quic_crypto_initial_keys_install(crypto, active, packet->version,
-> +					       false);
-> +	if (err)
-> +		goto free;
-> +	err = quic_crypto_set_token_secret(crypto);
-> +	if (err)
-> +		goto free;
+> +		/* Update flow control accounting for freed bytes. */
+> +		quic_inq_flow_control(sk, stream, freed, GFP_KERNEL);
+> +	}
 > +
-> +	/* Add socket to hash table, change state to ESTABLISHING, and start
-> +	 * idle timer.
-> +	 */
-> +	quic_set_state(sk, QUIC_SS_ESTABLISHING);
-> +	err = sk->sk_prot->hash(sk);
-> +	if (err)
-> +		goto free;
-> +	quic_timer_start(sk, QUIC_TIMER_IDLE, inq->timeout);
-> +	quic_timer_start(sk, QUIC_TIMER_PATH, paths->keepalive_interval);
+> +	inq->unread_bytes -= bytes;
+> +	quic_inq_data_rfree(len, sk); /* Release receive memory accounting. */
+> +	err = (int)copied;
 > +out:
 > +	release_sock(sk);
 > +	return err;
-> +free:
-> +	quic_set_state(sk, QUIC_SS_CLOSED);
-> +	quic_conn_id_set_free(source);
-> +	quic_conn_id_set_free(dest);
-> +	quic_crypto_free(crypto);
-> +	goto out;
 >  }
 >  
->  static int quic_hash(struct sock *sk)
->  {
-> -	return 0;
-> +	struct quic_path_group *npaths, *paths = quic_paths(sk);
-> +	struct quic_data *alpns = quic_alpn(sk);
-> +	struct net *net = sock_net(sk);
-> +	struct hlist_nulls_node *node;
-> +	struct quic_shash_head *head;
-> +	union quic_addr *sa, *da;
-> +	struct sock *nsk;
-> +	int err = 0, any;
-> +	u32 hash;
-> +
-> +	sa = quic_path_saddr(paths, 0);
-> +	da = quic_path_daddr(paths, 0);
-> +	if (!quic_is_listen(sk)) {
-> +		/* Hash a regular socket with source and dest addrs/ports. */
-> +		head = quic_sock_head(quic_sock_hash(net, sa, da));
-> +		spin_lock_bh(&head->lock);
-> +		__sk_nulls_add_node_rcu(sk, &head->head);
-> +		spin_unlock_bh(&head->lock);
-> +		return 0;
-> +	}
-> +
-> +	if (quic_alpn(sk)->data)
-> +		static_branch_inc(&quic_alpn_demux_key);
-> +
-> +	/* Hash a listen socket with source port only. */
-> +	hash = quic_listen_sock_hash(net, ntohs(sa->v4.sin_port));
-> +	head = quic_listen_sock_head(hash);
-> +	spin_lock_bh(&head->lock);
-> +
-> +	any = quic_is_any_addr(sa);
-> +	sk_nulls_for_each(nsk, node, &head->head) {
-> +		if (net != sock_net(nsk))
-> +			continue;
-> +		npaths = quic_paths(nsk);
-> +		if (memcmp(quic_path_saddr(npaths, 0), sa, sizeof(*sa)))
-> +			continue;
-> +		if (quic_path_usock(paths, 0) != quic_path_usock(npaths, 0))
-> +			continue;
-> +
-> +		/* Take the ALPNs into account, which allows directing the
-> +		 * request to different listening sockets based on the ALPNs.
-> +		 */
-> +		if (!quic_data_cmp(alpns, quic_alpn(nsk))) {
-> +			err = -EADDRINUSE;
-> +			if (!sk->sk_reuseport || !nsk->sk_reuseport)
-> +				goto out;
+>  /* Wait until a new connection request is available on the listen socket. */
 
 [Severity: Medium]
-Is it safe to call quic_outq_wspace() from poll without the socket
-lock?
+This check runs before the cmsg loop, so *has_hinfo is still false when
+it returns -EPIPE.
 
-quic_outq_wspace() does plain loads of the u64 outq->max_bytes and
-outtq->bytes, and reads each of them twice:
+The error path in quic_sendmsg() deliberately skips sk_stream_error()
+for handshake sends:
 
-    if (wspace <= 0 || outq->max_bytes <= outq->bytes)
-        return 0;
-    len = min_t(u64, wspace, outq->max_bytes - outq->bytes);
+	if (err < 0 && !has_hinfo && !(flags & MSG_QUIC_DATAGRAM))
+		err = sk_stream_error(sk, flags, err);
 
-Both fields are written under the socket lock by sendmsg() and by
-MAX_DATA handling.
+Take a QUIC_HANDSHAKE_INFO send without MSG_NOSIGNAL on a socket that
+is already closed. It takes this early return with has_hinfo false, so
+sk_stream_error() raises SIGPIPE. If the socket instead closes while
+the same send sleeps in quic_wait_for_send(), has_hinfo is true and no
+signal is sent.
 
-If a send moves outq->bytes past outq->max_bytes between the check and
-the subtraction, the result wraps to a huge value and poll() reports
-EPOLLOUT with no space available. That can happen on 64-bit too. On
-32-bit, the u64 loads can also tear when a counter crosses a 4 GiB
-boundary, giving a spurious or a missed EPOLLOUT.
+A TLS handshake helper that doesn't ignore SIGPIPE would be killed if
+the peer aborts the handshake just before it sends its next flight.
 
-The sk->sk_state reads through quic_is_listen() and quic_is_closed(),
-and the sk->sk_err read, are plain loads as well. tcp_poll() uses
-inet_sk_state_load() and READ_ONCE() for these.
-
-Should poll take a single READ_ONCE() snapshot of each field, with
-matching WRITE_ONCE() on the writers? And how should the 32-bit case
-be handled?
-
-[Severity: Medium]
-Should the link-local case check sin6_scope_id against
-sk->sk_bound_dev_if?
-
-A link-local address is accepted here as long as sin6_scope_id is
-non-zero and names some device in the netns. __ip6_datagram_connect()
-and tcp_v6_connect() also require:
-
-    if (!sk_dev_equal_l3scope(sk, usin->sin6_scope_id))
-        return -EINVAL;
-
-The scope_id is then kept in the path address, and quic_get_dev_if()
-prefers it over sk->sk_bound_dev_if for any link-local address. That
-result becomes flowi6_oif in quic_v6_flow_route() and bind_ifindex in
-quic_v6_udp_conf_init().
-
-So a socket confined with SO_BINDTODEVICE, or placed in a VRF, can
-bind() or connect() to a link-local address on another interface and
-send its traffic out of that interface. Should this return -EINVAL
-when sk_dev_equal_l3scope() fails, for both bind() and connect()?
-
-> +
-> +			/* Support SO_REUSEPORT: allow multiple sockets with
-> +			 * same addr/port/ALPNs.
-> +			 */
-> +			err = reuseport_add_sock(sk, nsk, any);
-> +			if (err)
-> +				goto out;
-> +			__sk_nulls_add_node_rcu(sk, &head->head);
-> +			goto out;
-> +		}
-> +		/* If ALPNs partially match, also consider address in use. */
-> +		if (quic_data_match(alpns, quic_alpn(nsk))) {
-> +			err = -EADDRINUSE;
-> +			goto out;
-> +		}
-> +	}
-> +
-> +	if (sk->sk_reuseport) { /* Allocate reuseport group if enabled. */
-> +		err = reuseport_alloc(sk, any);
-> +		if (err)
-> +			goto out;
-> +	}
-> +	__sk_nulls_add_node_rcu(sk, &head->head);
-> +
-> +out:
-> +	spin_unlock_bh(&head->lock);
-> +
-> +	if (err && quic_alpn(sk)->data)
-> +		static_branch_dec(&quic_alpn_demux_key);
-> +	return err;
->  }
->  
->  static void quic_unhash(struct sock *sk)
->  {
-> +	struct quic_path_group *paths = quic_paths(sk);
-> +	struct quic_request_sock *req, *tmp;
-> +	struct net *net = sock_net(sk);
-> +	struct quic_shash_head *head;
-> +	union quic_addr *sa, *da;
-> +	u32 hash;
-> +
-> +	if (sk_unhashed(sk))
-> +		return;
-> +
-> +	sa = quic_path_saddr(paths, 0);
-> +	da = quic_path_daddr(paths, 0);
-> +	if (quic_is_listen(sk)) {
-> +		/* Unhash listening socket; drop pending requests. */
-> +		list_for_each_entry_safe(req, tmp, quic_reqs(sk), list)
-> +			quic_request_sock_free(sk, req);
-> +		if (quic_alpn(sk)->data)
-> +			static_branch_dec(&quic_alpn_demux_key);
-> +		hash = quic_listen_sock_hash(net, ntohs(sa->v4.sin_port));
-> +		head = quic_listen_sock_head(hash);
-> +		goto out;
-> +	}
-> +	head = quic_sock_head(quic_sock_hash(net, sa, da));
-> +
-> +out:
-> +	spin_lock_bh(&head->lock);
-> +	/* If socket was part of a reuseport group, detach it. */
-> +	if (rcu_access_pointer(sk->sk_reuseport_cb))
-> +		reuseport_detach_sock(sk);
-> +	__sk_nulls_del_node_init_rcu(sk);
-> +	spin_unlock_bh(&head->lock);
->  }
->  
->  static int quic_sendmsg(struct sock *sk, struct msghdr *msg, size_t msg_len)
-
-[Severity: Medium]
-Should quic_hash() also require a matching sk_family and
-ipv6_only_sock() before calling reuseport_add_sock()?
-
-The only conditions for joining nsk's group are the netns, a memcmp()
-of the path[0] saddr, the same UDP tunnel socket and identical ALPNs.
-inet_reuseport_add_sock() additionally requires:
-
-    sk2->sk_family == sk->sk_family &&
-    ipv6_only_sock(sk2) == ipv6_only_sock(sk) &&
-
-Two setups seem to get through:
-
-- Two AF_INET6 listeners on [::]:443, one with IPV6_V6ONLY=0 and one
-  with IPV6_V6ONLY=1. With a dual-stack tunnel socket (the default),
-  both match the same tunnel socket and end up in one group.
-- An AF_INET listener on 127.0.0.1:443 and a dual-stack AF_INET6
-  listener on ::ffff:127.0.0.1:443. quic_v6_get_user_addr() converts
-  the mapped address to AF_INET, so the stored saddr is identical and
-  both use the same AF_INET tunnel socket.
-
-For an IPv4 Client Initial, quic_listen_sock_lookup() skips the v6only
-listener in quic_v6_cmp_sk_addr() and picks the dual-stack one. Then
-reuseport_select_sock() can return any member of the group, including
-the v6only listener.
-
-That delivers IPv4 connections to an IPV6_V6ONLY socket and mixes
-address families in one reuseport group. Should a mismatch here fail
-with -EADDRINUSE, or be skipped so the socket gets its own group?
+Should the closed/listen check move after the cmsg loop? Or should the
+SIGPIPE decision be based on state that is already known before this
+return?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797120240.git.lucien.xin%40gmail.com

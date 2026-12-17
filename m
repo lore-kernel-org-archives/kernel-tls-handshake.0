@@ -1,88 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.132
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442238;
-	b=d89nJDrAD90OGcpbLg2Edu/PU9CqNwV/o+Fe4p/ucJtWK3UQIIOVHGnbWNbO00jkyN0V
-	 518iW114KCZNrFDBW9DtvUeZOi81j3qFl56PXAkJqNL1c+p8GiHyYoGHefSRXl2KhtGWE
-	 t72zh07Bkd0NmSOSFNzuuaRU8u1QWfcV8ElsRQObAaybnGDKyuFeDRnxW162jMb8fkWiH
-	 eSOacwZfuc5dPEAhJ03NDF72zuEXYqLBCtVoW0N9hI20Ilg5ZjVGuBitbbmgWwdqRUi2Y
-	 ObiFdeKE5gavJKLqLA09G7GFZAtqFaMnWlYmEhTH1ai1DHn7fEmUX0zrRWc87MVYWCg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442238;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JAYKazVQa5g5ALHCb3Y+uV3bpTKS1AJtBODvKEq2F/s=;
-	b=j7zwiN4yNorSwy/gQ/jqsBEEHf/ULq9+aObE8dtpxYTb6so5mTOaehatsMC4LT/lpNgq
-	 ToLy7Np28+EWUTJ0AW7ujLJsjiWcyUkk26RhYqBxsVjIyXEPokuYE5XaANPH9lrUU0eKQ
-	 PkDeUdowZVY72YGluufmbK5dRcpZoflKJF0/BQIgS8QjFrFITAbU0zM1idlQIxPlaZm5w
-	 O8BoD8G7KG3tHB/vsAUUK9gsQkED2w8Z2UucpmZNy8bNqW7rGnFW2MPo5x59sJz6Vo1uZ
-	 Mv2WvJlBiQxglEGdxvYyUvYqOSDatjcjnRnS6XKkgDcjIDUtZVe36MqBOoDFxQHPfiw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KFQE0CEb;
-	arc=none smtp.remote-ip=74.125.224.132
-Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797514134;
+	b=ASrs3XW7mTOIdyVBaG8FAqobUo3UaehMcKDH50um8m8Bv7Cu8D57F6qO/IWWx77W4gEv
+	 6W34PegeSkMICCs/eGMDqA1Ew0ZZvysetx7ObxYbuN7LAlaXOUe+HZkD4y0iu0neEVB4K
+	 bY52uJgsEXbSRDFnjO7PpjXRPI5jQzR2QoFPduzHkykE3H6RsZQ98+tQc+QHIPBSYD/aV
+	 6CfKFH03gnBG/tQIrss/SIpRjfYKAnNvizRfjGlq6lz975IEHQ9Wfu1gbjXvDhD6hafhI
+	 UU6Hn31RWQNhyg3DCno4St4DVTxmPqAF+1QvAzq7TDfeKVuH7vn2loUaK/uDkwPUM5w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514134;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=2w5KTs2Qk+YbyszAA3qVxxRCnWkJoGqdvrpabQKAnEI=;
+	b=EuoTJJT31kmhgNf9p0UWomcQFnpDuL//a026oO81JlZXD40PAMNLYMVx7k73zstFNp+5
+	 G6BLBJPdldLE4kkvk6EQ0pPV12KtqhDPSmpNQYo1UKotZX6QIvZZdrcziBPmXPd4SkT2P
+	 Cev9FDKrAWiJynaV9zpaxaZqgER8AYmBOLxeH4nFY0ovPsstdrHss4cxJX0zhn7d4BVbV
+	 hMqYzRUWKzFJv4gM5oyARjbuKjkiR527C6ln2LqESI8kh7oV9r/y6iSzrjKYpbwA3+D/8
+	 0f0CuCVkZ0sFG3s6LeEs6ktuoDHEy5/fN8H6RJCvEmLp2gKb1fH3dqTFU42h+gyddlA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDPeiFoB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB3DB606A32F;
+	Thu, 17 Dec 2026 13:28:54 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDPeiFoB
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797514134;
+	b=WI0tlBKXX5k/mXVRqad65Z2JNjog2RqP+OY/uGukfXOCKMSdIsUUMvspwCSFERDMi3Yx
+	 UYpp4vFG+Tox/QmBj81+O9RMc/TVmoDM6b+dpkwkLxu1+Mt15PmxB3z+5u/RszCsC9Lqu
+	 S8PxGpX1yvOVXRJx9WoDfzxCM0aZll0jt1KsDlhYU7eGTL38CPx2QPxtmRDph3f/sG9B5
+	 XWcbFS93hQzhGxVfAX9XETxO8HtrXhkLKABtBj7A8Pyz9foJJ9O8yEtsJWSAeokqSqdad
+	 qc/u+Jtr3+hsrhTNygU1XLje/aTlVne0+PEg41q96Nxpga3kcizzU5T+q4efGUF5t2w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797514134;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=2w5KTs2Qk+YbyszAA3qVxxRCnWkJoGqdvrpabQKAnEI=;
+	b=wBrr7rtjRVUfEfau5ViNpuWPtzMTJAOKWeoftzuc35iwG04XM1UcWSCyNlHcIFRtv1gG
+	 m25DOpQiE4F6bUxIAOZXyaLo+XSFKKck/+EZyBWEMUjDAKbwaGiOMD0QmO54MmAOUlPdV
+	 nJueQWizBz0W2Kq3HxMVHaoaiBQxGGRCSci7jBcRVQ61OzVQZ/lIODo1xRmvcpw+nwr1M
+	 nZESnyQUE2w6pZ+VJVSOlhGAaE/a9iT8b+fJc/UNWM2s3vmuTfFr0Q489ykLTwilHnj0d
+	 1SApN4Vi0QsFUNAraHIeRFHMYmUVVo3ResMwIg6vpvnA246MurbPRIPr0uF03kvuTgg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2CBA606A31D
-	for <kernel-tls-handshake@lists.linux.dev>; Wed, 16 Dec 2026 17:30:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2CBA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KFQE0CEb
-Received: by mail-yx2-f4.google.com with SMTP id 00721157ae682-8b7d067fa27so388997b3.0
-        for <kernel-tls-handshake@lists.linux.dev>; Wed, 16 Dec 2026 09:30:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797442237; x=1798047037; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JAYKazVQa5g5ALHCb3Y+uV3bpTKS1AJtBODvKEq2F/s=;
-        b=KFQE0CEb5Fmg3uC7ULVcLelEG0oTar0mG9om4hComqo9kBtqFjUJ/gTSL6eAXmGcwA
-         Bl+1LYghss0ebnBh0nddDYOx5Q+lCxswpTbVmRa2PCrr77YyvMwcDaKPeuqVT5ylYhe2
-         6g4eeUmensUr/BHFpTNQvpgySHDrF/S+eg6Dqm2JgpeTeHU8eGTY18yQ236Db5QL/egH
-         P5rA+pqTvhBkPTHtGSL5agbO6pd6TbMr5qHkorgCX1mWWS+fs5rDp7zLg+y74owM2QfF
-         F2mLDUllPzJxIP6H5taFGf0hu+SbeAIHWYaJxnq/kasLGzGw7/BgLRxouU1RtFN3YOa3
-         AZMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797442237; x=1798047037;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JAYKazVQa5g5ALHCb3Y+uV3bpTKS1AJtBODvKEq2F/s=;
-        b=Pq0iTED5lm6FCx0k0eG7/QEepcIciIaxaFpmc9HpRrzEsbFrGZHI5fQNMO63lrDfls
-         4mMHrdowX8KKzAMTwh3DJEGWrcjIdWXZ8YVrJv7FcuxmNXvOE38++OH601lWWsPxstg+
-         V9ZWgKafHatll8pz6Gc9DXXQLWQUr9SiKAfVEw9V1lr5MURyneTQGTJfJQqU3H5JvgFN
-         i7khTeP//hYr+3WXolf0rDEfiqJbPEbm0dWSqE54bICn3qNE+nMp44PD5XkqjjbikH33
-         7Gm1fpAqtPTWwwUn0QGHVYjZdzoKCS+tJtX4kKP7SKmLRVcLXvJKXQdItBf8P5CuuANo
-         JLuw==
-X-Forwarded-Encrypted: i=1; AL+hErFk/X7+m0de64ZbP50AmT5xjt4UHU6bCo5U1W7qRDbcapXmD3WTSfMgv2OemNrlImGrdb1F2E2C18d6EKCsCeFmWRooow==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHznvqfJz8Z2IlyUZHVGk30CpbNOlHrjxAAxG55FN7999O2aLU7
-	KlRd/cCUK90rAYhrEPr7DE/8BapYrzyJw664Fmh89bW7Ylo73XI95sxW
-X-Gm-Gg: AZFdTZfJ8CVqwsOyWItHaIAdGuAR3d2Q3ncGTkH9T4xr2WGzSyf8V5km7F25NuQK3Af
-	ehnWEkrp8rs4Vkf3hJFxD0wWvQHlImTyTG6AxzjZn6tO02vVCXlmbQSk3rE0G+t8cIXAFi6NsQy
-	xtcuvjVoImWzE3D8yeXHrl8HQThLSiNZnkC79ErlbiOFbr/D7moFfrKm4x3mveKWSnCZbc18vgQ
-	zUXhePdttiH3bvgJM8g/m1EFGuaUxwwWU45PKhA9NPEgaRJprSuWC9FhFcHSKYt/H+z+BXHYllc
-	LspASiT5lMZfnkxvVCSPaWefusveVG4HNayFNv/p5o2ttx2qTwGCmyP+zKer5UsbLsFBlA6kdEF
-	9RAnGXP2wE1KW+ChMvxIUgQaVrsj3Hwpm4DLllR4dWiJXosfkKE12QzgAnBHae/5xpn+ns/oyDV
-	CzCLRGtzCs3zvusEdutaoyj2oOU5yigwWTtkvl839IiR5lOJ7ykyM3fvOIrQu8L2JgTWgAdcidB
-	5xUn3W3I0V2du9DY7URBd+za7uHXQ3mIvjPAXzU24E+XxedEbbF66n5HO07ZpRRct5KwwfqoCQy
-	AzYKubGNHUt3+6amFWTrpM7NP03jI87DpX0SBH0xb6LcpkltkCvFpb0Z9A==
-X-Received: by 2002:a05:690c:34c9:b0:8b5:f473:aca4 with SMTP id 00721157ae682-8b7bf2b8ca8mr13946077b3.61.1797442236693;
-        Wed, 16 Dec 2026 09:30:36 -0800 (PST)
-Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a84834e8sm27092097b3.40.2026.12.16.09.30.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 09:30:35 -0800 (PST)
-Message-ID: <f37570a4-b336-4150-8688-a4e21ba058aa@gmail.com>
-Date: Wed, 16 Dec 2026 12:30:34 -0500
+	by smtp.kernel.org (Postfix) with ESMTPS id 67C021F01564;
+	Thu, 17 Dec 2026 13:28:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797514134;
+	bh=2w5KTs2Qk+YbyszAA3qVxxRCnWkJoGqdvrpabQKAnEI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=NDPeiFoBeBO/Db8I7gDXCeZNPBo+6XrqNN5ekgHDvHzLejM6gMtrjXIeP0pk2konU
+	 Mm1yad+LKn1dbuZNkld0kgBDtZU8+gk6XL+Gfzyh6atrvz/YJOD2ZevWKRfboL01Qt
+	 2wKRF91Gy3lLIUrgse6b4k0nnDcTqoJh6UH98Jkck4csKLIDHYSW3bM5XXDDnpNiAA
+	 8tQRM1pr68V5jEKdN1P0vCFC2pOnx2Wg7wflx6Ou46jsgTkvBpc3YFeNBDSOMnzex3
+	 RVV4Uel3QsQ9d1CNDPXplZcCR9Doa6SyrUPSJjEVxggCIcUUzvem0YqBhiE3Qol8id
+	 Nfg3oaahA1xKQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BBB0754CA7;
+	Thu, 17 Dec 2026 13:28:52 +0000 (UTC)
+From: Martin Belanger via B4 Relay <devnull+martin.nvme.dev.gmail.com@kernel.org>
+Subject: [PATCH RFC net-next v3 0/4] tls, handshake: TLS 1.3 KeyUpdate for
+ kernel TLS consumers
+Date: Thu, 17 Dec 2026 08:28:24 -0500
+Message-Id: <20261217-keyupdate-handshake-rfc-v3-0-e45efc101fde@gmail.com>
 X-Mailing-List: kernel-tls-handshake@lists.linux.dev
 List-Id: <kernel-tls-handshake.lists.linux.dev>
 List-Post: <mailto:kernel-tls-handshake@lists.linux.dev>
@@ -92,72 +84,274 @@ List-Unsubscribe: <mailto:kernel-tls-handshake+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kernel-tls-handshake+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC net-next 0/4] tls, handshake: TLS 1.3 KeyUpdate for
- kernel TLS consumers
-To: Sabrina Dubroca <sd@queasysnail.net>
-Cc: John Fastabend <john.fastabend@gmail.com>,
- Jakub Kicinski <kuba@kernel.org>, Chuck Lever <cel@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Willem de Bruijn <willemb@google.com>,
- Donald Hunter <donald.hunter@gmail.com>,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Hannes Reinecke <hare@kernel.org>,
- =?UTF-8?Q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
- Eric Biggers <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>,
- Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>,
- Alistair Francis <alistair.francis@wdc.com>, netdev@vger.kernel.org,
- kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org,
- drbd-dev@lists.linbit.com, linux-crypto@vger.kernel.org,
- linux-kernel@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>
-References: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
- <ayLDQy1TI9W8IYS3@krikkit>
-Content-Language: en-US
-From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <ayLDQy1TI9W8IYS3@krikkit>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WOzQ6CMBCEX4X0bA2sFNGTiYkP4NV4KO0CFflJW
+ xoI4d0teOFiPM7OzjczEYNaoSHnYCIanTKqbbw47AIiSt4USJX0mkAISQRRSCsc+05yi9Tb0pS
+ 8QqpzQSXEGcsB5Ikx4tOdxlwNK/lB7rfrcmvQ0gYHS57fB9NnLxR24S92qYxt9bhucdEa/FvrI
+ hrSGMQJjjnLIBGXoubqvRdtvbY42HKS3xzwnBAwRs7SFAXfcuZ5/gDI5ZI1KQEAAA==
+X-Change-ID: 20261210-keyupdate-handshake-rfc-d24b5f22d955
+To: Sabrina Dubroca <sd@queasysnail.net>, 
+ John Fastabend <john.fastabend@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
+ Chuck Lever <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>, 
+ Donald Hunter <donald.hunter@gmail.com>, 
+ =?utf-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>, 
+ Hannes Reinecke <hare@kernel.org>, 
+ =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
+ Eric Biggers <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
+ Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+ Alistair Francis <alistair.francis@wdc.com>, 
+ David Laight <david.laight.linux@gmail.com>, 
+ Martin Belanger <martin.nvme.dev@gmail.com>, netdev@vger.kernel.org, 
+ kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org, 
+ linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Martin Belanger <martin.belanger@dell.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797514132; l=11031;
+ i=martin.nvme.dev@gmail.com; s=20261014; h=from:subject:message-id;
+ bh=qTEHHirYM+Pe64dtr9ZFfYjv5xjsUuwBU3jodxDSmiA=;
+ b=y3T47rUEOTts+2s/WJTy1Kc/nLbRunZ57fBbpzI8/pbCqKPZd3h5CVHDsAlXeKnOTDBkYQH4L
+ +SAqcp6uxDXDxuekQb+w8PxKhMWUveCd5eSJ4p3/bZMMJFq1nbs9DYb
+X-Developer-Key: i=martin.nvme.dev@gmail.com; a=ed25519;
+ pk=4K+XXetGK35w2LzRRddd/bbHawZU222BN+YZRuSpN+k=
+X-Endpoint-Received: by B4 Relay for martin.nvme.dev@gmail.com/20261014
+ with auth_id=1176
+X-Original-From: Martin Belanger <martin.nvme.dev@gmail.com>
+Reply-To: martin.nvme.dev@gmail.com
+
+kTLS does not handle TLS 1.3 KeyUpdate. It never sends one, and when it
+receives one it blocks the socket until user space installs the next
+key. Kernel consumers whose handshake runs through net/handshake
+(NVMe/TCP, SunRPC for NFS, and the DRBD 9 rework [1]) have no user
+space to do that, so a KeyUpdate from the peer stops their connection.
+RFC 9846 section 5.5 also requires a key update before 2^24.5 records
+with AES-GCM. A busy NVMe/TCP queue can reach that in minutes.
+
+v3 is a redesign that follows Sabrina's comments on v1 [4]. Please skip
+v2.
+
+Design
+======
+
+- tlshd passes the TLS 1.3 application traffic secrets in the DONE
+  command. There are no new socket options. User space TLS libraries
+  get nothing new.
+- net/handshake does the whole rekey: it keeps the secrets, parses and
+  builds KeyUpdate messages, derives the next keys, and decides when to
+  send.
+- kTLS only calls rx_record() for a received handshake record, and
+  tx_record() when the TX key reaches its record limit. Both calls run
+  under the locks kTLS already holds. kTLS passes two functions to them:
+  send a KeyUpdate and install the next TX key, and install the next RX
+  key.
+
+Patch 1 is only a refactor: it turns existing code into a function that
+can be called from more than one place. Not counting patch 1, net/tls
+and include/net/tls.h grow by 95 lines of code. In v2 it was 226.
+
+Alternatives
+============
+
+- Plain calls instead of function pointers. NET_HANDSHAKE is a bool and
+  TLS can be a module, so net/handshake cannot call exported kTLS
+  functions. NET_HANDSHAKE could become a tristate, but with SUNRPC=y
+  and TLS=m it must still be built in.
+- The consumer does the rekey with the existing interface (read the
+  KeyUpdate, set TLS_RX; send a KeyUpdate, set TLS_TX). Each consumer
+  would need this code, and would have to keep its other senders out
+  between the KeyUpdate and the new key. Here it exists once, under
+  locks that already exist.
+
+Peers without KeyUpdate support
+===============================
+
+The RFC requires every peer to handle a KeyUpdate. Linux without this
+series does not. TLS has no way to ask the peer. Today such a connection
+runs past the AES-GCM limit. With this series on one side only, the
+connection stops at the first KeyUpdate. Tested with NVMe/TCP and a
+lowered record limit:
+
+- new host, old Linux target: the target drops the KeyUpdate and makes
+  no more progress. The host recovers after the I/O timeout (30 s) and the
+  reconnect delay (10 s).
+- old host, new Linux target: the host detects the KeyUpdate and
+  reconnects after 10 s.
+
+The data was correct in both cases. This can happen every 2^24 records
+per queue, so I think there must be a way to only answer KeyUpdates and
+not start one. It could be a setting of tlshd, passed in the DONE
+command. Chuck, Hannes: do you agree, and what should be the default?
+
+Device offload
+==============
+
+Patch 1 moves the key install out of do_tls_setsockopt_conf(). A key
+from an in-kernel KeyUpdate then takes the same path as a key update
+set with TLS_TX or TLS_RX. For now the handler attaches only to sockets
+that use software crypto in both directions. Other sockets get no
+KeyUpdate. When TLS 1.3 device offload with rekey [2] lands,
+tls_device_sendmsg() needs the same call.
+
+Patches
+=======
+
+1. tls: move the key install out of do_tls_setsockopt_conf()
+   The code moves to a new function, tls_install_crypto_info(), so that
+   the in-kernel rekey can call it too. No functional change.
+2. tls: let an in-kernel handler perform KeyUpdate
+3. handshake: pass the traffic secrets in the DONE command
+   Attributes 5 and 6. Attribute 4 is reserved for the tag attribute of
+   the TLS session tags series [3], so the two series can merge in
+   either order.
+4. handshake: perform TLS 1.3 KeyUpdate
+
+The matching tlshd change (about 40 lines) reads the secrets from
+GnuTLS and adds them to the DONE command. I will post it to
+kernel-tls-handshake once the interface is settled. tlshd detects
+support from the policy of the DONE command. An older tlshd sends no
+secrets, and the socket works as today.
+
+Tool use
+========
+
+I developed this series with the help of an LLM coding assistant. It
+drafted code, tests and changelogs, and helped with analysis of the
+kTLS and net/handshake sources and of the RFCs. I reviewed, edited and
+tested all of it, and I am responsible for the content.
+
+Testing
+=======
+
+NVMe/TCP host and target in one VM (virtme-ng), with tlshd, on a kernel
+with KASAN and lockdep, with the record limit lowered to 3000:
+
+- AES-128-GCM and AES-256-GCM: 38 KeyUpdates per run. Each one sent was
+  received, data written and read back with O_DIRECT matches, and the
+  controller did not reconnect.
+
+With a test module (not part of this series) that attaches the handler
+to user space sockets, on the same kernel:
+
+- AES-128-GCM, AES-256-GCM, AES-128-CCM and ChaCha20-Poly1305, KeyUpdate
+  in both directions, with and without update_requested
+- secrets that do not match the installed keys, wrong secret lengths,
+  and SM4 are refused
+- malformed KeyUpdates, KeyUpdate floods, zero-length handshake records
+- nonblocking and blocking senders with full socket buffers, and a
+  KeyUpdate from the peer while the sender sleeps
+- TLS_TX and TLS_RX from another thread while senders sleep
+- a KeyUpdate that is due on a reset connection
+
+tools/testing/selftests/net/tls passes. Each patch builds without
+warnings with W=1 for net/tls and net/handshake, with TLS=y and TLS=m.
+
+Speed, net-next against this design, 9 runs each, no debug options: no
+difference above 0.5% for NVMe/TCP (4k random I/O, 128k writes), and
+none outside the noise for the CPU time per record of a kTLS sender.
+I measured a version before the last cleanup. The code that runs for
+each record is the same.
+
+Only NVMe/TCP is tested. The handler attaches for every consumer of
+net/handshake, so SunRPC (NFS) gets it too. Device offload is not
+tested, as I have no TLS offload hardware.
+
+Open points
+===========
+
+1. A way to only answer KeyUpdates, see above.
+2. No KUnit tests yet for net/handshake/keyupdate.c (message parsing,
+   HKDF test vectors). They will come with the first non-RFC version.
+3. Only the first message of a received handshake record is checked, as
+   in mainline. A KeyUpdate behind another message in the same record,
+   or split over two records, ends the connection. kTLS sends a
+   KeyUpdate in a record of its own.
+4. No TLS alert is sent for a malformed KeyUpdate. kTLS does not send
+   one for a decrypt error either.
+5. The module parameter keyupdate_records is meant for tests.
+
+[1] https://lore.kernel.org/r/20261211175147.688458-1-christoph.boehmwalder@linbit.com
+[2] https://lore.kernel.org/r/20260917224355.2288021-1-rjethwani@purestorage.com
+[3] https://lore.kernel.org/r/20261211-tls-session-tags-v4-0-849356f6c73c@kernel.org
+[4] https://lore.kernel.org/r/ayLDQy1TI9W8IYS3@krikkit
+
+Signed-off-by: Martin Belanger <martin.belanger@dell.com>
+---
+Changes in v3:
+- net/handshake does the whole rekey. kTLS only calls rx_record() and
+  tx_record() and passes two functions for the record layer (Sabrina)
+- Patch 2: a consumed KeyUpdate no longer counts as an empty record.
+  The limit of 8 KeyUpdates per second already stops a flood
+- Patch 4: check that the secrets match the installed keys
+- Patch 4: install keys with memalloc_noio_save()
+- Patch 4: drop keyupdate_request and the limit of 2^48 KeyUpdates,
+  which cannot be reached
+- Hannes's comments on patch 2 of v2: the code they are about is gone
+- Dropped Hannes's Reviewed-by on patch 4, as most of it changed
+- Cover letter: peers without KeyUpdate support, alternatives
+- Link to v2: https://patch.msgid.link/20261216-keyupdate-handshake-rfc-v2-0-02e4ea588eca@gmail.com
+
+Changes in v2:
+- Patch 1: drop the 'update' argument, NULL means the first key; set
+  tx_conf and rx_conf inside the branches (David Laight)
+- Patch 2: TLS_TX and TLS_RX return -EBUSY while a handler is attached.
+  This fixes the NULL pointer dereference when the handler is removed
+  while a KeyUpdate is sent (Sashiko). In my reply to v1 I said that v2
+  would take tx_lock instead. That can deadlock user space: a thread
+  that installs the RX key would wait for a sender that sleeps with
+  tx_lock held, because the peer does not read either.
+- Patch 2: count consumed records toward the empty record limit; move
+  the TX state to struct tls_sw_context_tx; end the connection on a
+  tx_record() error, when TCP did not accept the KeyUpdate, and on a
+  zero-length handshake record; release the handler under the socket
+  lock (Sashiko)
+- Patch 2: keep an update_requested that arrives while a KeyUpdate is
+  sent
+- Patch 2: not changed: a failed tls_rx_handshake() leaves the record
+  queued, like a failed decrypt does today
+- Patch 2: dropped Hannes's Reviewed-by because of these changes
+- Patch 3: clear the secrets in the netlink message; explain attribute 4
+  (Sashiko)
+- Patch 4: check the secret length against the cipher (Hannes, Sashiko);
+  initialize next[] (Hannes)
+- Patch 4: refuse SM4; record limit of 2^23 - 1 for AES-128-CCM; 64-bit
+  jiffies for the rate limit; document the module parameters;
+  keyupdate_request needs CONFIG_DEBUG_KERNEL; set 'asked' only after
+  the KeyUpdate was sent (Sashiko)
+- Patch 4: keyupdate_records can only lower the limit of the cipher
+- Cover letter: correct the v1 test results
+- Link to v1: https://patch.msgid.link/20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com
+
+---
+Martin Belanger (4):
+      tls: move the key install out of do_tls_setsockopt_conf()
+      tls: let an in-kernel handler perform KeyUpdate
+      handshake: pass the traffic secrets in the DONE command
+      handshake: perform TLS 1.3 KeyUpdate
+
+ Documentation/admin-guide/kernel-parameters.txt |   9 +
+ Documentation/netlink/specs/handshake.yaml      |  13 +
+ include/net/tls.h                               |  54 ++++
+ include/uapi/linux/handshake.h                  |   2 +
+ net/Kconfig                                     |   3 +
+ net/handshake/Makefile                          |   2 +-
+ net/handshake/genl.c                            |   6 +-
+ net/handshake/handshake.h                       |   2 +
+ net/handshake/keyupdate.c                       | 391 ++++++++++++++++++++++++
+ net/handshake/netlink.c                         |  25 +-
+ net/handshake/tlshd.c                           |  29 +-
+ net/tls/tls.h                                   |   2 +
+ net/tls/tls_main.c                              | 123 ++++----
+ net/tls/tls_sw.c                                | 108 ++++++-
+ 14 files changed, 706 insertions(+), 63 deletions(-)
+---
+base-commit: b7b7a42a794cd3db87b993dd6ae806271a039263
+change-id: 20261210-keyupdate-handshake-rfc-d24b5f22d955
+
+Best regards,
+--  
+Martin Belanger <martin.nvme.dev@gmail.com>
 
 
-
-On 12/16/26 11:58, Sabrina Dubroca wrote:
-> I'd really like to see something where ktls only calls the rx_record
-> op from tls_check_pending_rekey() (which would either abort, ignore,
-> or fully handle the RX rekey), and the tx_record op from
-> sendmsg_locked if the threshold has been reached (and that would also
-> fully handle the rekey, send a KeyUpdate and install the new key
-> together).
-
-Thanks, this is better. I have a prototype that works this way. The
-changes in tls_sw.c go from 268 lines to 93. It passes the TLS
-selftests and my NVMe/TCP tests. v3 will use this design.
-
-What stays in kTLS:
-
-- the threshold check and the two calls
-- dropping a consumed record in recvmsg, splice_read and read_sock
-- a helper that sends the KeyUpdate record, waits for the encryption,
-  and installs the key
-
-> > net/handshake is built in,
->
-> But... why?
-
-It is a bool in Kconfig, and I took that as fixed. It does not matter
-any more: kTLS passes two function pointers to the ops, one for the
-helper above and one to install the RX key.
-
-> Since you hook into tls_sw_sendmsg via _locked, tls_device_sendmsg
-> will also need to get that type of modification.
-
-Yes. For now, the handler is only accepted on sockets with software
-crypto in both directions. v3 will say so in the cover letter.
-
-> Uh? There's one tls_tx_maybe_update_key() per iteration of
-> tls_sw_sendmsg_locked()'s loop.
-
-You are right. I meant no indirect call per record. v3 will fix the
-text.
-
-Martin

@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798302196;
-	b=ykJXM5tWF0jd97HiDwpBBRaE5oZW/srIHO2qDW9/AYJimMZGMpYwbxQjeMYyq+TdRYUG
-	 92X5TMQtbaxF/xXFWXcAR8SQFQ8EUJLuZc6qts23+vCMhU27+Ntt2PdLFXjGBeN2MA0O9
-	 N+YportTQ9KNJhJX5i6ZTU43fWouB1VVb1AN6MutlHGEIy72k0SnIc+qScmmGI9k7WIfW
-	 Rul2jzSkO9ocSpBZktk3AIltI11tZgoWNyd39hscq0HDLxZPG41Rv6JfVNumJNMBiAqHm
-	 f+Ze3eJjijQ2Mwv6POBsoqdXygTMWx0IM6si5lN9IOttz6o+Wv8+AWGvwk2BgxOvZBg==
+	t=1798303784;
+	b=p5sOxHGRp7Xid074kB0i4oAORfh5jdIpBcehbelFB4R5IBmSxV2eSFKIK0zYqC9F25dZ
+	 /xjenkHihYSX/J3t4Ckpy/DaeVkHphiBoydFU3M9wi9ikL5J0MCPVKy7FsN2cqR+k1a1I
+	 ifRSMSxgUrqt6vm8QyaaN8m2+10j3sJyLk1j3w1Oz9UrHgIqGTyotXBWqGlkZB4LXCmEl
+	 A3w8LNboEJ+T0mzo3nEL3d3YYvmodPYmjQShq0VnnBZpgL6u2EB6vQzTs0YCdf6Ct76ra
+	 zzJAyG6XCI1QUdL0NHyoPRjuhlnnBJMkcEiL/TA6cr0/KpLMyBO08odxZB20IDX2Tzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798302196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798303784;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=PAL6nKYZF9EdAmvg5CO57jzMLlRLPBTD1X9rxBwfTWY=;
-	b=S+ux1fYEETZinFoCINZJUWvVaqL2ru2HChgH6DW1PMlzhqbrhQ3NDprkJdlJIURI+k3H
-	 4Ktb++wF06571FwlIOMyqdyszoyYGL1t67GogCCP5f4K4LnE+CBT0hMIcdpzyIp6Gl+Xs
-	 YOXg2GDqBDSfw+1iWsov3GbjCY/zZ4kQTKR67EYNFMvNuiQjawAMpLQmtMRSNfmwSugJ7
-	 rkREGwQ5Gbt3mVue7PZhhUVnPMOuOSvkRBxvhIN9ZShF7wqxkPCZ+kBpPf8I8ornttLzh
-	 A07h+60bjlQ7fQAzu+9LZtNW+siQRgOuwaPovSmZKTKHHsQi+JJjfbPtGIjxtizeVxA==
+	bh=CFXK07LKRuMhmLbocPpsbik8H82/9R/7zlEF7+2y4i4=;
+	b=iKZ08/qt5ENFCXNJ7gnsb5eDK7GxoeO/+ddpwslBEEXtBDHXmblZVCSkRBSVxMWEuguH
+	 l1IANjTyAvtNeR/FfQBhqIDIUctgSpF1F0IZSQa1Z8cFQ3qzCQwFX60e2bpA6btZ/WQe9
+	 jhthl9+U57oX9VfUGXDjvJxOzAS35I7hqtJU2YgbHWtH6mTMq/BcZH8euuZQ2ms0NT5Mp
+	 rVo9MpN7KHybOIyTCOjfVUMC5ooEH2CjGRnWTeSS8bPqG/GUWKneC3Kc0gIA6ExPAgQ3T
+	 xgaiZQ1BLn2LLwKmm00HJB7D9o2c69UKi2iyHpZU4UzxoI+pygp1jY+6lbm8cuDzRkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNjQMNyI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dlgyhRw+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3BA2606A31A;
-	Sat, 26 Dec 2026 16:23:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E19F606A31F;
+	Sat, 26 Dec 2026 16:49:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNjQMNyI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E68E41F000DA;
-	Sat, 26 Dec 2026 16:23:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dlgyhRw+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 992BE1F000DA;
+	Sat, 26 Dec 2026 16:49:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798302196;
-	bh=PAL6nKYZF9EdAmvg5CO57jzMLlRLPBTD1X9rxBwfTWY=;
+	s=k20260515; t=1798303783;
+	bh=CFXK07LKRuMhmLbocPpsbik8H82/9R/7zlEF7+2y4i4=;
 	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=QNjQMNyI0O0TixpB6Amuqs3Hw/A/iN2/z/zQJqcKBsWRr7AlWTdmC2TvGzQCmQBqU
-	 K2HH/H7LEG+S5mDoiUTJ5Hgi8D0ZZFjTmmM5TgEKAc9KM1jQyuZreqxG7pZ9QLGxtr
-	 0NTulUDfnQgGbmXfJxtukYHKZkz8KsBYtG2D4uyjm/dpRED6Yf/xRfTmOnNrsZNI1w
-	 a2lFhCSRScldMRf6N46NDRUQ4O9IEf3dta03o3ZguJqmdha3kSqWcv9XFOW9zK9/7P
-	 vYUdqAz4j0YkQMwRLH6JGSPzyFtgmrFsRi9rkuLmxjsEkcvxFNlnvCBF6pTwD11RjT
-	 WsYqSKJ5OFzbw==
+	b=dlgyhRw+Vq668P6BwE3ZEKngIF8MztLVs6khP6pGQxG7LajUrqdigOxKyd4ktsacY
+	 6BcqB7RYCSZ9CQypV+u8/coeRz+UXU6JQfBdORRlN8xdYJc72rLil7j4EhMk6mWYgL
+	 N2DieksqanTl/ljlziPP7CtZd9APxMXmLmeRzl5Ht+xJS1AP7yt1UY+Us47GjkdTTG
+	 kWMgc941NWXwUQ0KrKz5BiJiG927eGQlSX1svLiM+w91Ji4QBoP+cNY02+nmgiNRvn
+	 G9orDmXjW+eE/3G+PpGUuwtu3wRQSeKzY3f2A+D+mYrA/glxQhfgXrkvw+SqJtW0uc
+	 ZtZEu9q4CbQXw==
 Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 3D62FF40066;
-	Sat, 26 Dec 2026 11:23:15 -0500 (EST)
+	by mailfauth.phl.internal (Postfix) with ESMTP id BB058F40066;
+	Sat, 26 Dec 2026 11:49:42 -0500 (EST)
 Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Sat, 26 Dec 2026 11:23:15 -0500
-X-ME-Sender: <xms:8-kva8DnMDUcyKwEmHIgFCLphSmLfnWg8z2xC2VXR6qH23X0Rg52MA>
-    <xme:8-kva5UAmJYAUuXJd_X-IwSQAuAOyDwNUSwsTiQ-AXMX4L7nWhmAba92J9ajkQhKr
-    g4ZInz6S9IYsafD_dSarAb-sfLh3Zg2xkmldO7E2T4Wc9ca8CHvANFi>
-X-ME-Proxy-Cause: dmFkZTGL5vOiDdEkfyjsUokBL1F7b7XK2Vli95mV2LZja2+oAyscAPQWpn8mXT8BakyRHh
-    HkNe6YoojbbNTWMtPPWRF58aERle04WuhbU/pcC7bOTbJlpPrfjVqqdI6s9zOLn9qg8si6
-    gT40lSd080Y7lFvI8imI867ZasgrprYwhx9qvFkBpzRo99qDwwIK/vShNmdDABTRy1SkYq
-    MVWjDV3FGar2R2NKeno2xAoavU/hTK9f/3NRD5dCu9f6UWC5/4x9hhzGBRAR7gam7D0SS0
-    OLdAjq80+J9lUdl4K9rVlnY2BYl+NFiHA1QrT4UpWObTFHImRNBcHwcaV7QSOSjVP9dul0
-    ZpiXCDtELH9ncxAylN7yIgCrq3sc3EeeaEbgF4yMeY7tHWRtJyhARuFtTYTeN0C2bYfuPM
-    q9zuXFzK1yiz08x5TNQpZb6r8X2RFilnyPwwNaq16KeV+aRYwj5N+BcgZaKD9LT/4Fut/J
-    2oLMuO+7gL2V0pU3+/rSnC//VDHRp6lbPQF1FiqaG9/8ZJXyB9DvPNGaJsc+H+MHA8Jxee
-    ggT4Fl0kcwYJkdYs18nDembncnw8xcAW6XLp3K7N5u2ubIfIQ5e3Yt7gZWutD5CeDJa/88
-    gDAabriNYLo7Lk1TYNBUVv2jT2MWBu+4uVJr8cj/2aCNcSR7uMV3Z95w6AsQ
-X-ME-Proxy: <xmx:8-kva_kjTvv_XUCPEnFoBjQ0IGO2j146-O8jrSfKBqlXYyudctxRjQ>
-    <xmx:8-kva7AXlQ6ftCiu87pMJUwb4vL5sBPYt3aF3DtJrMlPeomWZD9NiA>
-    <xmx:8-kvaxP4fShg0qQvrVeES-b6XFAahhEQ0ala6CwrEv0NnyjP3AF0rA>
-    <xmx:8-kvayM4gPjLhNcn_EizEnljIulJdG4lFJ6SbM1oQLS6I1XCD1rjrg>
-    <xmx:8-kva5mcmRKzlVSOgU908kYe4m3qaqqkp8saKP4wNyH9WxbhPsORMioD>
+  by phl-compute-10.internal (MEProxy); Sat, 26 Dec 2026 11:49:42 -0500
+X-ME-Sender: <xms:JvAvaxh1mlJzCPdF8Dmi2siaFcr9iX52Qc9P4K_VT7r441KwaUIqkA>
+    <xme:JvAvaw0_po6YdHdxk_ogc_Cjo0r-mMHyQr3xNsBB5xt4RWbEYD2IMOtHzMsyHFcp-
+    rl2RqxmiRuS6ZAGrWvL_8_xaswYPivUZq4d-OH9wErAl5u_wAceWhE>
+X-ME-Proxy-Cause: dmFkZTGVXPEoiQ605b33lLSPIyygMbnmQ9H8xC2LsLrv/lr2cwRK45n77r9R1P4w0ME2n5
+    7DSt2cAhNeORRquZwoBJqK/aiACsuKIkcCVIBOjs0bjjDF91+3bR18HvtyhnX3XUnlrvLL
+    u+pvwYt/KyTOgQnBbyRXrJ9mMRmEk9dzYF6On02BpgpBDzoic50nKQrBl7BdSEauIZLedu
+    NoJLoRPDMXjeFkvys8bJwwAkSQMNk1zoB4NX0atqO06iTqzW45V/vfR1p1qTIPhKad8EvE
+    9Ien6fb603+2KBFAnJSpdrhMYmZ3L7Dn4u5J1x3M/uMXtmwJuxUO8hCI//OuqXOvdyJLAT
+    +YLRIIcLpF0YpKNy81HnaZZwb47/D31+C7irVzKrxqUOWHWYMhzF5R5WkKnk8Di6TrgU9w
+    DGzOOtB2jJ3nVDEk1hoiipoDbAonp1FDFmvvsbLmT3fSE/Hcte9VH5aUXgVARG3vCdXzxb
+    DEFJR/OXiLN4MK5EmBeDizxOQTa+FSFlG7fwBQ+eVtweO66zfUCY2GBOiZMp5l7LGHHAkV
+    qbP+XaoxJDD3FN4plMJT5RSl9+8loXcR+MLV+7rOYv9M2BP6gNvTxzxjL9paTZ0v2IwU+V
+    x/eUeN/RDwnW/jzngxXHbiiMPwe+hD+S0lK5ONXyOWaINuxm6Q+yfOPPK/DQ
+X-ME-Proxy: <xmx:JvAva9HGpk4J3d6W_47YL-HzYi60ZMJF3vElhQycXEJGDifEdggzfA>
+    <xmx:JvAva6h9wJyu1psUU52kfogSTaUqkNJ-w3wQE6VN9t8R0MlvPbhSeg>
+    <xmx:JvAva6syNb9zUxbs4W5k-74xyglwCpxQvfilDGpo9YOZhyKvtCHLuw>
+    <xmx:JvAva9u6SJfMyDdhTH1hMeIh47RthW4mfeksqyNNF_rmlVvKF0NKtQ>
+    <xmx:JvAva_GUCuX5MeEhSElyjpYVKs1Hj6JodSuH-dnL58T8-Fu7z9tiCfaq>
 Feedback-ID: ifa6e4810:Fastmail
 Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 1767A78102A; Sat, 26 Dec 2026 11:23:15 -0500 (EST)
+	id 93803781042; Sat, 26 Dec 2026 11:49:42 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: kernel-tls-handshake@lists.linux.dev
 List-Id: <kernel-tls-handshake.lists.linux.dev>
@@ -77,111 +77,84 @@ List-Unsubscribe: <mailto:kernel-tls-handshake+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kernel-tls-handshake+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Ayh-ZYVvGgxw
-Date: Sat, 26 Dec 2026 11:22:54 -0500
+X-ThreadId: AKgzjMtZDGmB
+Date: Sat, 26 Dec 2026 11:49:22 -0500
 From: "Chuck Lever" <cel@kernel.org>
-To: OpenSec <security@opensec.in>, netdev@vger.kernel.org
-Cc: kernel-tls-handshake@lists.linux.dev, davem@davemloft.net,
- "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
- "Paolo Abeni" <pabeni@redhat.com>, "Willem de Bruijn" <willemb@google.com>,
- "Simon Horman" <horms@kernel.org>, stable@vger.kernel.org
-Message-Id: <b202ed29-4507-4a20-aec6-13415c189be9@app.fastmail.com>
-In-Reply-To: <20261224182148.3562938-2-security@opensec.in>
-References: <20261224182148.3562938-2-security@opensec.in>
-Subject: Re: [PATCH net] net/handshake: keep a copy of the peer name in the request
+To: "Kushal Khemka (OpenSec)" <security@opensec.in>
+Cc: netdev@vger.kernel.org, kernel-tls-handshake@lists.linux.dev,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, stable@vger.kernel.org
+Message-Id: <8c158049-4c40-4dc2-8ef0-dd03df133dcf@slotpi15m67>
+In-Reply-To: <20261224182148.3562938-1-security@opensec.in>
+References: <20261224182148.3562938-1-security@opensec.in>
+Subject: Re: [PATCH net] net/handshake: require CAP_NET_ADMIN to join the tlshd
+ multicast group
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
+On Thu, Dec 24, 2026 at 12:21:47PM -0600, Kushal Khemka (OpenSec) wrote:
+> ACCEPT and DONE already need CAP_NET_ADMIN, so a listener without it can
+> never act as an agent. Require CAP_NET_ADMIN to join the group as well.
+
+Do these two checks cover the same set of processes?
+
+ACCEPT and DONE carry GENL_ADMIN_PERM, so genl_family_rcv_msg() requires
+CAP_NET_ADMIN in the initial user namespace:
+
+	if ((op.flags & GENL_ADMIN_PERM) &&
+	    !netlink_capable(skb, CAP_NET_ADMIN))
+		return -EPERM;
+
+genl_bind() tests the capability in the user namespace that owns the
+network namespace:
+
+	if ((grp->flags & GENL_MCAST_CAP_NET_ADMIN) &&
+	    !ns_capable(net->user_ns, CAP_NET_ADMIN))
+
+A process that is root in a user namespace that owns its netns can still
+join "tlshd" in that netns, and it can never ACCEPT. handshake_genl_notify()
+still finds a listener there, so a handshake request from that netns waits
+for the timeout as before.
+
+genetlink does not have a multicast flag that checks init_user_ns, so
+GENL_MCAST_CAP_NET_ADMIN looks like the right flag to me, but I'm not
+yet convinced this closes the whole gap.
 
 
-On Thu, Dec 24, 2026, at 1:21 PM, Kushal Khemka (OpenSec) wrote:
-> A handshake request stores only a pointer to the peer name of its
-> caller. For an NFS mount with xprtsec=tls, SUNRPC owns that name and
-> frees it when the handshake times out after 10 seconds.
->
-> If the agent sends ACCEPT right at the timeout, tls_handshake_accept()
-> can still be building its reply and read the name after it was freed.
->
-> Keep a copy of the name in the request, and free it in a new hp_destroy
-> callback. handshake_req_submit() has early error paths that free the
-> request directly, so call hp_destroy there as well.
->
-> Reproducing this required a modified kernel. With a 2 second msleep()
-> before the name is copied into the reply, and an agent that waits 9.3
-> seconds before it sends ACCEPT, KASAN reports:
->
->   BUG: KASAN: slab-use-after-free in strlen+0x85/0xa0
->   Read of size 1
->    strlen
->    tls_handshake_accept
->    handshake_nl_accept_doit
->
-> It was not triggered on an unmodified kernel.
->
-> With this patch and the same delay, KASAN reports nothing and the agent
-> gets the correct name. The handshake KUnit tests pass, and a normal
-> mount with xprtsec=tls and tlshd works.
->
-> Fixes: 26fb5480a27d ("net/handshake: Enable the SNI extension to work properly")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Kushal Khemka (OpenSec) <security@opensec.in>
-> ---
->  net/handshake/request.c | 18 +++++++++++-------
->  net/handshake/tlshd.c   | 42 +++++++++++++++++++++++++++++++++--------
->  2 files changed, 45 insertions(+), 15 deletions(-)
->
-> diff --git a/net/handshake/request.c b/net/handshake/request.c
-> index ff739ee81cb8..ce487fde9c4d 100644
-> --- a/net/handshake/request.c
-> +++ b/net/handshake/request.c
-> @@ -255,16 +255,14 @@ int handshake_req_submit(struct socket *sock, 
-> struct handshake_req *req,
->  	struct net *net;
->  	int ret;
-> 
-> -	if (!sock || !req || !sock->file) {
-> -		kfree(req);
-> +	if (!req)
->  		return -EINVAL;
-> -	}
-> +	if (!sock || !sock->file)
-> +		goto out_free;
-> 
->  	req->hr_sk = sock->sk;
-> -	if (!req->hr_sk) {
-> -		kfree(req);
-> -		return -EINVAL;
-> -	}
-> +	if (!req->hr_sk)
-> +		goto out_free;
-> 
->  	/*
->  	 * Pin sock->file for the lifetime of the request so the
-> @@ -318,6 +316,12 @@ int handshake_req_submit(struct socket *sock, 
-> struct handshake_req *req,
->  		handshake_req_destroy(req);
->  	}
->  	return ret;
-> +
-> +out_free:
-> +	if (req->hr_proto->hp_destroy)
-> +		req->hr_proto->hp_destroy(req);
-> +	kfree(req);
-> +	return -EINVAL;
->  }
->  EXPORT_SYMBOL(handshake_req_submit);
-> 
+> Fixes: 3b3009ea8abb ("net/handshake: Create a NETLINK service for handling handshake requests")
 
-This new out_free block appears to open-code
-handshake_req_destroy(). The existing out_err path already
-calls that helper on unhashed requests, so out_free could call
-it too, perhaps?
+3b3009ea8abb added only the "none" group. The "tlshd" group arrived in
+the next commit, 2fd5532044a8 ("net/handshake: Add a kernel API for
+requesting a TLSv1.3 handshake").
 
-Documentation/networking/tls-handshake.rst does not mention who
-owns ta_peername. This patch should add a sentence that states
-the API copies the string.
 
-Reviewed-by: Chuck Lever <cel@kernel.org>
+> diff --git a/tools/net/ynl/pyynl/ynl_gen_c.py b/tools/net/ynl/pyynl/ynl_gen_c.py
+> index 3fdf5efb618a..cc9579e23a7e 100755
+> --- a/tools/net/ynl/pyynl/ynl_gen_c.py
+> +++ b/tools/net/ynl/pyynl/ynl_gen_c.py
+> @@ -3140,7 +3140,10 @@ def print_kernel_mcgrp_src(family, cw):
+>      for grp in family.mcgrps['list']:
+>          name = grp['name']
+>          grp_id = c_upper(f"{family.ident_name}-nlgrp-{name}")
+> -        cw.p('[' + grp_id + '] = { "' + name + '", },')
+> +        flags = ''
+> +        if 'uns-admin-perm' in grp.get('flags', []):
+> +            flags = ' .flags = GENL_MCAST_CAP_NET_ADMIN,'
+> +        cw.p('[' + grp_id + '] = { "' + name + '",' + flags + ' },')
+
+What does print_kernel_mcgrp_src() emit for a group marked admin-perm?
+
+genetlink.yaml accepts both admin-perm and uns-admin-perm on a multicast
+group. With this change, print_kernel_mcgrp_src() emits
+
+	[HANDSHAKE_NLGRP_TLSHD] = { "tlshd", },
+
+for "flags: [admin-perm]" and ynl_gen_c exits without an error. admin-perm
+is the spelling the ACCEPT and DONE ops in handshake.yaml already use.
+
+Should print_kernel_mcgrp_src() raise an exception for a group flag it
+cannot emit? The ynl maintainers might prefer the ynl_gen_c change as a
+separate patch. Jakub?
 
 
 -- 

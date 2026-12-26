@@ -1,60 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798136717;
-	b=mCvKgp+tGAdvV2HN3voa4K88KFgLSinoGet3rWy1HPdh1qQMadMSM2CXOhr/g1pw6988
-	 krq89i6+3vK9sbYYDjb+sgfwtlqEGv2AvCZp1lIklJh0M+pa6doNY+BVsMKIUn/msM7L/
-	 dPaZRJOnNkxkHzXdRoI6k57w5x/QwHCIjXPri9xG0UIin1HaSap5I4UiTON5iDPRUOuMJ
-	 9T+ms+1TXGDKkX4iK7dnnoiVR4bcPVZC1q5LdZ9NTzxbWtFsx5+tsbE8keGzFGGFMexWb
-	 lAR2AXeF3QD4RVQm56wSDqqfSo9yzhSQc0YBkXxKPvPRaarU5Q3I+KEPvFS6ZPseenQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798136717;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=lRAFfK35W3seett+bw1YSTSdyIYhF3gOxDjr9TYWtwUDSyX5j+8Q+mfM3VMkXxyjG8mp
-	 Cssq9eorWaxxtCCsPnHvZqY1JE8ezSNWtk0Fkr8W9VzmAy3pK9wILW+7Ewl6zDuOLb+AC
-	 UH8TQ2PTqYouDalpdaugiA/2lg98qyzg11jRCHhBtvdeccYMfazJmV0FiBmQvG/4Cc8jB
-	 wxIcRdXnhHBVeQwlfZVcsj6f1OSzTBDcZEhGR4OCHEMlQhChUUQtf0oinVF1N2NYYiuvg
-	 Q+0SWMFNxL/jNmy8/LZqoZavMT0d/B42xehrnIIYvxzCYEVMhfrRkuKPOJSSxDyxVSw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJnc8dW8;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798285286;
+	b=qCEsw1abDfjvuzX1FrraEpWaTq/ZHPkCDZaXeHTYgGOCeYERxFmImVCSokRfsaSeSsO7
+	 hokWzJ0JBnS62bpW/0iaIHyqTbykZepq7Lm5VcZxNVQeyW9ewTiV/XuoJGCNod0JSv7SU
+	 kyVAJtuKaMgqI0PVJICUzYb5k68tSPpptXLfixjb0Nn56TU6VgnIjsXli8GpQwpMqazYp
+	 0iphvO1u0/OyuvE4nBe+H99SjkQz0FMedlKaLfdmCIDcbLKJ6Rv3HSv7GcpUE4u+/cCkK
+	 OI+sPTOb7rgRDS18QsrV7rlLFmW5NM3wfZYcJgzS+CsjTlCNfOxBpmFTZP/oFXJzg1g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798285286;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=6i/1w/2kSp6a+mEyPaeWythqzou/+TqHqAKFB2+GJ3o=;
+	b=ZHO6hc4bzIIw9Y4rWoZMaMu9JPuW/C06n7VdsQqJ7F332uHfl2BPMdN0kiNVE0idc904
+	 lLsbGFa2dFhFIxoxoMfCNXOJY09fY8WvTjzNHEdf07cy+7mqiMfcvTDbNwVa8mYCsDVZk
+	 1c1e505/frfoBPlPkWW8wQp3X772FideoWnw9qEBR6e9vedYPmgtZPpIIongP3PJMRCSb
+	 ifzh908r+MqUcF+wAuq+lcMfoad2KzC7f3dSXotylUSTmOHawte6Brl+aPb8LaZk+MOLa
+	 HKebsBYR7+1njp/uI/v4LBM1jl7pXNzZ87nNNGvN0mx7lDmcrb+95fQFTeXS7h480hw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQqxum9q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87FFE606A31A;
-	Thu, 24 Dec 2026 18:25:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B5D3606A31A;
+	Sat, 26 Dec 2026 11:41:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJnc8dW8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 802C61F000D9;
-	Thu, 24 Dec 2026 18:25:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQqxum9q
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798285285;
+	b=ofMROUzKo26yvB04kyXE5sP3a/h5cu6TvWpBwzOszdiev5tWfwZuwuNGPdW1HZFK+Myh
+	 Gr5mWWi9iYEElxu9l4envr3Z/8/8hwoMu3M+UNt9go41hCpBhF2u89Y4a6FKUsm/1mMyH
+	 bpJWbTFk8d/Fp44Q+c4LcL/Qkt/L9g4cD85dzkznj7eWQXA6U4jNZTSTfwegH1ai/1Lzu
+	 bEqN4o+1wAUBUjSE3wmxn6h+Qa2qccRZfQ1785GDvzz5U4S0e5Qe8bqRFPO8UocsRJnbb
+	 oMDnQsYXEpmM+Af8C6+SG96ZHDBfLtvaZFmBqNTJAXbEPKUZi0zY1HLTts7UTOcDh8A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798285285;
+	h=DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=6i/1w/2kSp6a+mEyPaeWythqzou/+TqHqAKFB2+GJ3o=;
+	b=mdlCbWkL8vhpOPubg+ni7aalrCAo1Q+LLehzNmpb0rImZi/LhE7/0YbgRiYJD5wiwJud
+	 +/+GVbMRqQSkpLrWHO8rEx/VCon+rcJ+uyrheI18T4siX5VpjeE+MWtaY7yPs47URmuYh
+	 Giory5a4L5Kht9seNeZe8OSnAH2Ah+qkFzRjTKi137iAnPnFGlSEpvSsarM4f1g0b8guu
+	 UeFgN0zgeU+96BmxTDPuAsWPYxn1yhEm0qB81qUF2f5B/S8O3gMVK8U6qFuJDnBcbryBu
+	 pkMJ4A91QwsT8pozmvC9DYETXLxKyhLRfvdqVAYx/OnFAetJO05qdRpxwLZh9+SRt/g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2A7CF1F000D9;
+	Sat, 26 Dec 2026 11:41:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798136717;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cJnc8dW8ZbDWovrBpwBv6FxZ8Qv5+Eo3q7oF2YRHg+sGgS/0lDPjD56r7fCkSjTLV
-	 fp/OOpvRmZQz3X4/5tZiOWNJs9OywD6Vhm243cwmajOZQvXAe9V3e5WzlhnNEMsuFA
-	 tbF81TPgXK236KEvOnx/aougH80KXeuLKdUzXAgiEWf+r9hhIlHTePBrp/dMvbnnCM
-	 +8A6m7z+TSzzJXDt9OX1aHUKuEsNkyjwoNXw/FGfLfzpZmHI2aPbmsbw0DlDeZtKPh
-	 /7T9JSJK8kPWcVy91+emiF/9zw0cbtvk6+AO0l2YlajS9jXeMRQpviWpXd4mnDdVDN
-	 KFyB5n8zL4+Cw==
-From: netdev-bot+sinfo@kernel.org
-To: "Kushal Khemka (OpenSec)" <security@opensec.in>
-Cc: netdev@vger.kernel.org, cel@kernel.org,
- kernel-tls-handshake@lists.linux.dev, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, stable@vger.kernel.org
-Subject: 
- Re: [PATCH net] net/handshake: keep a copy of the peer name in the request
-Date: Thu, 24 Dec 2026 18:25:16 +0000
-Message-ID: <179813671608.3287.4612384809400631863@kernel.org>
-In-Reply-To: <20261224182148.3562938-2-security@opensec.in>
-References: <20261224182148.3562938-2-security@opensec.in>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1798285285;
+	bh=6i/1w/2kSp6a+mEyPaeWythqzou/+TqHqAKFB2+GJ3o=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=KQqxum9qEFLc66RxkSc6NSZpadZuUoifTiXcyJNvFFnjR77dLuQoGGhmBWVcfwOz1
+	 2C8HlqaGObQuNDrqEUMMZIOqR8Ik/6Gt2d+n/kONrMI1yso4rGWHAmTzf9N/Tc5UYW
+	 BTGlYtTitj5TMI1bR5nE5BiZKLmkvEMvB3ZYOkrMFAHj5mjpkWhFrSHYFgzeUebwU3
+	 wi3dghhyWa9ipl1zCo5VbdWfOtvl3ahG+++snNLciWYPr5mjbT1Rz/gCLH5D83QJ38
+	 YW/V3qxCfcyJKCI5gwHtUrt4TnO0BtnH0owgvDggJMsgv6TYWRUp4ysOHnd7Y48OGh
+	 R/svji5mbuT7Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7EED857BF5;
+	Sat, 26 Dec 2026 11:41:24 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+Date: Sat, 26 Dec 2026 19:40:48 +0800
+Subject: [PATCH v2 0/2] nvmet-tcp: cancel pending TLS handshakes safely on
+ teardown
+To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
+ Chaitanya Kulkarni <kch@nvidia.com>, Chuck Lever <cel@kernel.org>
+Cc: Keith Busch <kbusch@kernel.org>, Hannes Reinecke <hare@suse.de>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>, linux-nvme@lists.infradead.org, 
+ kernel-tls-handshake@lists.linux.dev, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Message-ID: <179828528297.375.18240648583500908070.nvmet-tcp-tls-teardown-v2-0@b4>
+X-Mailer: b4 0.16.0
 X-Mailing-List: kernel-tls-handshake@lists.linux.dev
 List-Id: <kernel-tls-handshake.lists.linux.dev>
 List-Post: <mailto:kernel-tls-handshake@lists.linux.dev>
@@ -64,22 +93,58 @@ List-Unsubscribe: <mailto:kernel-tls-handshake+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:kernel-tls-handshake+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285282; l=1799;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=A4lEYiddFKW85c3XOE8bmWP42jF5eZO2xG4PUosobcU=;
+ b=ztoepFTJ3yAsnbZBDtJ38FvBPXqbJzRKV4xMtvVOXCcjQcOkLKjMmAv0W0UFCMj4DtIEEM6uT
+ p5kdrnBO+DbCKzBaalY7HCFuYiOinK4GYkQhNcGgm3z6/Ey70yhhJWn
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-Hi!
+Queues waiting in NVMET_TCP_Q_TLS_HANDSHAKE hold an extra handshake kref
+and an armed tls_handshake_tmo_work delayed work on nvmet_wq, without
+nvmet_tcp_state_change() installed on their socket.  Disabling the port
+and unloading nvmet_tcp leaves the handshake and delayed timeout work
+active, causing a page fault in unloaded module memory when the timer
+expires.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Patch 1 adds optional consumer module reference pinning to net/handshake
+TLS upcalls so module text cannot be unmapped while tlshd is still
+executing the completion callback.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Patch 2 fixes TLS handshake cancellation, kref/state handling,
+nvmet_tcp_set_queue_sock() shutdown serialization, and queue drain in
+nvmet_tcp_exit().
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Changes since v1:
+- Pin THIS_MODULE across the TLS handshake callback via net/handshake
+  (Patch 1) to close the rmmod vs. nvmet_tcp_tls_handshake_done()
+  module-text race.
+- Replace the blocking mutex_lock() in the nvmet_tcp_exit() wait_event()
+  condition with lockless list_empty_careful() and wake_up() under
+  nvmet_tcp_queue_mutex.
+- Hold lock_sock() in nvmet_tcp_set_queue_sock() and unify teardown
+  through nvmet_tcp_schedule_release_queue() (removing the duplicate
+  cancellation helper and preventing missed TCP_FIN_WAIT1 transitions).
+- Guard nvmet_tcp_tls_key_lookup() against overwriting
+  NVMET_TCP_Q_DISCONNECTING.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Bin Luo (2):
+  net/handshake: pin consumer module across TLS handshake callbacks
+  nvmet-tcp: cancel pending TLS handshakes on teardown
+
+ drivers/nvme/target/tcp.c | 40 ++++++++++++++++++++++++++++-----
+ include/net/handshake.h   |  3 +++
+ net/handshake/handshake.h |  1 +
+ net/handshake/request.c   |  6 +++++
+ net/handshake/tlshd.c     | 47 ++++++++++++++++++++++++++++++++++-----
+ 5 files changed, 87 insertions(+), 10 deletions(-)
+
+
+
